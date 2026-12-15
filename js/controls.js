@@ -6,43 +6,82 @@
 // 5. HiDPI Vertical LED Meters
 
 function attachRotaryInteraction(hitEl, cfg, currentGetter, commitFn) {
-  const { min = 0, max = 10, defaultVal = 5 } = cfg;
+  const { min = 0, max = 10, defaultVal = 5, onUserAdjust = null } = cfg;
   let dragging = false;
-  let startY = 0;
-  let startVal = 0;
+  let activePointerId = null;
+  let lastX = 0;
+  let lastY = 0;
+  let accumVal = 0;
 
-  hitEl.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    dragging = true;
-    startY = e.clientY;
-    startVal = currentGetter();
-    hitEl.closest('.sprite-knob-unit')?.classList.add('dragging');
-    hitEl.setPointerCapture(e.pointerId);
-  });
+  const notifyUserAdjust = () => {
+    if (typeof onUserAdjust === 'function') onUserAdjust();
+  };
 
-  hitEl.addEventListener('pointermove', (e) => {
+  const onWindowMove = (e) => {
     if (!dragging) return;
-    const dy = startY - e.clientY;
-    const sensitivity = e.shiftKey ? 520 : 155;
-    const delta = (dy / sensitivity) * (max - min);
-    commitFn(startVal + delta);
-  });
+    if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+    const dy = lastY - e.clientY;
+    const dx = e.clientX - lastX;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    const deltaPx = dy + dx * 0.72;
+    if (Math.abs(deltaPx) < 0.01) return;
+    const sensitivity = e.shiftKey ? 520 : 150;
+    const delta = (deltaPx / sensitivity) * (max - min);
+    accumVal = Math.max(min, Math.min(max, accumVal + delta));
+    notifyUserAdjust();
+    commitFn(accumVal);
+  };
 
   const stopDrag = (e) => {
     if (!dragging) return;
+    if (e && activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
     dragging = false;
+    activePointerId = null;
     hitEl.closest('.sprite-knob-unit')?.classList.remove('dragging');
-    try { hitEl.releasePointerCapture(e.pointerId); } catch {}
+    hitEl.closest('.studio-dial-unit')?.classList.remove('dragging');
+    window.removeEventListener('pointermove', onWindowMove);
+    window.removeEventListener('pointerup', stopDrag);
+    window.removeEventListener('pointercancel', stopDrag);
+    window.removeEventListener('blur', stopDrag);
+    try {
+      if (e && e.pointerId !== undefined) hitEl.releasePointerCapture(e.pointerId);
+    } catch {}
   };
-  hitEl.addEventListener('pointerup', stopDrag);
-  hitEl.addEventListener('pointercancel', stopDrag);
-  hitEl.addEventListener('dblclick', () => commitFn(defaultVal));
+
+  hitEl.addEventListener('pointerdown', (e) => {
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+    e.preventDefault();
+    e.stopPropagation();
+    dragging = true;
+    activePointerId = e.pointerId ?? null;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    accumVal = currentGetter();
+    hitEl.focus?.({ preventScroll: true });
+    hitEl.closest('.sprite-knob-unit')?.classList.add('dragging');
+    hitEl.closest('.studio-dial-unit')?.classList.add('dragging');
+    try {
+      if (e.pointerId !== undefined) hitEl.setPointerCapture(e.pointerId);
+    } catch {}
+    window.addEventListener('pointermove', onWindowMove);
+    window.addEventListener('pointerup', stopDrag);
+    window.addEventListener('pointercancel', stopDrag);
+    window.addEventListener('blur', stopDrag);
+  });
+
+  hitEl.addEventListener('dblclick', (e) => {
+    e.preventDefault();
+    notifyUserAdjust();
+    commitFn(defaultVal);
+  });
 
   hitEl.addEventListener('wheel', (e) => {
     e.preventDefault();
     const dir = e.deltaY < 0 ? 1 : -1;
     const span = max - min;
     const delta = dir * (e.shiftKey ? span * 0.008 : span * 0.03);
+    notifyUserAdjust();
     commitFn(currentGetter() + delta);
   }, { passive: false });
 
@@ -51,9 +90,11 @@ function attachRotaryInteraction(hitEl, cfg, currentGetter, commitFn) {
     const delta = e.shiftKey ? span * 0.01 : span * 0.04;
     if (e.key === 'ArrowUp' || e.key === 'ArrowRight') {
       e.preventDefault();
+      notifyUserAdjust();
       commitFn(currentGetter() + delta);
     } else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') {
       e.preventDefault();
+      notifyUserAdjust();
       commitFn(currentGetter() - delta);
     }
   });
@@ -383,7 +424,12 @@ export class KnobRegistry {
 
     btn.addEventListener('click', () => {
       const next = active ? 0 : 1;
-      render(next);
+      const reg = this.controls.get(id);
+      if (reg && reg.type === 'custom') {
+        reg.setValue(next);
+      } else {
+        render(next);
+      }
       this.onParamChange(id, next);
     });
 
@@ -403,6 +449,7 @@ export class KnobRegistry {
       decimals = 1,
       capSprite = 'assets/hw/fader_cap.webp',
       onUiUpdate = null,
+      onUserAdjust = null,
     } = cfg;
 
     let currentVal = defaultVal;
@@ -456,7 +503,12 @@ export class KnobRegistry {
       this.onParamChange(id, clamped);
     };
 
+    const notifyAdjust = () => {
+      if (typeof onUserAdjust === 'function') onUserAdjust();
+    };
+
     let dragging = false;
+    let activePointerId = null;
     const valueFromClientY = (clientY) => {
       const rect = track.getBoundingClientRect();
       const pad = rect.height * 0.15;
@@ -465,28 +517,54 @@ export class KnobRegistry {
       return min + frac * (max - min);
     };
 
-    track.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      dragging = true;
-      track.setPointerCapture(e.pointerId);
+    const onWindowMove = (e) => {
+      if (!dragging) return;
+      if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
+      notifyAdjust();
       commit(valueFromClientY(e.clientY));
-    });
-    track.addEventListener('pointermove', (e) => {
-      if (dragging) commit(valueFromClientY(e.clientY));
-    });
+    };
+
     const endDrag = (e) => {
       if (!dragging) return;
+      if (e && activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
       dragging = false;
-      try { track.releasePointerCapture(e.pointerId); } catch {}
+      activePointerId = null;
+      window.removeEventListener('pointermove', onWindowMove);
+      window.removeEventListener('pointerup', endDrag);
+      window.removeEventListener('pointercancel', endDrag);
+      window.removeEventListener('blur', endDrag);
+      try {
+        if (e && e.pointerId !== undefined) track.releasePointerCapture(e.pointerId);
+      } catch {}
     };
-    track.addEventListener('pointerup', endDrag);
-    track.addEventListener('pointercancel', endDrag);
-    track.addEventListener('dblclick', () => commit(defaultVal));
+
+    track.addEventListener('pointerdown', (e) => {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+      e.preventDefault();
+      dragging = true;
+      activePointerId = e.pointerId ?? null;
+      track.focus?.({ preventScroll: true });
+      try {
+        if (e.pointerId !== undefined) track.setPointerCapture(e.pointerId);
+      } catch {}
+      window.addEventListener('pointermove', onWindowMove);
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+      window.addEventListener('blur', endDrag);
+      notifyAdjust();
+      commit(valueFromClientY(e.clientY));
+    });
+    track.addEventListener('dblclick', (e) => {
+      e.preventDefault();
+      notifyAdjust();
+      commit(defaultVal);
+    });
 
     track.addEventListener('wheel', (e) => {
       e.preventDefault();
       const dir = e.deltaY < 0 ? 1 : -1;
       const span = max - min;
+      notifyAdjust();
       commit(currentVal + dir * (e.shiftKey ? span * 0.01 : span * 0.04));
     }, { passive: false });
 

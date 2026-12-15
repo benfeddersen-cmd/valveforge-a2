@@ -43,6 +43,7 @@ let ampViewApi = null;
 let pedalsViewApi = null;
 let cabsViewApi = null;
 let eqViewApi = null;
+let fxViewApi = null;
 let vaultApi = null;
 
 const pendingParamTimers = new Map();
@@ -89,7 +90,9 @@ function applyResolutionSelection(key, notifyNative = true) {
   }
 
   ampViewApi?.refreshLayout();
-  eqViewApi?.drawEqCurve();
+  pedalsViewApi?.refreshLayout();
+  eqViewApi?.refreshLayout();
+  fxViewApi?.refreshLayout();
   const statusEl = document.getElementById('chip-audition-status');
   const isPlaying = hasRealtimeAudioEngine() ? Boolean(state.telemetry?.auditionPlaying) : previewPlayer.playing;
   if (statusEl && !isPlaying) statusEl.textContent = activeIdleStatusText();
@@ -441,9 +444,15 @@ function buildTopUtilityControls() {
       const view = tab.dataset.view;
       document.querySelectorAll('.chain-icon-btn').forEach((t) => t.classList.toggle('active', t === tab));
       document.querySelectorAll('.stage-view').forEach((s) => s.classList.toggle('active', s.id === `view-${view}`));
-      if (view === 'eq') {
-        requestAnimationFrame(() => eqViewApi?.drawEqCurve());
-      }
+      requestAnimationFrame(() => {
+        ampViewApi?.refreshLayout?.();
+        pedalsViewApi?.refreshLayout?.();
+        fxViewApi?.refreshLayout?.();
+        if (view === 'eq') {
+          eqViewApi?.refreshLayout?.();
+          eqViewApi?.drawEqCurve?.();
+        }
+      });
     });
   });
 
@@ -662,7 +671,7 @@ async function init() {
   pedalsViewApi = buildPedalsView(document.getElementById('view-pedals'), ctx);
   cabsViewApi = buildCabsView(document.getElementById('view-cabs'), ctx);
   eqViewApi = buildEqView(document.getElementById('view-eq'), ctx);
-  buildFxView(document.getElementById('view-fx'), ctx);
+  fxViewApi = buildFxView(document.getElementById('view-fx'), ctx);
   vaultApi = setupVaultModal(ctx);
 
   const initial = await rpc('getInitialState', {});

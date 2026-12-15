@@ -1,146 +1,210 @@
-// POST-FX STUDIO RACK VIEW: 3 Dedicated 19-Inch Outboard 1U Hardware Racks
-// with rotary controls and switches mounted directly onto machined shaft bushings.
+// POST-FX STUDIO RACK VIEW: Unified 16:9 4K 3U Outboard Rack Chassis Scene
+// with metal-mounted power toggles + clickable LEDs, luminous VFD windows, and smart bypass auto-engage.
 
 export function buildFxView(root, ctx) {
   root.innerHTML = `
-    <div class="fx-stage-shell">
-      <!-- 1. DIMENSION STEREO CHORUS (rack_chorus holes: 13.89, 60.02, 71.57, 83.15) -->
-      <section class="fx-rack-unit chorus" id="rack-chorus">
-        <img class="fx-rack-img" src="assets/stages/rack_chorus.webp" alt="Dimension Stereo Chorus Rack" draggable="false" />
-        <div class="fx-hole-ctrl" style="left:13.89%;top:49.17%;">
-          <div id="ctrl-chorusEnabled"></div>
-        </div>
-        <div class="fx-rack-silkscreen" style="left:21.5%;">
-          <div class="fx-unit-title">DIMENSION CHORUS</div>
-          <div class="fx-unit-sub">BBD STEREO MODULATION</div>
-        </div>
-        <div class="fx-hole-ctrl" style="left:60.02%;top:54.93%;">
-          <div id="ctrl-chorusRateHz"></div>
-        </div>
-        <div class="fx-hole-ctrl" style="left:71.57%;top:55.28%;">
-          <div id="ctrl-chorusDepth"></div>
-        </div>
-        <div class="fx-hole-ctrl" style="left:83.15%;top:56.36%;">
-          <div id="ctrl-chorusMix"></div>
-        </div>
-      </section>
+    <div class="fx-stage-canvas" id="fx-stage-canvas">
+      <img class="fx-rack-scene-img" src="assets/stages/fx_rack_bay_scene.webp" alt="Studio Post-FX Rack Bay" draggable="false" />
 
-      <!-- 2. TAPE ECHO DELAY (rack_delay left hole 13.36%, 49.27%, OLED 20.3..34.5%, holes: 52.40, 62.91, 73.44, 83.95) -->
-      <section class="fx-rack-unit delay" id="rack-delay">
-        <img class="fx-rack-img" src="assets/stages/rack_delay.webp" alt="Tape Echo Delay Rack" draggable="false" />
-        <div class="fx-hole-ctrl" style="left:13.36%;top:49.27%;">
-          <div id="ctrl-delayEnabled"></div>
-        </div>
-        <div class="fx-oled-window" style="left:20.3%;width:14.2%;top:22.5%;height:55%;">
-          <div style="display:flex;flex-direction:column;gap:calc(2px * var(--s));">
-            <span class="fx-unit-sub" style="color:#8ea0b8;">ECHO</span>
-            <span id="delay-oled-ms" class="micro-readout" style="color:#e6ecf5;font-size:calc(10px * var(--s));font-weight:700;">380 ms</span>
-          </div>
-          <div id="ctrl-delayPingPong"></div>
-        </div>
-        <div class="fx-rack-silkscreen" style="left:36.8%;">
-          <div class="fx-unit-title">TAPE ECHO</div>
-          <div class="fx-unit-sub">PING-PONG DELAY</div>
-        </div>
-        <div class="fx-hole-ctrl" style="left:52.40%;top:53.21%;">
-          <div id="ctrl-delayTimeMs"></div>
-        </div>
-        <div class="fx-hole-ctrl" style="left:62.91%;top:52.22%;">
-          <div id="ctrl-delayFeedback"></div>
-        </div>
-        <div class="fx-hole-ctrl" style="left:73.44%;top:52.22%;">
-          <div id="ctrl-delayToneHz"></div>
-        </div>
-        <div class="fx-hole-ctrl" style="left:83.95%;top:52.24%;">
-          <div id="ctrl-delayMix"></div>
-        </div>
-      </section>
+      <!-- 1. DIMENSION STEREO CHORUS (Top 1U · Deep Slate-Navy) -->
+      <div class="fx-hole-ctrl" style="left:17.81%;top:34.21%;"><div id="ctrl-chorusEnabled"></div></div>
+      <div class="fx-hole-ctrl" style="left:21.88%;top:34.13%;">
+        <button id="led-chorusEnabled" class="pedal-led-btn rack-led" type="button" aria-label="Toggle Dimension Chorus Power LED">
+          <img src="assets/hw/led_green_off.webp" alt="" draggable="false" />
+        </button>
+      </div>
+      <div class="fx-hole-ctrl" style="left:68.14%;top:34.37%;"><div id="ctrl-chorusRateHz"></div></div>
+      <div class="fx-hole-ctrl" style="left:74.68%;top:34.28%;"><div id="ctrl-chorusDepth"></div></div>
+      <div class="fx-hole-ctrl" style="left:81.25%;top:34.37%;"><div id="ctrl-chorusMix"></div></div>
 
-      <!-- 3. STUDIO REVERB (rack_reverb OLED ~15.5..44.4%, holes: 53.95, 63.98, 73.94, 83.91) -->
-      <section class="fx-rack-unit reverb" id="rack-reverb">
-        <img class="fx-rack-img" src="assets/stages/rack_reverb.webp" alt="Studio Reverb Rack" draggable="false" />
-        <div class="fx-oled-window" style="left:15.4%;width:29.1%;top:20%;height:60%;">
-          <div style="display:flex;align-items:center;gap:calc(10px * var(--s));">
-            <div id="ctrl-reverbEnabled"></div>
-            <div>
-              <div class="fx-unit-title" style="font-size:calc(12.5px * var(--s));">STUDIO REVERB</div>
-              <div class="fx-mode-strip" id="reverb-mode-btns" style="margin-top:calc(3px * var(--s));">
-                <button class="fx-mode-btn active" data-rev-mode="0" type="button">SPRING</button>
-                <button class="fx-mode-btn" data-rev-mode="1" type="button">PLATE</button>
-                <button class="fx-mode-btn" data-rev-mode="2" type="button">HALL</button>
-              </div>
-              <select id="sel-reverb-mode" aria-label="Reverb Mode" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;">
-                <option value="0">Spring Tank</option>
-                <option value="1">Studio Plate</option>
-                <option value="2">Concert Hall</option>
-              </select>
-            </div>
-          </div>
+      <!-- 2. TAPE ECHO DELAY (Middle 1U · Warm Champagne Titanium) -->
+      <div class="fx-hole-ctrl" style="left:17.79%;top:49.21%;"><div id="ctrl-delayEnabled"></div></div>
+      <div class="fx-hole-ctrl" style="left:21.83%;top:49.38%;">
+        <button id="led-delayEnabled" class="pedal-led-btn rack-led" type="button" aria-label="Toggle Tape Echo Power LED">
+          <img src="assets/hw/led_amber_off.webp" alt="" draggable="false" />
+        </button>
+      </div>
+      <div class="fx-vfd-window amber" id="vfd-delay" style="left:26.46%;top:45.83%;width:13.75%;height:7.87%;">
+        <div class="vfd-row-top">
+          <span class="vfd-badge">ECHO</span>
+          <span id="vfd-delay-mode" class="vfd-tag">PING-PONG</span>
         </div>
+        <div id="delay-oled-ms" class="vfd-main-readout">380 MS</div>
+      </div>
+      <div class="fx-hole-ctrl" style="left:43.41%;top:49.07%;"><div id="ctrl-delayPingPong"></div></div>
+      <div class="fx-hole-ctrl" style="left:61.53%;top:49.74%;"><div id="ctrl-delayTimeMs"></div></div>
+      <div class="fx-hole-ctrl" style="left:68.11%;top:49.73%;"><div id="ctrl-delayFeedback"></div></div>
+      <div class="fx-hole-ctrl" style="left:74.67%;top:49.80%;"><div id="ctrl-delayToneHz"></div></div>
+      <div class="fx-hole-ctrl" style="left:81.25%;top:49.82%;"><div id="ctrl-delayMix"></div></div>
 
-        <div class="fx-hole-ctrl" style="left:53.95%;top:52.96%;">
-          <div id="ctrl-reverbDecay"></div>
+      <!-- 3. STUDIO REVERB (Bottom 1U · Charcoal Black Bricasti M7 Styling) -->
+      <div class="fx-hole-ctrl" style="left:17.79%;top:64.58%;"><div id="ctrl-reverbEnabled"></div></div>
+      <div class="fx-hole-ctrl" style="left:21.91%;top:65.02%;">
+        <button id="led-reverbEnabled" class="pedal-led-btn rack-led" type="button" aria-label="Toggle Studio Reverb Power LED">
+          <img src="assets/hw/led_amber_off.webp" alt="" draggable="false" />
+        </button>
+      </div>
+      <div class="fx-vfd-window ice" id="vfd-reverb" style="left:26.41%;top:61.11%;width:13.80%;height:7.96%;">
+        <div class="vfd-row-top">
+          <span class="vfd-badge">VERB</span>
+          <span id="vfd-reverb-state" class="vfd-tag">ACTIVE</span>
         </div>
-        <div class="fx-hole-ctrl" style="left:63.98%;top:52.55%;">
-          <div id="ctrl-reverbDamping"></div>
-        </div>
-        <div class="fx-hole-ctrl" style="left:73.94%;top:52.32%;">
-          <div id="ctrl-reverbPreDelayMs"></div>
-        </div>
-        <div class="fx-hole-ctrl" style="left:83.91%;top:52.20%;">
-          <div id="ctrl-reverbMix"></div>
-        </div>
-      </section>
+        <div id="reverb-vfd-mode" class="vfd-main-readout">STUDIO PLATE</div>
+      </div>
+
+      <!-- Tactile Mode Slot Selector Overlay Directly Inside Engraved Groove Above SPRING PLATE HALL -->
+      <div class="fx-reverb-slot-bar" id="reverb-mode-btns" style="left:50.70%;top:65.74%;width:9.85%;height:1.45%;">
+        <button class="fx-slot-seg-btn" data-rev-mode="0" type="button" aria-label="Spring Reverb" title="Spring Tank"></button>
+        <button class="fx-slot-seg-btn active" data-rev-mode="1" type="button" aria-label="Plate Reverb" title="Studio Plate"></button>
+        <button class="fx-slot-seg-btn" data-rev-mode="2" type="button" aria-label="Hall Reverb" title="Concert Hall"></button>
+      </div>
+      <select id="sel-reverb-mode" aria-label="Reverb Mode" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;">
+        <option value="0">Spring Tank</option>
+        <option value="1">Studio Plate</option>
+        <option value="2">Concert Hall</option>
+      </select>
+
+      <div class="fx-hole-ctrl" style="left:61.49%;top:65.16%;"><div id="ctrl-reverbDecay"></div></div>
+      <div class="fx-hole-ctrl" style="left:68.13%;top:65.17%;"><div id="ctrl-reverbDamping"></div></div>
+      <div class="fx-hole-ctrl" style="left:74.66%;top:65.11%;"><div id="ctrl-reverbPreDelayMs"></div></div>
+      <div class="fx-hole-ctrl" style="left:81.27%;top:65.36%;"><div id="ctrl-reverbMix"></div></div>
     </div>
   `;
 
+  const stageCanvas = root.querySelector('#fx-stage-canvas');
+  const updateStageScale = () => {
+    const rect = stageCanvas.getBoundingClientRect();
+    if (rect.width > 40) {
+      const sc = Math.max(0.55, Math.min(3.5, rect.width / 1120));
+      stageCanvas.style.setProperty('--amp-scale', sc.toFixed(4));
+      stageCanvas.style.setProperty('--s', sc.toFixed(4));
+    }
+  };
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(updateStageScale).observe(stageCanvas);
+  }
+  requestAnimationFrame(updateStageScale);
+
   const k = ctx.knobs;
 
-  k.createHardwareSwitch(root.querySelector('#ctrl-chorusEnabled'), { id: 'chorusEnabled', label: 'CHORUS', onText: 'ON', offText: 'OFF', variant: 'toggle', defaultVal: 0, labelColor: '#e9edf4', hideCaption: true });
-  k.createSpriteKnob(root.querySelector('#ctrl-chorusRateHz'), { id: 'chorusRateHz', label: 'RATE', sprite: 'assets/knobs/knurled_chrome.webp', cssSize: 'calc(44px * var(--s))', showTicks: true, tickColor: 'rgba(220,228,240,0.34)', min: 0.1, max: 5.0, defaultVal: 0.75, step: 0.05, decimals: 2, unit: 'Hz', showSubValue: true, labelColor: '#e9edf4' });
-  k.createSpriteKnob(root.querySelector('#ctrl-chorusDepth'),  { id: 'chorusDepth',  label: 'DEPTH',sprite: 'assets/knobs/knurled_chrome.webp', cssSize: 'calc(44px * var(--s))', showTicks: true, tickColor: 'rgba(220,228,240,0.34)', min: 0,   max: 1.0, defaultVal: 0.45, step: 0.01, decimals: 2,            showSubValue: true, labelColor: '#e9edf4' });
-  k.createSpriteKnob(root.querySelector('#ctrl-chorusMix'),    { id: 'chorusMix',    label: 'MIX',  sprite: 'assets/knobs/knurled_chrome.webp', cssSize: 'calc(44px * var(--s))', showTicks: true, tickColor: 'rgba(220,228,240,0.34)', min: 0,   max: 1.0, defaultVal: 0.30, step: 0.01, decimals: 2,            showSubValue: true, labelColor: '#e9edf4' });
+  const ensureUnitOn = (paramId) => {
+    const cur = ctx.state.params[paramId] ?? 0;
+    if (cur < 0.5) {
+      ctx.setParam(paramId, 1);
+      k.controls.get(paramId)?.setValue(1);
+    }
+  };
 
-  k.createHardwareSwitch(root.querySelector('#ctrl-delayEnabled'),  { id: 'delayEnabled',  label: 'POWER',   onText: 'ON',  offText: 'OFF', variant: 'toggle', defaultVal: 0, labelColor: '#e4e8ee', hideCaption: true });
-  k.createHardwareSwitch(root.querySelector('#ctrl-delayPingPong'), { id: 'delayPingPong', label: 'P-PONG',  onText: 'ON',  offText: 'ST',  variant: 'toggle', defaultVal: 1, labelColor: '#cfd5df' });
-
+  const vfdDelay = root.querySelector('#vfd-delay');
+  const vfdDelayMode = root.querySelector('#vfd-delay-mode');
   const dlyReadout = root.querySelector('#delay-oled-ms');
+  const vfdReverb = root.querySelector('#vfd-reverb');
+  const vfdReverbState = root.querySelector('#vfd-reverb-state');
+  const vfdReverbMode = root.querySelector('#reverb-vfd-mode');
+
+  const wireUnitPower = (paramId, switchHostSel, ledSel, onSrc, offSrc, onStateChange = null) => {
+    k.createHardwareSwitch(root.querySelector(switchHostSel), {
+      id: paramId,
+      label: paramId,
+      onText: 'ON',
+      offText: 'OFF',
+      variant: 'toggle',
+      defaultVal: paramId === 'reverbEnabled' ? 1 : 0,
+      hideCaption: true,
+    });
+    const ledBtn = root.querySelector(ledSel);
+    const ledImg = ledBtn.querySelector('img');
+    const baseCtrl = k.controls.get(paramId);
+
+    const syncUi = (val) => {
+      const on = val >= 0.5;
+      baseCtrl?.setValue(val);
+      ledBtn.classList.toggle('on', on);
+      if (ledImg) ledImg.src = on ? onSrc : offSrc;
+      if (onStateChange) onStateChange(on);
+    };
+
+    ledBtn.addEventListener('click', () => {
+      const next = (ctx.state.params[paramId] || 0) >= 0.5 ? 0 : 1;
+      syncUi(next);
+      ctx.setParam(paramId, next);
+    });
+
+    k.registerCustom(paramId, syncUi);
+    syncUi(ctx.state.params[paramId] ?? (paramId === 'reverbEnabled' ? 1 : 0));
+  };
+
+  wireUnitPower('chorusEnabled', '#ctrl-chorusEnabled', '#led-chorusEnabled', 'assets/hw/led_green_on.webp', 'assets/hw/led_green_off.webp');
+  wireUnitPower('delayEnabled', '#ctrl-delayEnabled', '#led-delayEnabled', 'assets/hw/led_amber_on.webp', 'assets/hw/led_amber_off.webp', (on) => {
+    vfdDelay.classList.toggle('bypassed', !on);
+    const pp = (ctx.state.params.delayPingPong ?? 1) >= 0.5;
+    vfdDelayMode.textContent = on ? (pp ? 'PING-PONG' : 'STEREO') : 'BYPASSED';
+  });
+  wireUnitPower('reverbEnabled', '#ctrl-reverbEnabled', '#led-reverbEnabled', 'assets/hw/led_amber_on.webp', 'assets/hw/led_amber_off.webp', (on) => {
+    vfdReverb.classList.toggle('bypassed', !on);
+    vfdReverbState.textContent = on ? 'ACTIVE' : 'BYPASSED';
+  });
+
+  const knobSz = 'calc(36px * var(--amp-scale))';
+
+  // Chorus knobs
+  k.createSpriteKnob(root.querySelector('#ctrl-chorusRateHz'), { id: 'chorusRateHz', label: 'RATE',  sprite: 'assets/knobs/knurled_chrome.webp', cssSize: knobSz, hideLabel: true, showTicks: false, min: 0.1, max: 5.0, defaultVal: 0.75, step: 0.05, decimals: 2, unit: 'Hz', onUserAdjust: () => ensureUnitOn('chorusEnabled') });
+  k.createSpriteKnob(root.querySelector('#ctrl-chorusDepth'),  { id: 'chorusDepth',  label: 'DEPTH', sprite: 'assets/knobs/knurled_chrome.webp', cssSize: knobSz, hideLabel: true, showTicks: false, min: 0,   max: 1.0, defaultVal: 0.45, step: 0.01, decimals: 2,             onUserAdjust: () => ensureUnitOn('chorusEnabled') });
+  k.createSpriteKnob(root.querySelector('#ctrl-chorusMix'),    { id: 'chorusMix',    label: 'MIX',   sprite: 'assets/knobs/knurled_chrome.webp', cssSize: knobSz, hideLabel: true, showTicks: false, min: 0,   max: 1.0, defaultVal: 0.30, step: 0.01, decimals: 2,             onUserAdjust: () => ensureUnitOn('chorusEnabled') });
+
+  // Delay Ping-Pong switch & knobs
+  k.createHardwareSwitch(root.querySelector('#ctrl-delayPingPong'), { id: 'delayPingPong', label: 'P-PONG', onText: 'PP', offText: 'ST', variant: 'toggle', defaultVal: 1, hideCaption: true });
+  const basePpCtrl = k.controls.get('delayPingPong');
+  k.registerCustom('delayPingPong', (v) => {
+    basePpCtrl?.setValue(v);
+    const delayOn = (ctx.state.params.delayEnabled || 0) >= 0.5;
+    if (delayOn) vfdDelayMode.textContent = v >= 0.5 ? 'PING-PONG' : 'STEREO';
+  });
+
   k.createSpriteKnob(root.querySelector('#ctrl-delayTimeMs'), {
-    id: 'delayTimeMs', label: 'TIME', sprite: 'assets/knobs/soldano_fluted.webp', cssSize: 'calc(44px * var(--s))', showTicks: true, tickColor: 'rgba(225,220,210,0.34)', min: 20, max: 1500, defaultVal: 380, step: 5, decimals: 0, unit: 'ms', showSubValue: true, labelColor: '#e4e8ee',
+    id: 'delayTimeMs', label: 'TIME', sprite: 'assets/knobs/soldano_fluted.webp', cssSize: knobSz, hideLabel: true, showTicks: false,
+    min: 20, max: 1500, defaultVal: 380, step: 5, decimals: 0, unit: 'ms',
+    onUserAdjust: () => ensureUnitOn('delayEnabled'),
     formatValue: (v) => {
-      const txt = `${Math.round(v)} ms`;
+      const txt = `${Math.round(v)} MS`;
       if (dlyReadout) dlyReadout.textContent = txt;
       return txt;
     },
   });
-  k.createSpriteKnob(root.querySelector('#ctrl-delayFeedback'), { id: 'delayFeedback', label: 'FEEDBACK', sprite: 'assets/knobs/soldano_fluted.webp', cssSize: 'calc(44px * var(--s))', showTicks: true, tickColor: 'rgba(225,220,210,0.34)', min: 0,    max: 0.92,  defaultVal: 0.35, step: 0.01, decimals: 2,            showSubValue: true, labelColor: '#e4e8ee' });
-  k.createSpriteKnob(root.querySelector('#ctrl-delayToneHz'),   { id: 'delayToneHz',   label: 'TAPE LPF', sprite: 'assets/knobs/soldano_fluted.webp', cssSize: 'calc(44px * var(--s))', showTicks: true, tickColor: 'rgba(225,220,210,0.34)', min: 1500, max: 12000, defaultVal: 5200, step: 100,  decimals: 0, unit: 'Hz', showSubValue: true, labelColor: '#e4e8ee' });
-  k.createSpriteKnob(root.querySelector('#ctrl-delayMix'),      { id: 'delayMix',      label: 'MIX',      sprite: 'assets/knobs/soldano_fluted.webp', cssSize: 'calc(44px * var(--s))', showTicks: true, tickColor: 'rgba(225,220,210,0.34)', min: 0,    max: 1,     defaultVal: 0.22, step: 0.01, decimals: 2,            showSubValue: true, labelColor: '#e4e8ee' });
+  k.createSpriteKnob(root.querySelector('#ctrl-delayFeedback'), { id: 'delayFeedback', label: 'FEEDBACK', sprite: 'assets/knobs/soldano_fluted.webp', cssSize: knobSz, hideLabel: true, showTicks: false, min: 0,    max: 0.92,  defaultVal: 0.35, step: 0.01, decimals: 2,            onUserAdjust: () => ensureUnitOn('delayEnabled') });
+  k.createSpriteKnob(root.querySelector('#ctrl-delayToneHz'),   { id: 'delayToneHz',   label: 'TAPE LPF', sprite: 'assets/knobs/soldano_fluted.webp', cssSize: knobSz, hideLabel: true, showTicks: false, min: 1500, max: 12000, defaultVal: 5200, step: 100,  decimals: 0, unit: 'Hz', onUserAdjust: () => ensureUnitOn('delayEnabled') });
+  k.createSpriteKnob(root.querySelector('#ctrl-delayMix'),      { id: 'delayMix',      label: 'MIX',      sprite: 'assets/knobs/soldano_fluted.webp', cssSize: knobSz, hideLabel: true, showTicks: false, min: 0,    max: 1,     defaultVal: 0.22, step: 0.01, decimals: 2,            onUserAdjust: () => ensureUnitOn('delayEnabled') });
 
-  k.createHardwareSwitch(root.querySelector('#ctrl-reverbEnabled'), { id: 'reverbEnabled', label: 'POWER', onText: 'ON', offText: 'OFF', variant: 'toggle', defaultVal: 1, labelColor: '#eef3fa', hideCaption: true });
-  k.createSpriteKnob(root.querySelector('#ctrl-reverbDecay'),      { id: 'reverbDecay',      label: 'DECAY',   sprite: 'assets/knobs/knurled_chrome.webp', cssSize: 'calc(48px * var(--s))', showTicks: true, tickColor: 'rgba(220,228,240,0.36)', min: 0.1, max: 0.95, defaultVal: 0.48, step: 0.01, decimals: 2,            showSubValue: true, labelColor: '#eef3fa' });
-  k.createSpriteKnob(root.querySelector('#ctrl-reverbDamping'),    { id: 'reverbDamping',    label: 'DAMPING', sprite: 'assets/knobs/knurled_chrome.webp', cssSize: 'calc(48px * var(--s))', showTicks: true, tickColor: 'rgba(220,228,240,0.36)', min: 0,   max: 1,    defaultVal: 0.40, step: 0.01, decimals: 2,            showSubValue: true, labelColor: '#eef3fa' });
-  k.createSpriteKnob(root.querySelector('#ctrl-reverbPreDelayMs'), { id: 'reverbPreDelayMs', label: 'PRE-DLY', sprite: 'assets/knobs/knurled_chrome.webp', cssSize: 'calc(48px * var(--s))', showTicks: true, tickColor: 'rgba(220,228,240,0.36)', min: 0,   max: 120,  defaultVal: 16,   step: 1,    decimals: 0, unit: 'ms', showSubValue: true, labelColor: '#eef3fa' });
-  k.createSpriteKnob(root.querySelector('#ctrl-reverbMix'),        { id: 'reverbMix',        label: 'MIX',     sprite: 'assets/knobs/knurled_chrome.webp', cssSize: 'calc(48px * var(--s))', showTicks: true, tickColor: 'rgba(220,228,240,0.36)', min: 0,   max: 1,    defaultVal: 0.16, step: 0.01, decimals: 2,            showSubValue: true, labelColor: '#eef3fa' });
+  // Reverb knobs & Mode buttons
+  k.createSpriteKnob(root.querySelector('#ctrl-reverbDecay'),      { id: 'reverbDecay',      label: 'DECAY',   sprite: 'assets/knobs/knurled_chrome.webp', cssSize: knobSz, hideLabel: true, showTicks: false, min: 0.1, max: 0.95, defaultVal: 0.48, step: 0.01, decimals: 2,            onUserAdjust: () => ensureUnitOn('reverbEnabled') });
+  k.createSpriteKnob(root.querySelector('#ctrl-reverbDamping'),    { id: 'reverbDamping',    label: 'DAMPING', sprite: 'assets/knobs/knurled_chrome.webp', cssSize: knobSz, hideLabel: true, showTicks: false, min: 0,   max: 1,    defaultVal: 0.40, step: 0.01, decimals: 2,            onUserAdjust: () => ensureUnitOn('reverbEnabled') });
+  k.createSpriteKnob(root.querySelector('#ctrl-reverbPreDelayMs'), { id: 'reverbPreDelayMs', label: 'PRE-DLY', sprite: 'assets/knobs/knurled_chrome.webp', cssSize: knobSz, hideLabel: true, showTicks: false, min: 0,   max: 120,  defaultVal: 16,   step: 1,    decimals: 0, unit: 'ms', onUserAdjust: () => ensureUnitOn('reverbEnabled') });
+  k.createSpriteKnob(root.querySelector('#ctrl-reverbMix'),        { id: 'reverbMix',        label: 'MIX',     sprite: 'assets/knobs/knurled_chrome.webp', cssSize: knobSz, hideLabel: true, showTicks: false, min: 0,   max: 1,    defaultVal: 0.16, step: 0.01, decimals: 2,            onUserAdjust: () => ensureUnitOn('reverbEnabled') });
 
+  const MODE_NAMES = ['SPRING TANK', 'STUDIO PLATE', 'CONCERT HALL'];
   const revModeSel = root.querySelector('#sel-reverb-mode');
   const revBtns = root.querySelectorAll('[data-rev-mode]');
   const syncReverbMode = (modeVal) => {
-    const m = Math.round(Number(modeVal) || 0);
+    const m = Math.max(0, Math.min(2, Math.round(Number(modeVal) || 0)));
     revModeSel.value = String(m);
     revBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.revMode) === m));
+    vfdReverbMode.textContent = MODE_NAMES[m];
   };
   revBtns.forEach((b) => {
     b.addEventListener('click', () => {
       const m = Number(b.dataset.revMode);
+      ensureUnitOn('reverbEnabled');
       syncReverbMode(m);
       ctx.setParam('reverbMode', m);
     });
   });
   revModeSel.addEventListener('change', () => {
     const m = Number(revModeSel.value);
+    ensureUnitOn('reverbEnabled');
     syncReverbMode(m);
     ctx.setParam('reverbMode', m);
   });
   k.registerCustom('reverbMode', syncReverbMode);
+
+  return { refreshLayout: updateStageScale };
 }

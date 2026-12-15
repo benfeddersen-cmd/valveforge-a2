@@ -1,53 +1,79 @@
-// MASTER EQ STAGE VIEW: 19" 2U Studio Mastering Rack with Integrated Smoked-Glass OLED
-// Response Analyzer and 5 Precision Hardware Console Fader Caps riding in milled slots.
+// MASTER EQ STAGE VIEW: Unified 16:9 4K 2U Studio Mastering Rack with metal-panel EQ IN toggle + LED + FLAT button
+// strictly outside the smoked-glass analyzer window, and 5 fader caps aligned cleanly inside milled slots.
 
 export function buildEqView(root, ctx) {
   const bands = [
-    { id: 'geq80',   label: '80',   freq: 80,   xPct: 56.40 },
-    { id: 'geq240',  label: '240',  freq: 240,  xPct: 63.87 },
-    { id: 'geq750',  label: '750',  freq: 750,  xPct: 71.34 },
-    { id: 'geq2200', label: '2.2K', freq: 2200, xPct: 78.81 },
-    { id: 'geq6600', label: '6.6K', freq: 6600, xPct: 86.28 },
+    { id: 'geq80',   label: '80',   freq: 80,   xPct: 57.03 },
+    { id: 'geq240',  label: '240',  freq: 240,  xPct: 63.07 },
+    { id: 'geq750',  label: '750',  freq: 750,  xPct: 69.12 },
+    { id: 'geq2200', label: '2.2K', freq: 2200, xPct: 75.19 },
+    { id: 'geq6600', label: '6.6K', freq: 6600, xPct: 81.78 },
   ];
 
   root.innerHTML = `
-    <div class="eq-stage-shell">
-      <div class="eq-hardware-unit">
-        <img class="eq-rack-bg" src="assets/stages/rack_eq.webp" alt="5-Band Studio Graphic EQ Chassis" draggable="false" />
+    <div class="eq-stage-canvas" id="eq-stage-canvas">
+      <img class="eq-rack-scene-img" src="assets/stages/eq_rack_scene.webp" alt="5-Band Studio Graphic EQ Chassis" draggable="false" />
 
-        <!-- Recessed Smoked-Glass OLED EQ Display Overlay -->
-        <div class="eq-oled-window">
-          <div class="eq-oled-header">
-            <span class="eq-oled-title">MASTER 5-BAND GRAPHIC EQ</span>
-            <div class="eq-oled-tools">
-              <div id="ctrl-geqEnabled"></div>
-              <button id="btn-geq-flat" class="drawer-pill-btn" type="button">FLAT</button>
-            </div>
-          </div>
-          <div class="eq-curve-wrap">
-            <canvas id="eq-curve-canvas" width="760" height="170"></canvas>
-          </div>
-        </div>
-
-        <!-- 5 Physical Console Fader Caps Seated in Recessed Faceplate Slots -->
-        ${bands.map((b) => `
-          <div class="eq-fader-slot-mount" id="host-fader-${b.id}" style="left:${b.xPct}%;"></div>
-        `).join('')}
+      <!-- Physical Panel Controls OUTSIDE the Analyzer Glass -->
+      <div class="fx-hole-ctrl" style="left:16.38%;top:49.95%;"><div id="ctrl-geqEnabled"></div></div>
+      <div class="fx-hole-ctrl" style="left:19.71%;top:49.65%;">
+        <button id="led-geqEnabled" class="pedal-led-btn rack-led" type="button" aria-label="Toggle Graphic EQ Power LED">
+          <img src="assets/hw/led_amber_on.webp" alt="" draggable="false" />
+        </button>
       </div>
+      <div class="fx-hole-ctrl" style="left:22.62%;top:49.86%;">
+        <button id="btn-geq-flat" class="eq-flat-hw-btn" type="button" aria-label="Reset EQ Flat" title="Reset All Bands to 0.0 dB"></button>
+      </div>
+
+      <!-- Recessed Smoked-Glass OLED EQ Analyzer Overlay -->
+      <div class="eq-oled-window" style="left:27.50%;top:42.96%;width:22.45%;height:13.52%;">
+        <div class="eq-oled-header">
+          <span class="eq-oled-title">MASTER 5-BAND EQ</span>
+          <span id="eq-oled-state" class="vfd-tag">ACTIVE</span>
+        </div>
+        <div class="eq-curve-wrap">
+          <canvas id="eq-curve-canvas" width="520" height="120"></canvas>
+        </div>
+      </div>
+
+      <!-- 5 Physical Console Fader Caps Seated in Calibrated Milled Slots (y: 39.35%..63.89%) -->
+      ${bands.map((b) => `
+        <div class="eq-fader-slot-mount" id="host-fader-${b.id}" style="left:${b.xPct}%;"></div>
+      `).join('')}
     </div>
   `;
 
-  const k = ctx.knobs;
-  k.createHardwareSwitch(root.querySelector('#ctrl-geqEnabled'), {
-    id: 'geqEnabled', label: 'EQ', onText: 'IN', offText: 'BYP', variant: 'toggle', defaultVal: 1, labelColor: '#cfd6e2', hideCaption: true,
-  });
+  const stageCanvas = root.querySelector('#eq-stage-canvas');
+  const updateStageScale = () => {
+    const rect = stageCanvas.getBoundingClientRect();
+    if (rect.width > 40) {
+      const sc = Math.max(0.55, Math.min(3.5, rect.width / 1120));
+      stageCanvas.style.setProperty('--amp-scale', sc.toFixed(4));
+      stageCanvas.style.setProperty('--s', sc.toFixed(4));
+    }
+  };
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(updateStageScale).observe(stageCanvas);
+  }
+  requestAnimationFrame(updateStageScale);
 
+  const k = ctx.knobs;
   const curveCanvas = root.querySelector('#eq-curve-canvas');
   const curveCtx = curveCanvas.getContext('2d');
+  const eqStateTag = root.querySelector('#eq-oled-state');
+  const ledBtn = root.querySelector('#led-geqEnabled');
+  const ledImg = ledBtn.querySelector('img');
+
+  const ensureEqOn = () => {
+    if ((ctx.state.params.geqEnabled ?? 1) < 0.5) {
+      ctx.setParam('geqEnabled', 1);
+      syncEqEnableUi(1);
+    }
+  };
 
   function drawEqCurve() {
-    const cssW = Math.max(180, curveCanvas.clientWidth || 420);
-    const cssH = Math.max(60, curveCanvas.clientHeight || 110);
+    const cssW = Math.max(120, curveCanvas.clientWidth || 250);
+    const cssH = Math.max(44, curveCanvas.clientHeight || 82);
     const ss = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--res-supersample')) || 1;
     const dpr = Math.min(4, Math.max(1, (window.devicePixelRatio || 1) * ss));
     const bw = Math.round(cssW * dpr);
@@ -60,7 +86,6 @@ export function buildEqView(root, ctx) {
     curveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     curveCtx.clearRect(0, 0, cssW, cssH);
 
-    // Subtle smoked-OLED gridlines
     curveCtx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
     curveCtx.lineWidth = 1;
     for (const frac of [0.22, 0.5, 0.78]) {
@@ -100,9 +125,31 @@ export function buildEqView(root, ctx) {
     curveCtx.lineTo(cssW, cssH * 0.5);
     curveCtx.lineTo(0, cssH * 0.5);
     curveCtx.closePath();
-    curveCtx.fillStyle = bypassed ? 'rgba(100,110,125,0.06)' : 'rgba(212, 166, 86, 0.14)';
+    curveCtx.fillStyle = bypassed ? 'rgba(100,110,125,0.06)' : 'rgba(212, 166, 86, 0.16)';
     curveCtx.fill();
   }
+
+  k.createHardwareSwitch(root.querySelector('#ctrl-geqEnabled'), {
+    id: 'geqEnabled', label: 'EQ', onText: 'IN', offText: 'BYP', variant: 'toggle', defaultVal: 1, hideCaption: true,
+  });
+  const baseGeCtrl = k.controls.get('geqEnabled');
+
+  function syncEqEnableUi(v) {
+    const on = v >= 0.5;
+    baseGeCtrl?.setValue(v);
+    ledBtn.classList.toggle('on', on);
+    if (ledImg) ledImg.src = on ? 'assets/hw/led_amber_on.webp' : 'assets/hw/led_amber_off.webp';
+    eqStateTag.textContent = on ? 'ACTIVE' : 'BYPASSED';
+    drawEqCurve();
+  }
+
+  ledBtn.addEventListener('click', () => {
+    const next = (ctx.state.params.geqEnabled ?? 1) >= 0.5 ? 0 : 1;
+    syncEqEnableUi(next);
+    ctx.setParam('geqEnabled', next);
+  });
+
+  k.registerCustom('geqEnabled', syncEqEnableUi);
 
   for (const b of bands) {
     k.createHardwareFader(root.querySelector(`#host-fader-${b.id}`), {
@@ -116,10 +163,12 @@ export function buildEqView(root, ctx) {
       decimals: 1,
       capSprite: 'assets/hw/fader_cap.webp',
       onUiUpdate: () => drawEqCurve(),
+      onUserAdjust: ensureEqOn,
     });
   }
 
   root.querySelector('#btn-geq-flat').addEventListener('click', () => {
+    ensureEqOn();
     for (const b of bands) {
       k.controls.get(b.id)?.setValue(0);
       ctx.setParam(b.id, 0);
@@ -127,7 +176,7 @@ export function buildEqView(root, ctx) {
     drawEqCurve();
   });
 
-  k.registerCustom('geqEnabledEqRedraw', drawEqCurve);
+  syncEqEnableUi(ctx.state.params.geqEnabled ?? 1);
   requestAnimationFrame(drawEqCurve);
-  return { drawEqCurve };
+  return { drawEqCurve, refreshLayout: () => { updateStageScale(); drawEqCurve(); } };
 }

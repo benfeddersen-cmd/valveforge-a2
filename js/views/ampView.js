@@ -42,7 +42,7 @@ export function buildAmpView(root, ctx) {
 
       <!-- Plugged-In 1/4" Guitar Input Cable (Seated dead-center onto active jack socket) -->
       <div class="amp-cable-overlay" id="amp-cable-overlay" aria-hidden="true">
-        <img src="assets/hw/cable_plug.webp" alt="" draggable="false" />
+        <img src="assets/hw/cable_plug_right.webp" alt="" draggable="false" />
       </div>
 
       <!-- Bottom 10-Column Symmetrical Architectural Selector Bar -->
@@ -131,11 +131,17 @@ export function buildAmpView(root, ctx) {
     }
     jacksLayer.innerHTML = jacksHtml.join('');
 
-    // Lock Switchcraft circular cap center (cx_pct=49.90%, cy_pct=14.92%) dead-center onto active jack
+    // Lock unbranded Switchcraft circular cap dead-center onto active jack with full-length side-appropriate cable drape
+    const cableImg = cableEl.querySelector('img');
+    const cableSide = cfg.cable.side === 'left' ? 'left' : 'right';
+    const expectedCableSrc = `assets/hw/cable_plug_${cableSide}.webp`;
+    if (cableImg && !cableImg.getAttribute('src')?.endsWith(expectedCableSrc)) {
+      cableImg.src = expectedCableSrc;
+    }
     cableEl.style.left = `${cfg.cable.leftPct}%`;
     cableEl.style.top = `${cfg.cable.topPct}%`;
-    cableEl.classList.toggle('flip-x', Boolean(cfg.cable.flipX));
-    cableEl.style.transform = `translate(${cfg.cable.flipX ? '-50.1%' : '-49.9%'}, -14.92%)`;
+    cableEl.classList.remove('flip-x');
+    cableEl.style.transform = 'translate(-49.9%, -5.04%)';
 
     const prefix = editingSlot === 'B' ? 'ampB' : 'ampA';
     const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
