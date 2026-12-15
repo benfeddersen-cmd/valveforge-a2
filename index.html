@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="morgan_ac20">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="valveforge-runtime" content="wasm" />
+  <title>ValveForge A2 — Neural Amp Modeler Studio Suite</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23070709'/><text x='16' y='22' font-size='15' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'>A2</text></svg>" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/skins.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body>
+  <div id="plugin-shell" class="plugin-shell">
+    <!-- ROW 1: CALM SYMMETRICAL SIGNAL CHAIN NAVIGATION BAR -->
+    <header class="top-icon-bar" aria-label="Signal Chain Navigation">
+      <div class="top-brand">
+        <span class="top-brand-name">VALVEFORGE</span>
+        <span class="top-brand-tag">A2</span>
+      </div>
+
+      <nav class="chain-icon-nav" aria-label="Stage Modules">
+        <button id="tab-pedals" class="chain-icon-btn" data-view="pedals" type="button" title="Stompbox Pedalboard">
+          <svg viewBox="0 0 28 24" aria-hidden="true">
+            <rect x="6.5" y="2.5" width="15" height="19" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="11.2" cy="7.5" r="1.4" fill="currentColor"/>
+            <circle cx="16.8" cy="7.5" r="1.4" fill="currentColor"/>
+            <circle cx="14" cy="16" r="2.1" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+          <span class="nav-label">PEDALS</span>
+        </button>
+
+        <button id="tab-amp" class="chain-icon-btn active" data-view="amp" type="button" title="Amplifier Head">
+          <svg viewBox="0 0 30 24" aria-hidden="true">
+            <rect x="2.5" y="4.5" width="25" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="6.5" y1="15" x2="23.5" y2="15" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="9.5" cy="17.5" r="0.9" fill="currentColor"/>
+            <circle cx="13.5" cy="17.5" r="0.9" fill="currentColor"/>
+            <circle cx="17.5" cy="17.5" r="0.9" fill="currentColor"/>
+            <circle cx="21" cy="17.5" r="0.9" fill="currentColor"/>
+            <path d="M11 4.5V3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v1.5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          </svg>
+          <span class="nav-label">AMP</span>
+        </button>
+
+        <button id="tab-cabs" class="chain-icon-btn" data-view="cabs" type="button" title="Cabinet Sim &amp; Mic Studio">
+          <svg viewBox="0 0 28 24" aria-hidden="true">
+            <circle cx="14" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="14" cy="12" r="4.8" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.72"/>
+            <circle cx="14" cy="12" r="1.9" fill="currentColor"/>
+          </svg>
+          <span class="nav-label">CAB</span>
+        </button>
+
+        <button id="tab-eq" class="chain-icon-btn" data-view="eq" type="button" title="5-Band Graphic EQ">
+          <svg viewBox="0 0 28 24" aria-hidden="true">
+            <line x1="6.5" y1="3.5" x2="6.5" y2="20.5" stroke="currentColor" stroke-width="1.4"/>
+            <line x1="11.5" y1="3.5" x2="11.5" y2="20.5" stroke="currentColor" stroke-width="1.4"/>
+            <line x1="16.5" y1="3.5" x2="16.5" y2="20.5" stroke="currentColor" stroke-width="1.4"/>
+            <line x1="21.5" y1="3.5" x2="21.5" y2="20.5" stroke="currentColor" stroke-width="1.4"/>
+            <rect x="4.5" y="8" width="4" height="2.2" rx="0.6" fill="currentColor"/>
+            <rect x="9.5" y="13" width="4" height="2.2" rx="0.6" fill="currentColor"/>
+            <rect x="14.5" y="6.5" width="4" height="2.2" rx="0.6" fill="currentColor"/>
+            <rect x="19.5" y="11" width="4" height="2.2" rx="0.6" fill="currentColor"/>
+          </svg>
+          <span class="nav-label">EQ</span>
+        </button>
+
+        <button id="tab-fx" class="chain-icon-btn" data-view="fx" type="button" title="Studio Post-FX Rack (Chorus, Delay, Reverb)">
+          <svg viewBox="0 0 28 24" aria-hidden="true">
+            <path d="M5 12h3l2-4.5 2.8 9 2.7-7 2 2.5H23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="3" y="3.5" width="22" height="17" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.72"/>
+          </svg>
+          <span class="nav-label">FX</span>
+        </button>
+      </nav>
+
+      <div class="top-right-actions">
+        <select id="sel-ui-resolution" class="top-res-select" aria-label="Interface Resolution" title="Set Studio UI Window &amp; Render Scale">
+          <option value="auto">AUTO FIT</option>
+          <option value="1280x800">1280 × 800 (HD)</option>
+          <option value="1600x1000">1600 × 1000 (HD+)</option>
+          <option value="1920x1200">1920 × 1200 (FHD)</option>
+          <option value="2560x1600">2560 × 1600 (QHD)</option>
+          <option value="3840x2160">3840 × 2160 (4K UHD)</option>
+        </select>
+
+        <button id="btn-open-audio-io" class="vault-pill-btn audio-io-pill-btn hidden" type="button" title="Configure Live Guitar Audio Interface Input &amp; Low-Latency Monitoring">
+          <span id="audio-io-led" class="vault-led"></span>
+          <span id="audio-io-btn-label">AUDIO I/O</span>
+        </button>
+
+        <button id="btn-open-vault" class="vault-pill-btn" type="button" title="Browse Local .NAM Captures, IRs, and TONE3000 NAM A2 Cloud">
+          <span class="vault-led"></span>
+          <span>VAULT</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ROW 2: STRICT 3-WING SYMMETRICAL STUDIO UTILITY STRIP -->
+    <section class="studio-utility-bar" aria-label="Global Studio Strip">
+      <div class="util-wing util-wing-left">
+        <div class="util-group util-meter-group">
+          <canvas id="meter-in-canvas" class="vert-led-meter" width="12" height="46" aria-label="Input Level"></canvas>
+          <div id="ctrl-inputGainDb" class="studio-dial-host"></div>
+        </div>
+
+        <div class="util-divider"></div>
+
+        <div class="util-group">
+          <div class="util-head-row">
+            <span class="util-title">GATE</span>
+            <button id="btn-gateEnabled" class="pill-switch active" type="button" aria-label="Toggle Noise Gate"></button>
+          </div>
+          <div id="ctrl-gateThresholdDb" class="studio-dial-host compact"></div>
+        </div>
+
+        <div class="util-divider"></div>
+
+        <div class="util-group">
+          <div class="util-head-row">
+            <span class="util-title">CAL dBu</span>
+            <button id="btn-calibrateInput" class="pill-switch" type="button" aria-label="Toggle dBu Calibration"></button>
+          </div>
+          <div id="ctrl-inputCalibDBu" class="studio-dial-host compact"></div>
+        </div>
+      </div>
+
+      <!-- CENTER SYMMETRICAL PRESET & ROUTING DECK -->
+      <div class="util-center-deck">
+        <div class="preset-deck-top">
+          <div class="mode-seg-group" id="input-mode-toggle" role="group" aria-label="Chain Routing Mode">
+            <button id="btn-mode-mono" class="mode-seg-btn active" type="button">MONO</button>
+            <button id="btn-mode-dual" class="mode-seg-btn" type="button">DUAL</button>
+          </div>
+          <div class="preset-deck-actions">
+            <button id="btn-match-cab" class="deck-text-btn active" type="button" title="Auto-pair matching cabinet IR when switching amps">MATCH CAB</button>
+            <button id="btn-save-preset" class="deck-text-btn" type="button" title="Save User Preset">SAVE</button>
+          </div>
+        </div>
+
+        <div class="preset-nav-pill">
+          <button id="btn-preset-prev" class="deck-icon-btn" type="button" title="Previous Preset">&#8592;</button>
+          <select id="preset-select" class="studio-preset-select" aria-label="Factory &amp; User Presets"></select>
+          <button id="btn-preset-next" class="deck-icon-btn" type="button" title="Next Preset">&#8594;</button>
+        </div>
+      </div>
+
+      <div class="util-wing util-wing-right">
+        <div class="util-group util-widener-group">
+          <div class="util-head-row">
+            <span class="util-title">WIDENER</span>
+            <button id="btn-widenerEnabled" class="pill-switch active" type="button" aria-label="Toggle Mono-Safe Stereo Widener"></button>
+          </div>
+          <div class="util-pair-dials">
+            <div id="ctrl-widenerWidth" class="studio-dial-host compact"></div>
+            <div id="ctrl-widenerSpread" class="studio-dial-host compact"></div>
+          </div>
+        </div>
+
+        <div class="util-divider"></div>
+
+        <div class="util-group util-meter-group">
+          <div id="ctrl-masterOutputDb" class="studio-dial-host"></div>
+          <canvas id="meter-out-canvas" class="vert-led-meter" width="12" height="46" aria-label="Output Level"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 3: MAIN PITCH-BLACK STUDIO STAGE -->
+    <main id="hardware-bay" class="hardware-bay">
+      <section id="view-pedals" class="stage-view"></section>
+      <section id="view-amp" class="stage-view active"></section>
+      <section id="view-cabs" class="stage-view"></section>
+      <section id="view-eq" class="stage-view"></section>
+      <section id="view-fx" class="stage-view"></section>
+
+      <!-- FLOATING CHROMATIC TUNER DRAWER (TOGGLED FROM FOOTER) -->
+      <div id="tuner-drawer" class="tuner-drawer hidden" role="region" aria-label="Chromatic Tuner">
+        <div class="tuner-drawer-head">
+          <span>YIN CHROMATIC TUNER</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button id="btn-tunerMute" class="drawer-pill-btn" type="button">MUTE OUTPUT</button>
+            <button id="btn-close-tuner" class="drawer-pill-btn" type="button">✕</button>
+          </div>
+        </div>
+        <div class="tuner-drawer-body">
+          <div id="tuner-note-big" class="tuner-note-big">--</div>
+          <div class="tuner-meta-stack">
+            <span id="tuner-freq-big" class="tuner-freq-big">0.0 Hz</span>
+            <span id="tuner-cents-big" class="tuner-cents-big">0 cents</span>
+          </div>
+          <div class="tuner-strobe-bar" id="tuner-led-bar">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span class="center"></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ROW 4: SYMMETRICAL 3-COLUMN STUDIO FOOTER BAR -->
+    <footer class="studio-footer">
+      <div class="footer-left">
+        <button id="btn-toggle-tuner" class="footer-btn" type="button">
+          <span class="footer-led" id="tuner-active-led"></span>TUNER
+          <span id="footer-tuner-mini" class="footer-mono">--</span>
+        </button>
+        <span class="footer-sep">&middot;</span>
+        <button id="btn-audition-play" class="footer-btn accent" type="button" title="Audition Real C++ NAM A2 Guitar Rig">
+          &#9654; RIFF
+        </button>
+        <button id="btn-audition-raw" class="footer-btn" type="button" title="Toggle Raw DI vs Rig">DI</button>
+      </div>
+
+      <div class="footer-center">
+        <span id="chip-amp-a" class="footer-chain">AMP: --</span>
+        <span class="footer-sep">&middot;</span>
+        <span id="chip-cab-a" class="footer-chain">CAB: --</span>
+      </div>
+
+      <div class="footer-right">
+        <span id="chip-a2-mode" class="footer-tag">A2-FULL</span>
+        <span class="footer-sep">&middot;</span>
+        <span id="chip-gate-state" class="footer-tag">GATE: OPEN</span>
+        <span class="footer-sep">&middot;</span>
+        <span id="chip-audition-status" class="footer-credit">VALVEFORGE A2 · 48 kHz</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CAPTURE VAULT & TONE3000 CLOUD MODAL -->
+  <div id="vault-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="vault-title">
+    <div class="vault-window">
+      <div class="vault-header">
+        <div>
+          <h2 id="vault-title">CAPTURE VAULT &amp; TONE3000 NAM A2 CLOUD</h2>
+          <p class="vault-subtitle">Load local .nam / .wav captures or browse Architecture 2 models from TONE3000</p>
+        </div>
+        <div class="vault-header-actions">
+          <label class="target-slot-label">
+            Target Slot
+            <select id="vault-target-slot" class="studio-select">
+              <option value="ampA">Amp Head A</option>
+              <option value="ampB">Amp Head B (Dual)</option>
+              <option value="pedal">Pedal NAM Slot</option>
+              <option value="cabA">Cabinet IR A</option>
+              <option value="cabB">Cabinet IR B</option>
+            </select>
+          </label>
+          <button id="btn-close-vault" class="studio-btn" type="button">CLOSE</button>
+        </div>
+      </div>
+
+      <div class="vault-toolbar">
+        <div class="vault-tabs">
+          <button id="vtab-local" class="vtab-btn active" data-vtab="local" type="button">BUNDLED &amp; LOCAL .NAM</button>
+          <button id="vtab-irs" class="vtab-btn" data-vtab="irs" type="button">CABINET IRs (.WAV)</button>
+          <button id="vtab-t3k" class="vtab-btn" data-vtab="t3k" type="button">TONE3000 CLOUD (A2)</button>
+        </div>
+        <div class="vault-file-actions">
+          <button id="btn-browse-disk" class="studio-btn" type="button">BROWSE FILE...</button>
+          <input id="browser-file-input" type="file" accept=".nam,.wav" style="display:none" />
+        </div>
+      </div>
+
+      <div id="vault-dropzone" class="vault-dropzone">
+        Drop any <strong>.nam</strong> capture or <strong>.wav</strong> cabinet impulse response here to load immediately
+      </div>
+
+      <div id="vault-body" class="vault-body"></div>
+    </div>
+  </div>
+
+  <!-- AUDIO I/O MODAL (WebAssembly Browser Live Guitar Interface Setup) -->
+  <div id="audio-io-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="audio-io-modal-title">
+    <div class="vault-window audio-io-window">
+      <div class="vault-header">
+        <div>
+          <h2 id="audio-io-modal-title">AUDIO I/O · LIVE GUITAR INTERFACE</h2>
+          <p class="vault-subtitle">Low-Latency 48 kHz WebAssembly AudioWorklet Engine</p>
+        </div>
+        <div class="vault-header-actions">
+          <button id="btn-close-audio-io" class="studio-btn" type="button">CLOSE</button>
+        </div>
+      </div>
+
+      <div class="audio-io-body">
+        <div class="audio-io-actions-bar">
+          <button id="btn-toggle-guitar-input" class="studio-btn accent" type="button">ENABLE LIVE GUITAR INPUT</button>
+          <button id="btn-refresh-audio-devices" class="studio-btn" type="button">REFRESH DEVICES</button>
+        </div>
+
+        <div id="audio-io-error" class="audio-io-error hidden"></div>
+
+        <div class="audio-io-row">
+          <div class="audio-io-label-row">
+            <label for="sel-audio-input" class="audio-io-field-label">GUITAR / AUDIO INTERFACE INPUT</label>
+          </div>
+          <select id="sel-audio-input" class="studio-select">
+            <option value="default">Default System Input</option>
+          </select>
+        </div>
+
+        <div class="audio-io-row">
+          <div class="audio-io-label-row">
+            <span class="audio-io-field-label">INPUT CHANNEL ROUTING</span>
+          </div>
+          <div class="routing-seg-group" role="group" aria-label="Input Channel Routing">
+            <button id="io-route-ch1" class="routing-seg-btn active" data-routing="ch1" type="button">CH 1 (INST)</button>
+            <button id="io-route-ch2" class="routing-seg-btn" data-routing="ch2" type="button">CH 2 (INST)</button>
+            <button id="io-route-stereo" class="routing-seg-btn" data-routing="stereo" type="button">STEREO 1+2</button>
+          </div>
+        </div>
+
+        <div class="audio-io-row">
+          <div class="audio-io-label-row">
+            <label for="sel-audio-output" class="audio-io-field-label">OUTPUT MONITOR SINK</label>
+          </div>
+          <select id="sel-audio-output" class="studio-select">
+            <option value="default">Default Browser Audio Output</option>
+          </select>
+        </div>
+
+        <div id="audio-io-status-line" class="micro-readout">
+          WORKLET STANDBY · CLICK ENABLE LIVE GUITAR INPUT OR PRESS ▶ RIFF
+        </div>
+
+        <div class="audio-io-tips">
+          <strong>Windows 11 Studio Checklist:</strong><br />
+          &bull; Select your USB interface Hi-Z / Instrument input channel (use <strong>CH 2</strong> on single-inst Scarlett Solo / Audient interfaces).<br />
+          &bull; Disable Windows <em>Audio Enhancements</em> on your interface input in Settings &rarr; Sound for pure DI headroom.<br />
+          &bull; Monitor through headphones or studio monitors with hardware direct-monitor muted to avoid dry bleed.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

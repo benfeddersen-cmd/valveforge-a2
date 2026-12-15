@@ -1,0 +1,1223 @@
+// WebAssembly AudioWorklet DSP Backend + Windows/WebAudio Live Guitar I/O Manager
+// Used automatically when served as the static WebAssembly build (index.html meta tag).
+
+const DEFAULT_PARAMS = {
+  inputGainDb: 0.0,
+  calibrateInput: 0.0,
+  inputCalibDBu: 12.0,
+  gateEnabled: 1.0,
+  gateThresholdDb: -68.0,
+  gateReleaseMs: 85.0,
+  tunerEnabled: 1.0,
+  tunerMute: 0.0,
+  compEnabled: 0.0,
+  compSustain: 0.45,
+  compAttackMs: 10.0,
+  compBlend: 0.75,
+  compLevelDb: 0.0,
+  pedalNamEnabled: 0.0,
+  pedalNamDriveDb: 0.0,
+  pedalNamLevelDb: 0.0,
+  pedalNamA2Full: 1.0,
+  odEnabled: 1.0,
+  odDrive: 2.8,
+  odTone: 6.0,
+  odLevel: 5.8,
+  dualChainEnabled: 0.0,
+  ampAA2Full: 1.0,
+  ampAOversampling: 0.0,
+  ampAOutputMode: 0.0,
+  ampADriveDb: 1.5,
+  ampAEqEnabled: 1.0,
+  ampABass: 5.2,
+  ampAMid: 5.6,
+  ampATreble: 5.5,
+  ampAPresence: 5.4,
+  ampADepth: 5.2,
+  ampAMasterDb: 0.0,
+  ampAPan: -0.75,
+  ampBA2Full: 1.0,
+  ampBOversampling: 0.0,
+  ampBOutputMode: 0.0,
+  ampBDriveDb: 0.0,
+  ampBEqEnabled: 1.0,
+  ampBBass: 5.0,
+  ampBMid: 5.0,
+  ampBTreble: 5.0,
+  ampBPresence: 5.0,
+  ampBDepth: 5.0,
+  ampBMasterDb: 0.0,
+  ampBPan: 0.75,
+  cabABypass: 0.0,
+  cabAEnabled: 1.0,
+  cabALowCutHz: 75.0,
+  cabAHighCutHz: 9500.0,
+  cabADelayMs: 0.0,
+  cabAPan: 0.0,
+  cabBEnabled: 1.0,
+  cabBLowCutHz: 80.0,
+  cabBHighCutHz: 9000.0,
+  cabBDelayMs: 0.0,
+  cabBPan: 0.0,
+  cabBlend: 0.25,
+  widenerEnabled: 1.0,
+  widenerWidth: 1.10,
+  widenerSpread: 0.15,
+  chorusEnabled: 0.0,
+  chorusRateHz: 0.75,
+  chorusDepth: 0.45,
+  chorusMix: 0.30,
+  delayEnabled: 0.0,
+  delayTimeMs: 380.0,
+  delayFeedback: 0.35,
+  delayMix: 0.22,
+  delayToneHz: 5200.0,
+  delayPingPong: 1.0,
+  reverbEnabled: 1.0,
+  reverbMode: 1.0,
+  reverbDecay: 0.48,
+  reverbDamping: 0.40,
+  reverbPreDelayMs: 16.0,
+  reverbMix: 0.16,
+  geqEnabled: 1.0,
+  geq80: 0.0,
+  geq240: 0.0,
+  geq750: 0.0,
+  geq2200: 0.0,
+  geq6600: 0.0,
+  masterOutputDb: 0.0,
+};
+
+const USER_PRESETS_KEY = 'valveforge_a2_user_presets_v1';
+const AUDIO_IO_PREFS_KEY = 'valveforge_a2_audio_io_v1';
+
+const state = {
+  initialized: false,
+  models: [],
+  irs: [],
+  presets: [],
+  activePresetId: '01-morgan-ac20-twilight',
+  skinMode: 'auto',
+  effectiveSkin: 'morgan_ac20',
+  params: { ...DEFAULT_PARAMS },
+  paramSpecs: [],
+  telemetry: {
+    inputLevelDb: -96,
+    outputLevelDb: -96,
+    outputPeakDb: -96,
+    gateReductionDb: 0,
+    compReductionDb: 0,
+    tubeGlowA: 0,
+    tubeGlowB: 0,
+    tuner: { valid: false, frequencyHz: 0, cents: 0, midiNote: -1, noteName: '--' },
+    ampA: { loaded: false, path: '', name: '', a2Full: true, slimmable: true },
+    ampB: { loaded: false, path: '', name: '', a2Full: true, slimmable: true },
+    pedal: { loaded: false, path: '', name: '', a2Full: true, slimmable: false },
+    cabA: { loaded: false, path: '', name: '' },
+    cabB: { loaded: false, path: '', name: '' },
+    skinMode: 'auto',
+    effectiveSkin: 'morgan_ac20',
+    auditionPlaying: false,
+    auditionLoop: true,
+    auditionRawBypass: false,
+    auditionProgress: 0,
+    auditionDurationSec: 0,
+  },
+  t3kStatus: {
+    connected: false,
+    username: '',
+    hasPublishableKey: false,
+    publishableKeyMasked: '',
+    sourceLabel: 'Browser Local Vault (Drag & Drop .NAM / .WAV)',
+  },
+};
+
+const telemetryListeners = new Set();
+const audioIoListeners = new Set();
+
+const fetchedBytesCache = new Map(); // fetchUrl -> Uint8Array
+const vfsLoadedSet = new Set();      // vfsPath written in worklet MEMFS
+let wasmBinaryPromise = null;
+let workletScriptPromise = null;
+const preloadedSprites = [];
+
+const PRELOAD_SPRITE_URLS = [
+  'assets/amps/fender_deluxe.webp',
+  'assets/amps/fender_supersonic.webp',
+  'assets/amps/marshall_jcm800.webp',
+  'assets/amps/marshall_jmp.webp',
+  'assets/amps/matchless_ac30.webp',
+  'assets/amps/mesa_rectifier_revc.webp',
+  'assets/amps/morgan_ac20.webp',
+  'assets/amps/orange_rockerverb.webp',
+  'assets/amps/peavey_5150.webp',
+  'assets/amps/soldano_slo100.webp',
+  'assets/cabs/cab_boutique_weave.webp',
+  'assets/cabs/cab_fender_silver.webp',
+  'assets/cabs/cab_highgain_4x12.webp',
+  'assets/cabs/cab_marshall_4x12.webp',
+  'assets/cabs/cab_orange_ppc412.webp',
+  'assets/hw/cable_plug.webp',
+  'assets/hw/fader_cap.webp',
+  'assets/hw/footswitch_3pdt.webp',
+  'assets/hw/jack_socket.webp',
+  'assets/hw/jewel_amber.webp',
+  'assets/hw/jewel_red.webp',
+  'assets/hw/led_red_off.webp',
+  'assets/hw/led_red_on.webp',
+  'assets/hw/mic_r121.webp',
+  'assets/hw/mic_sm57.webp',
+  'assets/hw/patch_cable.webp',
+  'assets/hw/rocker_amber_off.webp',
+  'assets/hw/rocker_amber_on.webp',
+  'assets/hw/rocker_red_off.webp',
+  'assets/hw/rocker_red_on.webp',
+  'assets/hw/toggle_down.webp',
+  'assets/hw/toggle_up.webp',
+  'assets/knobs/chicken_black.webp',
+  'assets/knobs/chicken_cream.webp',
+  'assets/knobs/fender_skirted.webp',
+  'assets/knobs/ivory_radio.webp',
+  'assets/knobs/knurled_chrome.webp',
+  'assets/knobs/marshall_gold.webp',
+  'assets/knobs/soldano_fluted.webp',
+  'assets/pedals/pedal_comp.webp',
+  'assets/pedals/pedal_nam.webp',
+  'assets/pedals/pedal_od.webp',
+  'assets/stages/pedalboard.webp',
+  'assets/stages/rack_chorus.webp',
+  'assets/stages/rack_delay.webp',
+  'assets/stages/rack_eq.webp',
+  'assets/stages/rack_reverb.webp',
+];
+
+let audioCtx = null;
+let workletNode = null;
+let workletInitPromise = null;
+let nextCmdId = 1;
+const pendingCmds = new Map();
+
+// WebAudio live input routing nodes
+let mediaStream = null;
+let sourceNode = null;
+let splitterNode = null;
+let mergerNode = null;
+let auditionWavLoaded = false;
+let auditionState = { playing: false, loop: true, rawBypass: false };
+
+const ioState = {
+  inputEnabled: false,
+  routing: 'ch1', // 'ch1' | 'ch2' | 'stereo'
+  selectedInputId: 'default',
+  selectedOutputId: 'default',
+  inputs: [],
+  outputs: [],
+  sampleRate: 48000,
+  baseLatencyMs: 0,
+  outputLatencyMs: 0,
+  permissionState: 'idle',
+  workletReady: false,
+  lastError: '',
+  sinkIdSupported: false,
+};
+
+try {
+  const savedIo = JSON.parse(localStorage.getItem(AUDIO_IO_PREFS_KEY) || 'null');
+  if (savedIo && typeof savedIo === 'object') {
+    if (savedIo.routing) ioState.routing = savedIo.routing;
+    if (savedIo.selectedInputId) ioState.selectedInputId = savedIo.selectedInputId;
+    if (savedIo.selectedOutputId) ioState.selectedOutputId = savedIo.selectedOutputId;
+  }
+} catch {}
+
+function saveIoPrefs() {
+  try {
+    localStorage.setItem(AUDIO_IO_PREFS_KEY, JSON.stringify({
+      routing: ioState.routing,
+      selectedInputId: ioState.selectedInputId,
+      selectedOutputId: ioState.selectedOutputId,
+    }));
+  } catch {}
+}
+
+function emitTelemetry(tel) {
+  if (!tel || typeof tel !== 'object') return;
+  state.telemetry = { ...state.telemetry, ...tel };
+  if (typeof tel.effectiveSkin === 'string' && tel.effectiveSkin) {
+    state.effectiveSkin = tel.effectiveSkin;
+  }
+  if (typeof tel.skinMode === 'string' && tel.skinMode) {
+    state.skinMode = tel.skinMode;
+  }
+  for (const cb of telemetryListeners) {
+    try { cb(state.telemetry); } catch {}
+  }
+}
+
+function emitIoChange() {
+  if (audioCtx) {
+    ioState.sampleRate = audioCtx.sampleRate || 48000;
+    ioState.baseLatencyMs = Math.round(((audioCtx.baseLatency || 0) * 1000) * 10) / 10;
+    ioState.outputLatencyMs = Math.round(((audioCtx.outputLatency || 0) * 1000) * 10) / 10;
+    ioState.sinkIdSupported = typeof audioCtx.setSinkId === 'function';
+  } else {
+    ioState.sinkIdSupported = typeof AudioContext !== 'undefined' && typeof AudioContext.prototype.setSinkId === 'function';
+  }
+  for (const cb of audioIoListeners) {
+    try { cb({ ...ioState }); } catch {}
+  }
+}
+
+export function isWasmRuntime() {
+  if (typeof window !== 'undefined' && window.__JUCE__) return false;
+  if (typeof window !== 'undefined' && window.__VALVEFORGE_WASM_MODE__) return true;
+  if (typeof document !== 'undefined') {
+    const meta = document.querySelector('meta[name="valveforge-runtime"]');
+    if (meta && meta.getAttribute('content') === 'wasm') return true;
+  }
+  if (typeof location !== 'undefined' && new URLSearchParams(location.search).get('wasm') === '1') {
+    return true;
+  }
+  return false;
+}
+
+function sanitizeFilename(name) {
+  return String(name || 'upload.bin').replace(/[^a-zA-Z0-9._-]+/g, '_');
+}
+
+function findModel(idOrFileOrPath) {
+  if (!idOrFileOrPath) return null;
+  const q = String(idOrFileOrPath);
+  return state.models.find(
+    (m) => m.fullPath === q || m.file === q || m.id === q || m.skin === q || (m.fullPath && q.endsWith('/' + m.file)),
+  ) || null;
+}
+
+function findIr(idOrFileOrPath) {
+  if (!idOrFileOrPath) return null;
+  const q = String(idOrFileOrPath);
+  return state.irs.find(
+    (x) => x.fullPath === q || x.file === q || x.id === q || (x.fullPath && q.endsWith('/' + x.file)),
+  ) || null;
+}
+
+function loadUserPresets() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(USER_PRESETS_KEY) || '[]');
+    return Array.isArray(raw) ? raw : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeUserPresets(list) {
+  try {
+    localStorage.setItem(USER_PRESETS_KEY, JSON.stringify(list));
+  } catch {}
+}
+
+function buildInitialParamSpecsFallback() {
+  return Object.entries(DEFAULT_PARAMS).map(([id, defVal]) => ({
+    id,
+    name: id,
+    kind: 'float',
+    min: -100,
+    max: 20000,
+    default: defVal,
+    skew: 1.0,
+    unit: '',
+    choices: '',
+  }));
+}
+
+async function fetchBinaryCached(fetchUrl) {
+  if (fetchedBytesCache.has(fetchUrl)) {
+    return fetchedBytesCache.get(fetchUrl);
+  }
+  const res = await fetch(fetchUrl);
+  if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${fetchUrl}`);
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  fetchedBytesCache.set(fetchUrl, bytes);
+  return bytes;
+}
+
+function getWasmBinaryPromise() {
+  if (!wasmBinaryPromise) {
+    wasmBinaryPromise = fetch('wasm/valveforge_dsp.wasm').then(async (res) => {
+      if (!res.ok) throw new Error(`Failed to fetch wasm/valveforge_dsp.wasm (${res.status})`);
+      return res.arrayBuffer();
+    });
+  }
+  return wasmBinaryPromise;
+}
+
+function getWorkletScriptPromise() {
+  if (!workletScriptPromise) {
+    workletScriptPromise = fetch('wasm/valveforge-worklet.js').then(async (res) => {
+      if (!res.ok) throw new Error(`Failed to fetch wasm/valveforge-worklet.js (${res.status})`);
+      return res.text();
+    });
+  }
+  return workletScriptPromise;
+}
+
+function applyMirrorPreset(presetId) {
+  const p = state.presets.find((x) => x.id === presetId) || state.presets[0];
+  if (!p) return null;
+  state.activePresetId = p.id;
+  state.params = { ...DEFAULT_PARAMS };
+  if (p.params && typeof p.params === 'object') {
+    for (const [k, v] of Object.entries(p.params)) {
+      if (k in state.params) {
+        state.params[k] = typeof v === 'boolean' ? (v ? 1.0 : 0.0) : Number(v);
+      }
+    }
+  }
+  state.skinMode = p.skin || 'auto';
+  const ampA = findModel(p.ampAModel);
+  const ampB = findModel(p.ampBModel);
+  const pedal = findModel(p.pedalModel);
+  const cabA = findIr(p.cabAIr);
+  const cabB = findIr(p.cabBIr);
+
+  if (ampA) {
+    state.effectiveSkin = ampA.skin || state.skinMode;
+    state.telemetry.ampA = {
+      ...state.telemetry.ampA,
+      loaded: true,
+      path: ampA.fullPath,
+      name: ampA.name,
+      architecture: ampA.architecture,
+      slimmable: true,
+      a2Full: (state.params.ampAA2Full ?? 1) >= 0.5,
+      skinHint: ampA.skin,
+    };
+  }
+  if (ampB) {
+    state.telemetry.ampB = {
+      ...state.telemetry.ampB,
+      loaded: true,
+      path: ampB.fullPath,
+      name: ampB.name,
+      architecture: ampB.architecture,
+      slimmable: true,
+      a2Full: (state.params.ampBA2Full ?? 1) >= 0.5,
+      skinHint: ampB.skin,
+    };
+  }
+  if (pedal) {
+    state.telemetry.pedal = {
+      ...state.telemetry.pedal,
+      loaded: true,
+      path: pedal.fullPath,
+      name: pedal.name,
+      architecture: pedal.architecture,
+      slimmable: true,
+      a2Full: (state.params.pedalNamA2Full ?? 1) >= 0.5,
+    };
+  }
+  if (cabA) {
+    state.telemetry.cabA = {
+      ...state.telemetry.cabA,
+      loaded: true,
+      path: cabA.fullPath,
+      name: cabA.name,
+      numChannels: 2,
+      sourceSampleRate: 48000,
+    };
+  }
+  if (cabB) {
+    state.telemetry.cabB = {
+      ...state.telemetry.cabB,
+      loaded: true,
+      path: cabB.fullPath,
+      name: cabB.name,
+      numChannels: 2,
+      sourceSampleRate: 48000,
+    };
+  }
+  state.telemetry.skinMode = state.skinMode;
+  state.telemetry.effectiveSkin = state.effectiveSkin;
+  return p;
+}
+
+async function initCatalogIfNeeded() {
+  if (state.initialized) return;
+  const [manifestRes, presetsRes] = await Promise.all([
+    fetch('dsp-assets/models/manifest.json'),
+    fetch('dsp-assets/presets/factory_presets.json'),
+  ]);
+  const manifest = manifestRes.ok ? await manifestRes.json() : { models: [], irs: [] };
+  const presetsJson = presetsRes.ok ? await presetsRes.json() : { presets: [] };
+
+  state.models = (manifest.models || []).map((m) => ({
+    ...m,
+    isBundled: true,
+    fullPath: `/assets/models/${m.file}`,
+    fetchUrl: `dsp-assets/models/${m.file}`,
+  }));
+  state.irs = (manifest.irs || []).map((ir) => ({
+    ...ir,
+    isBundled: true,
+    fullPath: `/assets/irs/${ir.file}`,
+    fetchUrl: `dsp-assets/irs/${ir.file}`,
+  }));
+
+  const factory = (presetsJson.presets || []).map((p) => ({ ...p, isUserPreset: false }));
+  const user = loadUserPresets().map((p) => ({ ...p, isUserPreset: true }));
+  state.presets = [...factory, ...user];
+  state.paramSpecs = buildInitialParamSpecsFallback();
+  applyMirrorPreset(state.presets[0]?.id || '01-morgan-ac20-twilight');
+  state.initialized = true;
+
+  // Pre-warm WASM, AudioWorklet wrapper, DSP models/IRs/DI WAV, and all 47 hardware sprites at page load.
+  getWasmBinaryPromise().catch(() => {});
+  getWorkletScriptPromise().catch(() => {});
+  fetchBinaryCached('dsp-assets/audio/di-guitar.wav').catch(() => {});
+  for (const m of state.models) {
+    if (m?.fetchUrl) fetchBinaryCached(m.fetchUrl).catch(() => {});
+  }
+  for (const ir of state.irs) {
+    if (ir?.fetchUrl) fetchBinaryCached(ir.fetchUrl).catch(() => {});
+  }
+  if (typeof Image !== 'undefined') {
+    for (const src of PRELOAD_SPRITE_URLS) {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+      preloadedSprites.push(img);
+    }
+  }
+
+  // Install passive user-gesture listener so AudioWorklet warms on the first interaction.
+  if (typeof window !== 'undefined') {
+    const warmOnce = () => {
+      ensureAudioEngineReady().catch(() => {});
+    };
+    window.addEventListener('pointerdown', warmOnce, { once: true, capture: true });
+    window.addEventListener('keydown', warmOnce, { once: true, capture: true });
+  }
+}
+
+function sendWorkletCmd(type, payload = {}) {
+  if (!workletNode) {
+    return Promise.reject(new Error('AudioWorklet not initialized'));
+  }
+  const id = nextCmdId++;
+  return new Promise((resolve, reject) => {
+    pendingCmds.set(id, { resolve, reject });
+    workletNode.port.postMessage({ id, type, ...payload });
+  });
+}
+
+async function ensureVfsFile(vfsPath, fetchUrl) {
+  if (!vfsPath) return '';
+  if (vfsLoadedSet.has(vfsPath)) return vfsPath;
+  let bytes = fetchedBytesCache.get(vfsPath) || (fetchUrl ? await fetchBinaryCached(fetchUrl) : null);
+  if (!bytes) {
+    // Check catalog lookups
+    const m = findModel(vfsPath);
+    const ir = findIr(vfsPath);
+    if (m?.fetchUrl) bytes = await fetchBinaryCached(m.fetchUrl);
+    else if (ir?.fetchUrl) bytes = await fetchBinaryCached(ir.fetchUrl);
+    else if (vfsPath === '/assets/audio/di-guitar.wav') bytes = await fetchBinaryCached('dsp-assets/audio/di-guitar.wav');
+  }
+  if (!bytes) throw new Error(`Missing binary data for VFS path: ${vfsPath}`);
+  await sendWorkletCmd('writeFile', { path: vfsPath, data: bytes });
+  vfsLoadedSet.add(vfsPath);
+  return vfsPath;
+}
+
+async function ensureAudioEngineReady() {
+  if (workletNode && ioState.workletReady) {
+    if (audioCtx && audioCtx.state === 'suspended') {
+      await audioCtx.resume();
+      emitIoChange();
+    }
+    return;
+  }
+  if (workletInitPromise) {
+    await workletInitPromise;
+    if (audioCtx && audioCtx.state === 'suspended') {
+      await audioCtx.resume();
+    }
+    return;
+  }
+
+  workletInitPromise = (async () => {
+    await initCatalogIfNeeded();
+
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) throw new Error('Web Audio API is not available in this browser');
+    try {
+      audioCtx = new AC({ latencyHint: 'interactive', sampleRate: 48000 });
+    } catch {
+      audioCtx = new AC({ latencyHint: 'interactive' });
+    }
+
+    if (audioCtx.state === 'suspended') {
+      await audioCtx.resume().catch(() => {});
+    }
+
+    if (!audioCtx.audioWorklet) {
+      throw new Error('AudioWorklet requires HTTPS or localhost');
+    }
+
+    const [wasmBinary, workletCode] = await Promise.all([
+      getWasmBinaryPromise(),
+      getWorkletScriptPromise(),
+    ]);
+    const workletBlob = new Blob([workletCode], { type: 'application/javascript' });
+    const workletBlobUrl = URL.createObjectURL(workletBlob);
+    try {
+      await audioCtx.audioWorklet.addModule(workletBlobUrl);
+    } finally {
+      URL.revokeObjectURL(workletBlobUrl);
+    }
+
+    // Pre-fetch initial active paths so worklet constructor gets them immediately in MEMFS.
+    const initialFiles = [];
+    const candidates = [
+      { path: state.telemetry.ampA?.path, item: findModel(state.telemetry.ampA?.path) },
+      { path: state.telemetry.ampB?.path, item: findModel(state.telemetry.ampB?.path) },
+      { path: state.telemetry.pedal?.path, item: findModel(state.telemetry.pedal?.path) },
+      { path: state.telemetry.cabA?.path, item: findIr(state.telemetry.cabA?.path) },
+      { path: state.telemetry.cabB?.path, item: findIr(state.telemetry.cabB?.path) },
+    ];
+    for (const c of candidates) {
+      if (c.path) {
+        try {
+          const data = fetchedBytesCache.get(c.path) || (c.item?.fetchUrl ? await fetchBinaryCached(c.item.fetchUrl) : null);
+          if (data) {
+            initialFiles.push({ path: c.path, data });
+            vfsLoadedSet.add(c.path);
+          }
+        } catch {}
+      }
+    }
+
+    await new Promise((resolve, reject) => {
+      workletNode = new AudioWorkletNode(audioCtx, 'valveforge-processor', {
+        numberOfInputs: 1,
+        numberOfOutputs: 1,
+        outputChannelCount: [2],
+        processorOptions: {
+          wasmBinary: wasmBinary.slice(0),
+          sampleRate: audioCtx.sampleRate,
+          maxBlockSize: 256,
+          files: initialFiles,
+          initialParams: { ...state.params },
+          skinMode: state.skinMode,
+          initialAmpA: state.telemetry.ampA?.path || '',
+          initialAmpB: state.telemetry.ampB?.path || '',
+          initialPedal: state.telemetry.pedal?.path || '',
+          initialCabA: state.telemetry.cabA?.path || '',
+          initialCabB: state.telemetry.cabB?.path || '',
+        },
+      });
+
+      workletNode.port.onmessage = (event) => {
+        const msg = event.data;
+        if (!msg) return;
+        if (msg.type === 'ready') {
+          ioState.workletReady = true;
+          if (Array.isArray(msg.paramSpecs) && msg.paramSpecs.length > 0) {
+            state.paramSpecs = msg.paramSpecs;
+          }
+          workletNode.port.postMessage({ type: 'setParamsBatch', params: { ...state.params } });
+          if (msg.telemetry) emitTelemetry(msg.telemetry);
+          emitIoChange();
+          resolve();
+          return;
+        }
+        if (msg.type === 'initError') {
+          ioState.lastError = msg.error || 'WASM AudioWorklet initialization failed';
+          emitIoChange();
+          reject(new Error(ioState.lastError));
+          return;
+        }
+        if (msg.type === 'telemetry' && msg.telemetry) {
+          emitTelemetry(msg.telemetry);
+          return;
+        }
+        if (msg.type === 'reply' && msg.id !== undefined) {
+          const pending = pendingCmds.get(msg.id);
+          if (pending) {
+            pendingCmds.delete(msg.id);
+            pending.resolve(msg);
+          }
+        }
+      };
+
+      workletNode.onprocessorerror = (ev) => {
+        ioState.lastError = 'AudioWorklet processor error';
+        emitIoChange();
+      };
+
+      workletNode.connect(audioCtx.destination);
+    });
+
+    if (ioState.selectedOutputId && ioState.selectedOutputId !== 'default' && typeof audioCtx.setSinkId === 'function') {
+      await audioCtx.setSinkId(ioState.selectedOutputId).catch(() => {});
+    }
+    emitIoChange();
+  })();
+
+  try {
+    await workletInitPromise;
+  } catch (err) {
+    workletInitPromise = null;
+    throw err;
+  }
+}
+
+function wireSplitterToMerger() {
+  if (!splitterNode || !mergerNode) return;
+  try { splitterNode.disconnect(); } catch {}
+  if (ioState.routing === 'ch2') {
+    splitterNode.connect(mergerNode, 1, 0);
+    splitterNode.connect(mergerNode, 1, 1);
+  } else if (ioState.routing === 'stereo') {
+    splitterNode.connect(mergerNode, 0, 0);
+    splitterNode.connect(mergerNode, 1, 1);
+  } else {
+    // ch1 mono guitar input duplicated cleanly to L & R
+    splitterNode.connect(mergerNode, 0, 0);
+    splitterNode.connect(mergerNode, 0, 1);
+  }
+}
+
+async function refreshAudioDevices() {
+  if (!navigator.mediaDevices || typeof navigator.mediaDevices.enumerateDevices !== 'function') {
+    return { inputs: [], outputs: [] };
+  }
+  const devs = await navigator.mediaDevices.enumerateDevices();
+  ioState.inputs = devs
+    .filter((d) => d.kind === 'audioinput')
+    .map((d, idx) => ({
+      deviceId: d.deviceId || `in-${idx}`,
+      label: d.label || `Audio Input ${idx + 1} (Grant mic permission for name)`,
+    }));
+  ioState.outputs = devs
+    .filter((d) => d.kind === 'audiooutput')
+    .map((d, idx) => ({
+      deviceId: d.deviceId || `out-${idx}`,
+      label: d.label || `Audio Output ${idx + 1}`,
+    }));
+  emitIoChange();
+  return { inputs: ioState.inputs, outputs: ioState.outputs };
+}
+
+async function enableGuitarInput(opts = {}) {
+  ioState.lastError = '';
+  const deviceId = opts.deviceId !== undefined ? opts.deviceId : ioState.selectedInputId;
+  const routing = opts.routing || ioState.routing;
+  ioState.selectedInputId = deviceId || 'default';
+  ioState.routing = routing;
+  saveIoPrefs();
+
+  if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+    ioState.permissionState = 'unsupported';
+    ioState.lastError = 'navigator.mediaDevices.getUserMedia requires HTTPS or localhost';
+    emitIoChange();
+    throw new Error(ioState.lastError);
+  }
+
+  await ensureAudioEngineReady();
+
+  if (mediaStream) {
+    for (const track of mediaStream.getTracks()) track.stop();
+    mediaStream = null;
+  }
+  try { sourceNode?.disconnect(); } catch {}
+  try { splitterNode?.disconnect(); } catch {}
+  try { mergerNode?.disconnect(); } catch {}
+
+  const audioConstraints = {
+    echoCancellation: false,
+    noiseSuppression: false,
+    autoGainControl: false,
+    channelCount: { ideal: 2 },
+    latency: 0.005,
+  };
+  if (deviceId && deviceId !== 'default') {
+    audioConstraints.deviceId = { exact: deviceId };
+  }
+
+  try {
+    mediaStream = await navigator.mediaDevices.getUserMedia({ audio: audioConstraints, video: false });
+    ioState.permissionState = 'granted';
+  } catch (err) {
+    ioState.permissionState = 'denied';
+    ioState.lastError = err && err.message ? err.message : 'Audio input permission denied';
+    emitIoChange();
+    throw err;
+  }
+
+  sourceNode = audioCtx.createMediaStreamSource(mediaStream);
+  sourceNode.channelCountMode = 'max';
+  splitterNode = audioCtx.createChannelSplitter(2);
+  mergerNode = audioCtx.createChannelMerger(2);
+
+  sourceNode.connect(splitterNode);
+  wireSplitterToMerger();
+  mergerNode.connect(workletNode);
+
+  ioState.inputEnabled = true;
+  await sendWorkletCmd('setLiveInputEnabled', { enabled: true }).catch(() => {});
+  await refreshAudioDevices();
+  emitIoChange();
+}
+
+async function disableGuitarInput() {
+  if (mediaStream) {
+    for (const track of mediaStream.getTracks()) track.stop();
+    mediaStream = null;
+  }
+  try { sourceNode?.disconnect(); } catch {}
+  try { splitterNode?.disconnect(); } catch {}
+  try { mergerNode?.disconnect(); } catch {}
+  sourceNode = null;
+  splitterNode = null;
+  mergerNode = null;
+  ioState.inputEnabled = false;
+  if (workletNode) {
+    await sendWorkletCmd('setLiveInputEnabled', { enabled: false }).catch(() => {});
+  }
+  emitIoChange();
+}
+
+async function setInputRouting(routing) {
+  ioState.routing = routing || 'ch1';
+  saveIoPrefs();
+  wireSplitterToMerger();
+  emitIoChange();
+}
+
+async function setOutputDevice(deviceId) {
+  ioState.selectedOutputId = deviceId || 'default';
+  saveIoPrefs();
+  if (audioCtx && typeof audioCtx.setSinkId === 'function') {
+    await audioCtx.setSinkId(ioState.selectedOutputId === 'default' ? '' : ioState.selectedOutputId);
+  }
+  emitIoChange();
+}
+
+export const audioIoApi = {
+  getState: () => ({ ...ioState }),
+  refreshDevices: refreshAudioDevices,
+  enableGuitarInput,
+  disableGuitarInput,
+  setInputRouting,
+  setOutputDevice,
+  onChange: (cb) => {
+    audioIoListeners.add(cb);
+    return () => audioIoListeners.delete(cb);
+  },
+};
+
+function decodeBase64ToBytes(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+export function subscribeWasmTelemetry(cb) {
+  telemetryListeners.add(cb);
+  return () => telemetryListeners.delete(cb);
+}
+
+export async function wasmRpc(method, args = {}) {
+  await initCatalogIfNeeded();
+
+  switch (method) {
+    case 'getInitialState': {
+      return {
+        ok: true,
+        activePresetId: state.activePresetId,
+        skinMode: state.skinMode,
+        effectiveSkin: state.effectiveSkin,
+        params: { ...state.params },
+        paramSpecs: state.paramSpecs,
+        presets: state.presets,
+        models: state.models,
+        irs: state.irs,
+        t3kStatus: state.t3kStatus,
+        telemetry: { ...state.telemetry },
+      };
+    }
+
+    case 'setWindowSize': {
+      return { ok: true };
+    }
+
+    case 'setParam': {
+      const id = String(args.id || '');
+      const val = Number(args.value);
+      state.params[id] = val;
+      if (workletNode && ioState.workletReady) {
+        workletNode.port.postMessage({ type: 'setParam', paramId: id, value: val });
+      }
+      return { ok: true };
+    }
+
+    case 'selectArchetype': {
+      const m = findModel(args.modelId);
+      if (!m) return { ok: false, error: `Unknown model: ${args.modelId}` };
+      const slot = args.slot === 'ampB' ? 'ampB' : 'ampA';
+      const matchCab = args.matchCab !== false;
+
+      if (slot === 'ampA' && m.skin) {
+        state.skinMode = m.skin;
+        state.effectiveSkin = m.skin;
+        state.telemetry.skinMode = m.skin;
+        state.telemetry.effectiveSkin = m.skin;
+      }
+
+      if (workletInitPromise && !ioState.workletReady) {
+        await workletInitPromise.catch(() => {});
+      }
+
+      if (workletNode && ioState.workletReady) {
+        await ensureVfsFile(m.fullPath, m.fetchUrl);
+        if (slot === 'ampA' && m.skin) {
+          await sendWorkletCmd('setSkinMode', { mode: m.skin });
+        }
+        const res = await sendWorkletCmd('loadAmpModel', {
+          slot: slot === 'ampB' ? 1 : 0,
+          path: m.fullPath,
+        });
+        if (matchCab && m.defaultIr) {
+          const ir = findIr(m.defaultIr);
+          if (ir) {
+            await ensureVfsFile(ir.fullPath, ir.fetchUrl);
+            const cabSlotIdx = slot === 'ampB' ? 1 : 0;
+            const cabEnabledParam = slot === 'ampB' ? 'cabBEnabled' : 'cabAEnabled';
+            state.params.cabABypass = 0;
+            state.params[cabEnabledParam] = 1;
+            await sendWorkletCmd('setParamsBatch', { params: { cabABypass: 0, [cabEnabledParam]: 1 } });
+            const cabRes = await sendWorkletCmd('loadCabIr', { slot: cabSlotIdx, path: ir.fullPath });
+            if (cabRes.telemetry) emitTelemetry(cabRes.telemetry);
+          }
+        } else if (res.telemetry) {
+          emitTelemetry(res.telemetry);
+        }
+      } else {
+        state.telemetry[slot] = {
+          ...state.telemetry[slot],
+          loaded: true,
+          path: m.fullPath,
+          name: m.name,
+          architecture: m.architecture,
+          slimmable: true,
+          a2Full: (state.params[slot === 'ampB' ? 'ampBA2Full' : 'ampAA2Full'] ?? 1) >= 0.5,
+          skinHint: m.skin,
+        };
+        if (matchCab && m.defaultIr) {
+          const ir = findIr(m.defaultIr);
+          if (ir) {
+            const cabSlot = slot === 'ampB' ? 'cabB' : 'cabA';
+            const cabEnabledParam = slot === 'ampB' ? 'cabBEnabled' : 'cabAEnabled';
+            state.params.cabABypass = 0;
+            state.params[cabEnabledParam] = 1;
+            state.telemetry[cabSlot] = { ...state.telemetry[cabSlot], loaded: true, path: ir.fullPath, name: ir.name, numChannels: 2, sourceSampleRate: 48000 };
+          }
+        }
+        emitTelemetry(state.telemetry);
+      }
+
+      return {
+        ok: true,
+        params: { ...state.params },
+        telemetry: { ...state.telemetry },
+      };
+    }
+
+    case 'loadModel': {
+      const slot = args.slot || 'ampA';
+      const rawPath = String(args.path || '');
+      const m = findModel(rawPath);
+      const targetPath = m ? m.fullPath : rawPath;
+
+      if (workletInitPromise && !ioState.workletReady) {
+        await workletInitPromise.catch(() => {});
+      }
+
+      if (workletNode && ioState.workletReady) {
+        if (targetPath) await ensureVfsFile(targetPath, m?.fetchUrl);
+        if (slot === 'pedal') {
+          const res = await sendWorkletCmd('loadPedalModel', { path: targetPath });
+          if (res.telemetry) emitTelemetry(res.telemetry);
+          return { ok: res.ok, error: res.error || '', telemetry: { ...state.telemetry } };
+        }
+        const res = await sendWorkletCmd('loadAmpModel', {
+          slot: slot === 'ampB' ? 1 : 0,
+          path: targetPath,
+        });
+        if (res.telemetry) emitTelemetry(res.telemetry);
+        return { ok: res.ok, error: res.error || '', telemetry: { ...state.telemetry } };
+      }
+
+      if (m) {
+        const key = slot === 'pedal' ? 'pedal' : (slot === 'ampB' ? 'ampB' : 'ampA');
+        state.telemetry[key] = { ...state.telemetry[key], loaded: true, path: targetPath, name: m.name, architecture: m.architecture };
+        emitTelemetry(state.telemetry);
+      }
+      return { ok: true, telemetry: { ...state.telemetry } };
+    }
+
+    case 'loadIr': {
+      const slot = args.slot === 'cabB' ? 'cabB' : 'cabA';
+      const rawPath = String(args.path || '');
+      const ir = findIr(rawPath);
+      const targetPath = ir ? ir.fullPath : rawPath;
+
+      if (workletInitPromise && !ioState.workletReady) {
+        await workletInitPromise.catch(() => {});
+      }
+
+      if (workletNode && ioState.workletReady) {
+        if (targetPath) await ensureVfsFile(targetPath, ir?.fetchUrl);
+        const res = await sendWorkletCmd('loadCabIr', {
+          slot: slot === 'cabB' ? 1 : 0,
+          path: targetPath,
+        });
+        if (res.telemetry) emitTelemetry(res.telemetry);
+        return { ok: res.ok, error: res.error || '', telemetry: { ...state.telemetry } };
+      }
+
+      if (ir) {
+        state.telemetry[slot] = { ...state.telemetry[slot], loaded: true, path: targetPath, name: ir.name, numChannels: 2, sourceSampleRate: 48000 };
+        emitTelemetry(state.telemetry);
+      }
+      return { ok: true, telemetry: { ...state.telemetry } };
+    }
+
+    case 'uploadFileBase64': {
+      const safeName = sanitizeFilename(args.filename || 'upload.nam');
+      const kind = args.kind || (safeName.toLowerCase().endsWith('.wav') ? 'ir' : 'nam');
+      const slot = args.slot || '';
+      const bytes = decodeBase64ToBytes(args.base64 || '');
+      const vfsPath = `/uploads/${kind}/${safeName}`;
+      fetchedBytesCache.set(vfsPath, bytes);
+
+      await ensureAudioEngineReady();
+      await sendWorkletCmd('writeFile', { path: vfsPath, data: bytes });
+      vfsLoadedSet.add(vfsPath);
+
+      let res;
+      if (kind === 'ir' || slot === 'cabA' || slot === 'cabB') {
+        if (!findIr(vfsPath)) {
+          state.irs.push({
+            id: safeName.replace(/\.wav$/i, ''),
+            file: safeName,
+            fullPath: vfsPath,
+            name: safeName,
+            cabSkin: 'cab_boutique_weave',
+            speaker: 'User Uploaded IR',
+            source: 'Local Browser Import',
+            isBundled: false,
+          });
+        }
+        res = await sendWorkletCmd('loadCabIr', { slot: slot === 'cabB' ? 1 : 0, path: vfsPath });
+      } else if (slot === 'pedal') {
+        res = await sendWorkletCmd('loadPedalModel', { path: vfsPath });
+      } else {
+        if (!findModel(vfsPath)) {
+          state.models.push({
+            id: safeName.replace(/\.nam$/i, ''),
+            file: safeName,
+            fullPath: vfsPath,
+            name: safeName.replace(/\.nam$/i, ''),
+            make: 'USER',
+            gearType: 'amp',
+            skin: state.effectiveSkin || 'morgan_ac20',
+            architecture: 'NAM Capture',
+            description: 'Uploaded into browser WebAssembly MEMFS',
+            isBundled: false,
+          });
+        }
+        res = await sendWorkletCmd('loadAmpModel', { slot: slot === 'ampB' ? 1 : 0, path: vfsPath });
+      }
+      if (res?.telemetry) emitTelemetry(res.telemetry);
+      return {
+        ok: res ? Boolean(res.ok) : true,
+        error: res?.error || '',
+        path: vfsPath,
+        models: state.models,
+        irs: state.irs,
+        telemetry: { ...state.telemetry },
+      };
+    }
+
+    case 'browseLocalFile': {
+      const kind = args.kind || 'nam';
+      const slot = args.slot || (kind === 'ir' ? 'cabA' : 'ampA');
+      return new Promise((resolve) => {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = kind === 'ir' ? '.wav' : '.nam,.wav';
+        input.onchange = async () => {
+          const file = input.files && input.files[0];
+          if (!file) {
+            resolve({ ok: false, error: 'Cancelled' });
+            return;
+          }
+          const bytes = new Uint8Array(await file.arrayBuffer());
+          const actualKind = file.name.toLowerCase().endsWith('.wav') ? 'ir' : 'nam';
+          const vfsPath = `/uploads/${actualKind}/${sanitizeFilename(file.name)}`;
+          fetchedBytesCache.set(vfsPath, bytes);
+          await ensureAudioEngineReady();
+          await sendWorkletCmd('writeFile', { path: vfsPath, data: bytes });
+          vfsLoadedSet.add(vfsPath);
+
+          let res;
+          if (actualKind === 'ir' || slot === 'cabA' || slot === 'cabB') {
+            res = await sendWorkletCmd('loadCabIr', { slot: slot === 'cabB' ? 1 : 0, path: vfsPath });
+          } else if (slot === 'pedal') {
+            res = await sendWorkletCmd('loadPedalModel', { path: vfsPath });
+          } else {
+            res = await sendWorkletCmd('loadAmpModel', { slot: slot === 'ampB' ? 1 : 0, path: vfsPath });
+          }
+          if (res?.telemetry) emitTelemetry(res.telemetry);
+          resolve({
+            ok: res ? Boolean(res.ok) : true,
+            error: res?.error || '',
+            path: vfsPath,
+            models: state.models,
+            irs: state.irs,
+            telemetry: { ...state.telemetry },
+          });
+        };
+        input.click();
+      });
+    }
+
+    case 'selectPreset': {
+      const p = applyMirrorPreset(args.id);
+      if (!p) return { ok: false, error: 'Preset not found' };
+
+      if (workletInitPromise && !ioState.workletReady) {
+        await workletInitPromise.catch(() => {});
+      }
+
+      if (workletNode && ioState.workletReady) {
+        const toLoad = [
+          findModel(p.ampAModel),
+          findModel(p.ampBModel),
+          findModel(p.pedalModel),
+          findIr(p.cabAIr),
+          findIr(p.cabBIr),
+        ].filter(Boolean);
+        await Promise.all(toLoad.map((item) => ensureVfsFile(item.fullPath, item.fetchUrl).catch(() => {})));
+        await sendWorkletCmd('setParamsBatch', { params: { ...state.params } });
+        await sendWorkletCmd('setSkinMode', { mode: state.skinMode });
+
+        const aPath = findModel(p.ampAModel)?.fullPath || p.ampAModel || '';
+        const bPath = findModel(p.ampBModel)?.fullPath || p.ampBModel || '';
+        const pedPath = findModel(p.pedalModel)?.fullPath || p.pedalModel || '';
+        const cAPath = findIr(p.cabAIr)?.fullPath || p.cabAIr || '';
+        const cBPath = findIr(p.cabBIr)?.fullPath || p.cabBIr || '';
+
+        if (aPath) await sendWorkletCmd('loadAmpModel', { slot: 0, path: aPath });
+        if (bPath) await sendWorkletCmd('loadAmpModel', { slot: 1, path: bPath });
+        if (pedPath) await sendWorkletCmd('loadPedalModel', { path: pedPath });
+        if (cAPath) await sendWorkletCmd('loadCabIr', { slot: 0, path: cAPath });
+        const finalRes = cBPath
+          ? await sendWorkletCmd('loadCabIr', { slot: 1, path: cBPath })
+          : await sendWorkletCmd('getState', {});
+        if (finalRes?.telemetry) emitTelemetry(finalRes.telemetry);
+      } else {
+        emitTelemetry(state.telemetry);
+      }
+
+      return {
+        ok: true,
+        activePresetId: state.activePresetId,
+        params: { ...state.params },
+        telemetry: { ...state.telemetry },
+      };
+    }
+
+    case 'saveUserPreset': {
+      const name = String(args.name || 'Custom Web Rig').trim() || 'Custom Web Rig';
+      const id = 'user-' + sanitizeFilename(name.toLowerCase());
+      const newPreset = {
+        id,
+        name,
+        category: 'User',
+        skin: state.skinMode || state.effectiveSkin || 'auto',
+        ampAModel: state.telemetry.ampA?.path || '',
+        ampBModel: state.telemetry.ampB?.path || '',
+        pedalModel: state.telemetry.pedal?.path || '',
+        cabAIr: state.telemetry.cabA?.path || '',
+        cabBIr: state.telemetry.cabB?.path || '',
+        isUserPreset: true,
+        params: { ...state.params },
+      };
+      const userList = loadUserPresets().filter((x) => x.id !== id);
+      userList.push(newPreset);
+      writeUserPresets(userList);
+      state.presets = [
+        ...state.presets.filter((x) => !x.isUserPreset),
+        ...userList,
+      ];
+      state.activePresetId = id;
+      return { ok: true, activePresetId: id, presets: state.presets };
+    }
+
+    case 'setAuditionState': {
+      auditionState = {
+        playing: Boolean(args.playing),
+        loop: args.loop !== false,
+        rawBypass: Boolean(args.rawBypass),
+      };
+      await ensureAudioEngineReady();
+      if (!auditionWavLoaded) {
+        await ensureVfsFile('/assets/audio/di-guitar.wav', 'dsp-assets/audio/di-guitar.wav');
+        await sendWorkletCmd('loadAuditionWav', { path: '/assets/audio/di-guitar.wav' });
+        auditionWavLoaded = true;
+      }
+      const res = await sendWorkletCmd('setAuditionState', auditionState);
+      if (res?.telemetry) emitTelemetry(res.telemetry);
+      return { ok: true, telemetry: { ...state.telemetry } };
+    }
+
+    case 't3kConfigureKey':
+    case 't3kStartAuth':
+    case 't3kDisconnect':
+    case 't3kDownloadAndLoad': {
+      return {
+        ok: false,
+        error: 'Cloud OAuth sync requires desktop/plugin host; drag & drop any .NAM or .WAV into the Vault.',
+        t3kStatus: state.t3kStatus,
+      };
+    }
+
+    case 't3kBrowse': {
+      const q = String(args.query || '').toLowerCase();
+      const gear = String(args.gear || 'all');
+      const tones = state.models
+        .filter((m) => (gear === 'all' || m.gearType === gear))
+        .filter((m) => !q || m.name.toLowerCase().includes(q) || m.description?.toLowerCase().includes(q))
+        .map((m) => ({
+          id: m.id,
+          name: m.name,
+          creator: 'Bundled A2 Vault',
+          gear: m.gearType || 'amp',
+          description: m.description || '',
+          localPath: m.fullPath,
+          isBundled: true,
+        }));
+      return {
+        ok: true,
+        tones,
+        source: 'WebAssembly Bundled A2 Catalog (drop external .nam/.wav files directly into Vault)',
+      };
+    }
+
+    default:
+      return { ok: false, error: `Unsupported WASM RPC: ${method}` };
+  }
+}

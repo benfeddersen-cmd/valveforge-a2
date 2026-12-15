@@ -1,0 +1,49 @@
+:root {
+  --font-display: 'Inter', 'Helvetica Neue', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', 'Consolas', monospace;
+  --font-plate: 'Oswald', 'Arial Narrow', 'Helvetica Condensed', sans-serif;
+
+  --stage-bg: #070709;
+  --bar-bg: #0a0b0d;
+  --util-bg: #0e1013;
+  --border-hairline: #1b1d23;
+  --border-soft: #282c35;
+
+  --text-light: #e4e7ec;
+  --text-dim: #7b828f;
+  --text-muted: #505662;
+  --accent-amber: #d4a656;
+  --accent-green: #4ade80;
+  --accent-red: #e05454;
+  --accent-cyan: #67b6e3;
+
+  --s: 1;
+  --res-supersample: 1;
+  --amp-scale: 1;
+  --tube-glow: 0.25;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--stage-bg);
+  color: var(--text-light);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  -webkit-font-smoothing: antialiased;
+}
+
+input, select, textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
