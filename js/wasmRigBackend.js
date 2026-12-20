@@ -142,6 +142,7 @@ let workletScriptPromise = null;
 const preloadedSprites = [];
 
 const PRELOAD_SPRITE_URLS = [
+  'assets/amps/diezel_vh4.webp',
   'assets/amps/fender_deluxe.webp',
   'assets/amps/fender_supersonic.webp',
   'assets/amps/marshall_jcm800.webp',
@@ -149,9 +150,12 @@ const PRELOAD_SPRITE_URLS = [
   'assets/amps/matchless_ac30.webp',
   'assets/amps/mesa_rectifier_revc.webp',
   'assets/amps/morgan_ac20.webp',
-  'assets/amps/orange_rockerverb.webp',
+  'assets/amps/orange_or100.webp',
+  'assets/amps/orange_or30.webp',
   'assets/amps/peavey_5150.webp',
+  'assets/amps/prs_mt15.webp',
   'assets/amps/soldano_slo100.webp',
+  'assets/amps/tworock_classic.webp',
   'assets/cabs/cab_boutique_weave.webp',
   'assets/cabs/cab_fender_silver.webp',
   'assets/cabs/cab_highgain_4x12.webp',
@@ -163,6 +167,7 @@ const PRELOAD_SPRITE_URLS = [
   'assets/hw/footswitch_3pdt.webp',
   'assets/hw/jack_socket.webp',
   'assets/hw/jewel_amber.webp',
+  'assets/hw/jewel_blue.webp',
   'assets/hw/jewel_red.webp',
   'assets/hw/led_amber_off.webp',
   'assets/hw/led_amber_on.webp',
@@ -185,6 +190,7 @@ const PRELOAD_SPRITE_URLS = [
   'assets/knobs/knurled_chrome.webp',
   'assets/knobs/marshall_gold.webp',
   'assets/knobs/soldano_fluted.webp',
+  'assets/knobs/tworock_silver.webp',
   'assets/stages/eq_rack_scene.webp',
   'assets/stages/fx_rack_bay_scene.webp',
   'assets/stages/pedalboard_wired_scene.webp',
@@ -286,7 +292,8 @@ function sanitizeFilename(name) {
 
 function findModel(idOrFileOrPath) {
   if (!idOrFileOrPath) return null;
-  const q = String(idOrFileOrPath);
+  let q = String(idOrFileOrPath);
+  if (q === 'orange-rockerverb' || q === 'orange_rockerverb') q = 'orange-or100';
   return state.models.find(
     (m) => m.fullPath === q || m.file === q || m.id === q || m.skin === q || (m.fullPath && q.endsWith('/' + m.file)),
   ) || null;

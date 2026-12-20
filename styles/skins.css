@@ -1,15 +1,20 @@
 /* ==========================================================================
-   10 AMP ARCHETYPE ACCENTS & HARDWARE SKIN TOKENS
+   12 AMP ARCHETYPE ACCENTS & HARDWARE SKIN TOKENS (+ retained Vault skins)
    Muted studio hardware accents (no neon saturation)
    ========================================================================== */
 
 [data-skin="morgan_ac20"]        { --skin-accent: #cbbda2; --badge-glow: rgba(203, 189, 162, 0.16); }
 [data-skin="fender_deluxe"]      { --skin-accent: #9bbbd4; --badge-glow: rgba(155, 187, 212, 0.16); }
-[data-skin="fender_supersonic"]  { --skin-accent: #d4c9af; --badge-glow: rgba(212, 201, 175, 0.16); }
+[data-skin="fender_supersonic"]  { --skin-accent: #b8c6d4; --badge-glow: rgba(184, 198, 212, 0.16); }
+[data-skin="tworock_classic"]    { --skin-accent: #cfd6de; --badge-glow: rgba(207, 214, 222, 0.16); }
 [data-skin="matchless_ac30"]     { --skin-accent: #d4b97c; --badge-glow: rgba(212, 185, 124, 0.18); }
 [data-skin="marshall_jmp"]       { --skin-accent: #cfa85f; --badge-glow: rgba(207, 168, 95, 0.18); }
 [data-skin="marshall_jcm800"]    { --skin-accent: #d6b166; --badge-glow: rgba(214, 177, 102, 0.18); }
+[data-skin="orange_or100"]       { --skin-accent: #df8e4b; --badge-glow: rgba(223, 142, 75, 0.18); }
+[data-skin="orange_or30"]        { --skin-accent: #e09c5a; --badge-glow: rgba(224, 156, 90, 0.18); }
+[data-skin="orange_rockerverb"]  { --skin-accent: #df8e4b; --badge-glow: rgba(223, 142, 75, 0.18); }
+[data-skin="prs_mt15"]           { --skin-accent: #d4665c; --badge-glow: rgba(212, 102, 92, 0.18); }
 [data-skin="peavey_5150"]        { --skin-accent: #c77b72; --badge-glow: rgba(199, 123, 114, 0.18); }
-[data-skin="orange_rockerverb"]  { --skin-accent: #d89056; --badge-glow: rgba(216, 144, 86, 0.18); }
 [data-skin="soldano_slo100"]     { --skin-accent: #c4ccd8; --badge-glow: rgba(196, 204, 216, 0.16); }
+[data-skin="diezel_vh4"]         { --skin-accent: #bcc6d1; --badge-glow: rgba(188, 198, 209, 0.16); }
 [data-skin="mesa_rectifier_revc"]{ --skin-accent: #cc7a62; --badge-glow: rgba(204, 122, 98, 0.18); }

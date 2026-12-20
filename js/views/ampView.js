@@ -1,17 +1,19 @@
 // AMP HEAD STAGE VIEW: Full-stage hyperrealistic amp + matching cab with fluid --amp-scale ResizeObserver,
-// calibrated faceplate controls + radial ticks, mounted hex jack sockets, flush Switchcraft plug, and 10-column bar.
+// opposite-side switches/jewel matching 12/12 real reference photos, Orange bay grid alignment,
+// centered in-tab OR 100 / OR 30 model selector, mounted hex jack sockets, flush Switchcraft plug, and 11-column bar.
 
 import { ARCHETYPE_ORDER, SKIN_CONFIGS, getOrangeGlyph } from './ampSkinLayouts.js';
 
 export function buildAmpView(root, ctx) {
   let editingSlot = 'A'; // 'A' or 'B'
   let activeRenderedSkin = '';
+  let lastOrangeModelId = 'orange-or100';
 
   root.innerHTML = `
     <div class="amp-stage-canvas" id="amp-stage-canvas">
       <img id="amp-hero-img" class="amp-hero-img" src="assets/amps/morgan_ac20.webp" alt="Studio Amplifier Head" />
 
-      <!-- Calm Borderless Top HUD (Dual Chain A/B, Active Capture, OS & Output Calibration) -->
+      <!-- Calm Borderless Top HUD (Dual Chain A/B, Optional Orange OR 100 / OR 30 Switcher, OS & Output Calibration) -->
       <div class="amp-stage-hud">
         <div class="amp-hud-pill">
           <button id="btn-edit-amp-a" class="hud-slot-btn active" type="button">AMP A</button>
@@ -20,6 +22,12 @@ export function buildAmpView(root, ctx) {
             <span id="amp-capture-name">Morgan AC20 Deluxe</span>
             <span id="amp-capture-meta" class="hud-capture-sub">A2-FULL</span>
           </button>
+        </div>
+
+        <div class="amp-hud-pill amp-hud-variant-pill" id="orange-variant-pill" hidden role="group" aria-label="Orange Amplifier Model Selector">
+          <span class="hud-variant-title">ORANGE MODEL</span>
+          <button id="btn-orange-or100" class="hud-slot-btn hud-variant-btn active" data-model-id="orange-or100" data-skin="orange_or100" type="button">OR 100</button>
+          <button id="btn-orange-or30" class="hud-slot-btn hud-variant-btn" data-model-id="orange-or30" data-skin="orange_or30" type="button">OR 30</button>
         </div>
 
         <div class="amp-hud-pill">
@@ -45,12 +53,12 @@ export function buildAmpView(root, ctx) {
         <img src="assets/hw/cable_plug_right.webp" alt="" draggable="false" />
       </div>
 
-      <!-- Bottom 10-Column Symmetrical Architectural Selector Bar -->
+      <!-- Bottom 11-Column Symmetrical Architectural Selector Bar (Orange tab switches OR 100 / OR 30) -->
       <div class="amp-archetype-bar" id="amp-archetype-bar" role="group" aria-label="Amplifier Archetype Selector">
         ${ARCHETYPE_ORDER.map((a) => `
-          <button class="arch-badge-btn" data-skin="${a.id}" data-model-id="${a.modelId}" type="button" title="${a.make} ${a.badge}">
+          <button class="arch-badge-btn" data-skin="${a.id}" data-model-id="${a.modelId}" ${a.skins ? `data-skins="${a.skins.join(',')}"` : ''} type="button" title="${a.make} ${a.inactiveBadge || a.badge}">
             <span class="arch-badge-make">${a.make}</span>
-            <span class="arch-badge-code">${a.badge}</span>
+            <span class="arch-badge-code">${a.inactiveBadge || a.badge}</span>
           </button>
         `).join('')}
       </div>
@@ -63,6 +71,9 @@ export function buildAmpView(root, ctx) {
   const jacksLayer = root.querySelector('#amp-jacks-layer');
   const plateOverlay = root.querySelector('#amp-faceplate-overlay');
   const cableEl = root.querySelector('#amp-cable-overlay');
+  const orangeVariantPill = root.querySelector('#orange-variant-pill');
+  const btnOr100 = root.querySelector('#btn-orange-or100');
+  const btnOr30 = root.querySelector('#btn-orange-or30');
   const selOs = root.querySelector('#sel-amp-oversampling');
   const selOut = root.querySelector('#sel-amp-outmode');
   const btnA = root.querySelector('#btn-edit-amp-a');
@@ -105,9 +116,18 @@ export function buildAmpView(root, ctx) {
   k.registerCustom('ampAOutputMode', () => syncSelectsFromState());
   k.registerCustom('ampBOutputMode', () => syncSelectsFromState());
 
+  function resolveActiveSkin(tel) {
+    if (!tel) return 'morgan_ac20';
+    const slotTel = editingSlot === 'B' ? tel.ampB : tel.ampA;
+    if (editingSlot === 'B' && slotTel?.skinHint) return slotTel.skinHint;
+    const raw = tel.effectiveSkin || 'morgan_ac20';
+    return raw === 'orange_rockerverb' ? 'orange_or100' : raw;
+  }
+
   function renderFaceplateControls(skinId) {
-    const cfg = SKIN_CONFIGS[skinId] || SKIN_CONFIGS.morgan_ac20;
-    activeRenderedSkin = skinId;
+    const normalizedSkin = skinId === 'orange_rockerverb' ? 'orange_or100' : skinId;
+    const cfg = SKIN_CONFIGS[normalizedSkin] || SKIN_CONFIGS.morgan_ac20;
+    activeRenderedSkin = normalizedSkin;
 
     heroImg.src = cfg.image;
     updateStageScale();
@@ -117,6 +137,8 @@ export function buildAmpView(root, ctx) {
     plateOverlay.style.width = `${cfg.plate.width}%`;
     plateOverlay.style.height = `${cfg.plate.height}%`;
     plateOverlay.style.color = cfg.ink;
+    plateOverlay.style.padding = cfg.orangeBays ? '0' : (cfg.compactPlate ? '0 0.8%' : '0 1.4%');
+    plateOverlay.classList.toggle('compact-plate', Boolean(cfg.compactPlate));
 
     // Render mounted hex 1/4" jack socket at active input and optional secondary dual-input jack
     const jacksHtml = [
@@ -147,28 +169,43 @@ export function buildAmpView(root, ctx) {
     const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
     const isRightCable = cfg.cable.side === 'right';
     const hasSecondJack = Boolean(cfg.cable.secondaryJackOffset);
-    const cablePadPct = hasSecondJack ? '9.2%' : '6.8%';
+    const cablePadPct = cfg.cablePadPct || (hasSecondJack ? '9.6%' : '6.8%');
 
+    const swInk = cfg.switchInk || cfg.ink;
+    const swShadow = cfg.switchTextShadow || cfg.textShadow;
+    const jewelToneClass = cfg.jewelTone === 'blue' ? 'jewel-blue' : (cfg.jewelTone === 'red' ? 'jewel-red' : 'jewel-amber');
     const jewelHtml = cfg.jewelSrc
-      ? `<img class="pilot-jewel-sprite" src="${cfg.jewelSrc}" alt="Power" draggable="false" />`
+      ? `<img class="pilot-jewel-sprite ${jewelToneClass}" src="${cfg.jewelSrc}" alt="Power" draggable="false" />`
       : '';
     const badgeHtml = cfg.plateBadge
-      ? `<div class="plate-model-box" style="color:${cfg.ink};text-shadow:${cfg.textShadow};">${cfg.plateBadge}</div>`
+      ? `<div class="plate-model-box" style="color:${swInk};text-shadow:${swShadow};">${cfg.plateBadge}</div>`
       : '';
 
-    plateOverlay.innerHTML = `
-      <div class="plate-left-cluster" style="margin-left:${isRightCable ? '0' : cablePadPct};">
-        <div id="host-plate-a2"></div>
-        <div id="host-plate-eq"></div>
-        ${badgeHtml}
-        ${!isRightCable ? jewelHtml : ''}
-      </div>
-      <div class="plate-knobs-row" id="host-plate-knobs"></div>
-      <div class="plate-right-cluster" style="margin-right:${isRightCable ? cablePadPct : '0'};">
-        ${isDual ? `<div id="host-plate-pan"></div>` : ''}
-        ${isRightCable ? jewelHtml : ''}
-      </div>
-    `;
+    const switchesHtml = `<div id="host-plate-a2"></div><div id="host-plate-eq"></div>`;
+    const panHtml = isDual ? `<div id="host-plate-pan"></div>` : '';
+
+    // Physically accurate topology: switches + jewel sit on the OPPOSITE side of the faceplate from the input jack
+    const leftClusterContent = isRightCable
+      ? `${switchesHtml}${badgeHtml}${jewelHtml}`
+      : `${panHtml}`;
+    const rightClusterContent = isRightCable
+      ? `${panHtml}`
+      : `${jewelHtml}${badgeHtml}${switchesHtml}`;
+
+    if (cfg.orangeBays) {
+      const b = cfg.orangeBays;
+      plateOverlay.innerHTML = `
+        <div class="plate-left-cluster" style="width:${b.leftPct}%;justify-content:center;">${leftClusterContent}</div>
+        <div class="plate-knobs-row" id="host-plate-knobs" style="width:${b.centerPct}%;flex:0 0 ${b.centerPct}%;padding:0 0.8%;"></div>
+        <div class="plate-right-cluster" style="width:${b.rightPct}%;justify-content:center;">${rightClusterContent}</div>
+      `;
+    } else {
+      plateOverlay.innerHTML = `
+        <div class="plate-left-cluster" style="margin-left:${isRightCable ? '0' : cablePadPct};">${leftClusterContent}</div>
+        <div class="plate-knobs-row" id="host-plate-knobs"></div>
+        <div class="plate-right-cluster" style="margin-right:${isRightCable ? cablePadPct : '0'};">${rightClusterContent}</div>
+      `;
+    }
 
     const sw1Variant = cfg.switchVariant === 'rocker' ? 'rocker-red' : 'toggle';
     const sw2Variant = cfg.switchVariant === 'rocker' ? 'rocker-amber' : 'toggle';
@@ -180,8 +217,8 @@ export function buildAmpView(root, ctx) {
       offText: 'LITE',
       variant: sw1Variant,
       defaultVal: ctx.state.params[`${prefix}A2Full`] ?? 1,
-      labelColor: cfg.ink,
-      textShadow: cfg.textShadow,
+      labelColor: swInk,
+      textShadow: swShadow,
     });
 
     k.createHardwareSwitch(plateOverlay.querySelector('#host-plate-eq'), {
@@ -191,8 +228,8 @@ export function buildAmpView(root, ctx) {
       offText: 'BYP',
       variant: sw2Variant,
       defaultVal: ctx.state.params[`${prefix}EqEnabled`] ?? 1,
-      labelColor: cfg.ink,
-      textShadow: cfg.textShadow,
+      labelColor: swInk,
+      textShadow: swShadow,
     });
 
     const knobSpecs = [
@@ -230,21 +267,24 @@ export function buildAmpView(root, ctx) {
     }
 
     if (isDual) {
-      k.createSpriteKnob(plateOverlay.querySelector('#host-plate-pan'), {
-        id: `${prefix}Pan`,
-        label: `PAN ${editingSlot}`,
-        sprite: cfg.knobSprite,
-        sizePx: Math.max(28, cfg.knobSizePx - 8),
-        showTicks,
-        tickColor: cfg.tickColor,
-        min: -1,
-        max: 1,
-        defaultVal: editingSlot === 'B' ? 0.75 : -0.75,
-        step: 0.01,
-        decimals: 2,
-        labelColor: cfg.ink,
-        textShadow: cfg.textShadow,
-      });
+      const panHost = plateOverlay.querySelector('#host-plate-pan');
+      if (panHost) {
+        k.createSpriteKnob(panHost, {
+          id: `${prefix}Pan`,
+          label: `PAN ${editingSlot}`,
+          sprite: cfg.knobSprite,
+          sizePx: Math.max(24, cfg.knobSizePx - 8),
+          showTicks,
+          tickColor: cfg.tickColor,
+          min: -1,
+          max: 1,
+          defaultVal: editingSlot === 'B' ? 0.75 : -0.75,
+          step: 0.01,
+          decimals: 2,
+          labelColor: swInk,
+          textShadow: swShadow,
+        });
+      }
     }
 
     k.applyAll(ctx.state.params);
@@ -254,7 +294,8 @@ export function buildAmpView(root, ctx) {
     editingSlot = slot;
     btnA.classList.toggle('active', slot === 'A');
     btnB.classList.toggle('active', slot === 'B');
-    renderFaceplateControls(activeRenderedSkin || 'morgan_ac20');
+    const nextSkin = ctx.state.telemetry ? resolveActiveSkin(ctx.state.telemetry) : (activeRenderedSkin || 'morgan_ac20');
+    renderFaceplateControls(nextSkin);
     syncSelectsFromState();
     if (ctx.state.telemetry) updateTelemetry(ctx.state.telemetry);
   };
@@ -266,9 +307,18 @@ export function buildAmpView(root, ctx) {
     ctx.openVault(editingSlot === 'B' ? 'ampB' : 'ampA', 'local');
   });
 
+  const selectVariant = async (modelId) => {
+    lastOrangeModelId = modelId;
+    const matchCab = document.getElementById('btn-match-cab')?.classList.contains('active') ?? true;
+    await ctx.selectArchetype(editingSlot === 'B' ? 'ampB' : 'ampA', modelId, matchCab);
+  };
+
+  btnOr100.addEventListener('click', () => selectVariant('orange-or100'));
+  btnOr30.addEventListener('click', () => selectVariant('orange-or30'));
+
   root.querySelectorAll('.arch-badge-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const modelId = btn.dataset.modelId;
+      const modelId = btn.dataset.skin === 'orange_or100' ? lastOrangeModelId : btn.dataset.modelId;
       const matchCab = document.getElementById('btn-match-cab')?.classList.contains('active') ?? true;
       await ctx.selectArchetype(editingSlot === 'B' ? 'ampB' : 'ampA', modelId, matchCab);
     });
@@ -279,12 +329,20 @@ export function buildAmpView(root, ctx) {
 
   function updateTelemetry(tel) {
     if (!tel) return;
-    const skin = tel.effectiveSkin || 'morgan_ac20';
+    const skin = resolveActiveSkin(tel);
     const curDual = prevDualState();
     if (skin !== activeRenderedSkin || curDual !== lastDualState) {
       lastDualState = curDual;
       renderFaceplateControls(skin);
     }
+
+    const isOrange = skin === 'orange_or100' || skin === 'orange_or30';
+    if (isOrange) {
+      lastOrangeModelId = skin === 'orange_or30' ? 'orange-or30' : 'orange-or100';
+    }
+    orangeVariantPill.hidden = !isOrange;
+    btnOr100.classList.toggle('active', skin === 'orange_or100');
+    btnOr30.classList.toggle('active', skin === 'orange_or30');
 
     const model = editingSlot === 'B' ? tel.ampB : tel.ampA;
     const nameEl = root.querySelector('#amp-capture-name');
@@ -301,7 +359,15 @@ export function buildAmpView(root, ctx) {
     }
 
     root.querySelectorAll('.arch-badge-btn').forEach((b) => {
-      b.classList.toggle('active', b.dataset.skin === skin);
+      const skinList = b.dataset.skins ? b.dataset.skins.split(',') : [b.dataset.skin];
+      const isActive = skinList.includes(skin);
+      b.classList.toggle('active', isActive);
+      if (b.dataset.skin === 'orange_or100') {
+        const codeEl = b.querySelector('.arch-badge-code');
+        if (codeEl) {
+          codeEl.textContent = isActive ? (skin === 'orange_or30' ? 'OR 30' : 'OR 100') : 'OR 100 / 30';
+        }
+      }
     });
   }
 

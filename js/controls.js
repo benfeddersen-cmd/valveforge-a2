@@ -301,6 +301,13 @@ export class KnobRegistry {
     dial.appendChild(shade);
 
     unitEl.appendChild(tooltip);
+    if (hieroglyphSvg) {
+      const glyphEl = document.createElement('div');
+      glyphEl.className = 'sprite-knob-glyph';
+      glyphEl.style.color = labelColor;
+      glyphEl.innerHTML = hieroglyphSvg;
+      unitEl.appendChild(glyphEl);
+    }
     unitEl.appendChild(dial);
 
     if (!hideLabel) {
@@ -308,11 +315,7 @@ export class KnobRegistry {
       lblRow.className = 'sprite-knob-label';
       lblRow.style.color = labelColor;
       lblRow.style.textShadow = textShadow;
-      if (hieroglyphSvg) {
-        lblRow.innerHTML = `<span style="display:inline-flex;align-items:center;gap:2px;">${hieroglyphSvg}<span>${label}</span></span>`;
-      } else {
-        lblRow.textContent = label;
-      }
+      lblRow.textContent = label;
       unitEl.appendChild(lblRow);
     }
 

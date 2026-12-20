@@ -205,8 +205,8 @@ export function buildCabsView(root, ctx) {
     const s = `${irPath || ''} ${irName || ''}`.toLowerCase();
     if (s.includes('orange') || s.includes('ppc')) return 'cab_orange_ppc412';
     if (s.includes('fender') || s.includes('deluxe') || s.includes('supersonic')) return 'cab_fender_silver';
-    if (s.includes('morgan') || s.includes('matchless') || s.includes('alnico')) return 'cab_boutique_weave';
-    if (s.includes('5150') || s.includes('mesa') || s.includes('recto') || s.includes('soldano')) return 'cab_highgain_4x12';
+    if (s.includes('morgan') || s.includes('matchless') || s.includes('alnico') || s.includes('tworock') || s.includes('two-rock')) return 'cab_boutique_weave';
+    if (s.includes('5150') || s.includes('mesa') || s.includes('recto') || s.includes('soldano') || s.includes('diezel') || s.includes('prs')) return 'cab_highgain_4x12';
     return 'cab_marshall_4x12';
   }
 

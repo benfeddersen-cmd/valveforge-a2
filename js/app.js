@@ -335,9 +335,12 @@ function onTelemetry(tel) {
   document.getElementById('chip-amp-a').textContent = `AMP: ${ampLabel}`;
   const a2Mode = tel.ampA?.slimmable ? (tel.ampA.a2Full ? 'A2-FULL' : 'A2-LITE') : (tel.ampA?.architecture || 'NAM');
   document.getElementById('chip-a2-mode').textContent = a2Mode;
+  const cabMeta = (state.irs || []).find(
+    (x) => x.fullPath === tel.cabA?.path || x.id === tel.cabA?.name || x.file === tel.cabA?.name,
+  );
   const cabLabel = (state.params.cabABypass >= 0.5)
     ? 'BYPASSED'
-    : (tel.cabA?.loaded ? tel.cabA.name : 'No IR');
+    : (tel.cabA?.loaded ? (cabMeta?.name || tel.cabA.name) : 'No IR');
   document.getElementById('chip-cab-a').textContent = `CAB: ${cabLabel}`;
 
   const playBtn = document.getElementById('btn-audition-play');
