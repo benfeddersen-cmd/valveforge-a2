@@ -9,8 +9,8 @@
       "ampAModel": "morgan-ac20.nam",
       "ampBModel": "fender-deluxe.nam",
       "pedalModel": "pedal-klon-centaur-a2.nam",
-      "cabAIr": "cab-morgan-ac20-1x12.wav",
-      "cabBIr": "cab-fender-deluxe-1x12.wav",
+      "cabAIr": "ya-vx15-112-blue.vfcab",
+      "cabBIr": "",
       "params": {
         "dualChainEnabled": 0,
         "ampAA2Full": 1,
@@ -36,7 +36,16 @@
         "delayEnabled": 0,
         "chorusEnabled": 0,
         "widenerWidth": 1.15,
-        "widenerSpread": 0.18
+        "widenerSpread": 0.18,
+        "cabMixMode": 0,
+        "cabMic1Model": 1,
+        "cabMic2Model": 11,
+        "cabMic1Position": 0.34,
+        "cabMic2Position": 0.38,
+        "cabMic1LevelDb": 0.0,
+        "cabMic2LevelDb": -5.0,
+        "cabAPan": -0.05,
+        "cabBPan": 0.05
       }
     },
     {
@@ -47,8 +56,8 @@
       "ampAModel": "fender-deluxe.nam",
       "ampBModel": "morgan-ac20.nam",
       "pedalModel": "pedal-klon-centaur-a2.nam",
-      "cabAIr": "cab-fender-deluxe-1x12.wav",
-      "cabBIr": "cab-fender-supersonic-2x12.wav",
+      "cabAIr": "ya-ftwn-212-d120.vfcab",
+      "cabBIr": "",
       "params": {
         "dualChainEnabled": 0,
         "ampAA2Full": 1,
@@ -71,7 +80,16 @@
         "reverbMix": 0.28,
         "reverbDecay": 0.52,
         "widenerWidth": 1.15,
-        "widenerSpread": 0.18
+        "widenerSpread": 0.18,
+        "cabMixMode": 0,
+        "cabMic1Model": 1,
+        "cabMic2Model": 11,
+        "cabMic1Position": 0.34,
+        "cabMic2Position": 0.38,
+        "cabMic1LevelDb": 0.0,
+        "cabMic2LevelDb": -5.0,
+        "cabAPan": -0.05,
+        "cabBPan": 0.05
       }
     },
     {
@@ -82,8 +100,8 @@
       "ampAModel": "fender-supersonic.nam",
       "ampBModel": "fender-deluxe.nam",
       "pedalModel": "pedal-ts9-drive-a2.nam",
-      "cabAIr": "cab-fender-supersonic-2x12.wav",
-      "cabBIr": "cab-fender-deluxe-1x12.wav",
+      "cabAIr": "ya-ftwn-212-d120.vfcab",
+      "cabBIr": "",
       "params": {
         "dualChainEnabled": 0,
         "ampAA2Full": 1,
@@ -103,7 +121,16 @@
         "cabBlend": 0.18,
         "reverbEnabled": 1,
         "reverbMode": 0,
-        "reverbMix": 0.22
+        "reverbMix": 0.22,
+        "cabMixMode": 0,
+        "cabMic1Model": 1,
+        "cabMic2Model": 11,
+        "cabMic1Position": 0.34,
+        "cabMic2Position": 0.38,
+        "cabMic1LevelDb": 0.0,
+        "cabMic2LevelDb": -5.0,
+        "cabAPan": -0.05,
+        "cabBPan": 0.05
       }
     },
     {
@@ -114,8 +141,8 @@
       "ampAModel": "matchless-ac30.nam",
       "ampBModel": "morgan-ac20.nam",
       "pedalModel": "pedal-klon-centaur-a2.nam",
-      "cabAIr": "cab-matchless-esd-2x12.wav",
-      "cabBIr": "cab-morgan-ac20-1x12.wav",
+      "cabAIr": "ya-mtch-212-esd.vfcab",
+      "cabBIr": "",
       "params": {
         "dualChainEnabled": 0,
         "ampAA2Full": 1,
@@ -139,7 +166,16 @@
         "reverbMode": 1,
         "reverbMix": 0.24,
         "widenerWidth": 1.24,
-        "widenerSpread": 0.24
+        "widenerSpread": 0.24,
+        "cabMixMode": 0,
+        "cabMic1Model": 1,
+        "cabMic2Model": 11,
+        "cabMic1Position": 0.34,
+        "cabMic2Position": 0.38,
+        "cabMic1LevelDb": 0.0,
+        "cabMic2LevelDb": -5.0,
+        "cabAPan": -0.05,
+        "cabBPan": 0.05
       }
     },
     {
@@ -150,8 +186,8 @@
       "ampAModel": "marshall-jmp.nam",
       "ampBModel": "marshall-jcm800.nam",
       "pedalModel": "pedal-ts9-drive-a2.nam",
-      "cabAIr": "cab-marshall-jmp-4x12.wav",
-      "cabBIr": "cab-marshall-jcm800-4x12.wav",
+      "cabAIr": "ya-mrsh-412-t75.vfcab",
+      "cabBIr": "",
       "params": {
         "dualChainEnabled": 0,
         "ampAA2Full": 1,
@@ -171,7 +207,16 @@
         "cabBlend": 0.22,
         "reverbEnabled": 1,
         "reverbMode": 1,
-        "reverbMix": 0.16
+        "reverbMix": 0.16,
+        "cabMixMode": 0,
+        "cabMic1Model": 1,
+        "cabMic2Model": 11,
+        "cabMic1Position": 0.34,
+        "cabMic2Position": 0.38,
+        "cabMic1LevelDb": 0.0,
+        "cabMic2LevelDb": -5.0,
+        "cabAPan": -0.05,
+        "cabBPan": 0.05
       }
     },
     {
@@ -182,8 +227,8 @@
       "ampAModel": "marshall-jcm800.nam",
       "ampBModel": "fender-deluxe.nam",
       "pedalModel": "pedal-ts9-drive-a2.nam",
-      "cabAIr": "cab-marshall-jcm800-4x12.wav",
-      "cabBIr": "cab-marshall-jmp-4x12.wav",
+      "cabAIr": "ya-mrsh-412-mv30.vfcab",
+      "cabBIr": "",
       "params": {
         "dualChainEnabled": 0,
         "ampAA2Full": 1,
@@ -203,7 +248,16 @@
         "cabBlend": 0.25,
         "reverbEnabled": 1,
         "reverbMode": 1,
-        "reverbMix": 0.15
+        "reverbMix": 0.15,
+        "cabMixMode": 0,
+        "cabMic1Model": 1,
+        "cabMic2Model": 11,
+        "cabMic1Position": 0.34,
+        "cabMic2Position": 0.38,
+        "cabMic1LevelDb": 0.0,
+        "cabMic2LevelDb": -5.0,
+        "cabAPan": -0.05,
+        "cabBPan": 0.05
       }
     },
     {
@@ -214,8 +268,8 @@
       "ampAModel": "peavey-5150.nam",
       "ampBModel": "mesa-dual-rectifier-revc.nam",
       "pedalModel": "pedal-ts9-drive-a2.nam",
-      "cabAIr": "cab-peavey-5150-4x12.wav",
-      "cabBIr": "cab-mesa-recto-os-4x12.wav",
+      "cabAIr": "ya-5153-412-vh20.vfcab",
+      "cabBIr": "",
       "params": {
         "dualChainEnabled": 0,
         "ampAA2Full": 1,
@@ -242,7 +296,16 @@
         "geq2200": 1.6,
         "geq6600": 0.5,
         "reverbEnabled": 0,
-        "delayEnabled": 0
+        "delayEnabled": 0,
+        "cabMixMode": 0,
+        "cabMic1Model": 1,
+        "cabMic2Model": 11,
+        "cabMic1Position": 0.34,
+        "cabMic2Position": 0.38,
+        "cabMic1LevelDb": 0.0,
+        "cabMic2LevelDb": -5.0,
+        "cabAPan": -0.05,
+        "cabBPan": 0.05
       }
     },
     {
@@ -253,8 +316,8 @@
       "ampAModel": "orange-rockerverb-100.nam",
       "ampBModel": "marshall-jmp.nam",
       "pedalModel": "pedal-klon-centaur-a2.nam",
-      "cabAIr": "cab-orange-ppc412-4x12.wav",
-      "cabBIr": "cab-marshall-jmp-4x12.wav",
+      "cabAIr": "ya-fdmn-412-m25-v30.vfcab",
+      "cabBIr": "",
       "params": {
         "dualChainEnabled": 0,
         "ampAA2Full": 1,
@@ -274,7 +337,16 @@
         "cabBlend": 0.2,
         "reverbEnabled": 1,
         "reverbMode": 0,
-        "reverbMix": 0.14
+        "reverbMix": 0.14,
+        "cabMixMode": 0,
+        "cabMic1Model": 1,
+        "cabMic2Model": 11,
+        "cabMic1Position": 0.34,
+        "cabMic2Position": 0.38,
+        "cabMic1LevelDb": 0.0,
+        "cabMic2LevelDb": -5.0,
+        "cabAPan": -0.05,
+        "cabBPan": 0.05
       }
     },
     {
@@ -285,8 +357,8 @@
       "ampAModel": "soldano-slo-100.nam",
       "ampBModel": "marshall-jcm800.nam",
       "pedalModel": "pedal-ts9-drive-a2.nam",
-      "cabAIr": "cab-soldano-slo-4x12.wav",
-      "cabBIr": "cab-marshall-jcm800-4x12.wav",
+      "cabAIr": "ya-vh-412-p50e.vfcab",
+      "cabBIr": "",
       "params": {
         "dualChainEnabled": 0,
         "ampAA2Full": 1,
@@ -312,7 +384,16 @@
         "delayPingPong": 1,
         "reverbEnabled": 1,
         "reverbMode": 1,
-        "reverbMix": 0.2
+        "reverbMix": 0.2,
+        "cabMixMode": 0,
+        "cabMic1Model": 1,
+        "cabMic2Model": 11,
+        "cabMic1Position": 0.34,
+        "cabMic2Position": 0.38,
+        "cabMic1LevelDb": 0.0,
+        "cabMic2LevelDb": -5.0,
+        "cabAPan": -0.05,
+        "cabBPan": 0.05
       }
     },
     {
@@ -323,8 +404,8 @@
       "ampAModel": "mesa-dual-rectifier-revc.nam",
       "ampBModel": "peavey-5150.nam",
       "pedalModel": "pedal-ts9-drive-a2.nam",
-      "cabAIr": "cab-mesa-recto-os-4x12.wav",
-      "cabBIr": "cab-peavey-5150-4x12.wav",
+      "cabAIr": "ya-mes-412-os.vfcab",
+      "cabBIr": "",
       "params": {
         "dualChainEnabled": 0,
         "ampAA2Full": 1,
@@ -351,7 +432,16 @@
         "geq2200": 1.9,
         "geq6600": 0.6,
         "reverbEnabled": 0,
-        "delayEnabled": 0
+        "delayEnabled": 0,
+        "cabMixMode": 0,
+        "cabMic1Model": 1,
+        "cabMic2Model": 11,
+        "cabMic1Position": 0.34,
+        "cabMic2Position": 0.38,
+        "cabMic1LevelDb": 0.0,
+        "cabMic2LevelDb": -5.0,
+        "cabAPan": -0.05,
+        "cabBPan": 0.05
       }
     },
     {
@@ -399,8 +489,8 @@
       "ampAModel": "mesa-dual-rectifier-revc.nam",
       "ampBModel": "peavey-5150.nam",
       "pedalModel": "pedal-ts9-drive-a2.nam",
-      "cabAIr": "cab-mesa-recto-os-4x12.wav",
-      "cabBIr": "cab-peavey-5150-4x12.wav",
+      "cabAIr": "ya-mes-412-os.vfcab",
+      "cabBIr": "",
       "params": {
         "dualChainEnabled": 1,
         "ampAA2Full": 1,
@@ -420,7 +510,14 @@
         "cabAPan": -0.8,
         "cabBPan": 0.8,
         "widenerWidth": 1.38,
-        "widenerSpread": 0.32
+        "widenerSpread": 0.32,
+        "cabMixMode": 0,
+        "cabMic1Model": 1,
+        "cabMic2Model": 11,
+        "cabMic1Position": 0.34,
+        "cabMic2Position": 0.38,
+        "cabMic1LevelDb": 0.0,
+        "cabMic2LevelDb": -5.0
       }
     },
     {
@@ -431,8 +528,8 @@
       "ampAModel": "matchless-ac30.nam",
       "ampBModel": "morgan-ac20.nam",
       "pedalModel": "pedal-klon-centaur-a2.nam",
-      "cabAIr": "cab-matchless-esd-2x12.wav",
-      "cabBIr": "cab-morgan-ac20-1x12.wav",
+      "cabAIr": "ya-mtch-212-esd.vfcab",
+      "cabBIr": "",
       "params": {
         "dualChainEnabled": 1,
         "ampAA2Full": 1,
@@ -458,7 +555,16 @@
         "reverbDecay": 0.72,
         "reverbMix": 0.34,
         "widenerWidth": 1.4,
-        "widenerSpread": 0.38
+        "widenerSpread": 0.38,
+        "cabMixMode": 0,
+        "cabMic1Model": 1,
+        "cabMic2Model": 11,
+        "cabMic1Position": 0.34,
+        "cabMic2Position": 0.38,
+        "cabMic1LevelDb": 0.0,
+        "cabMic2LevelDb": -5.0,
+        "cabAPan": -0.05,
+        "cabBPan": 0.05
       }
     },
     {
@@ -469,8 +575,8 @@
       "ampAModel": "dumble.nam",
       "ampBModel": "morgan-ac20.nam",
       "pedalModel": "pedal-klon-centaur-a2.nam",
-      "cabAIr": "cab-matchless-esd-2x12.wav",
-      "cabBIr": "cab-morgan-ac20-1x12.wav",
+      "cabAIr": "ya-vx15-112-blue.vfcab",
+      "cabBIr": "",
       "params": {
         "dualChainEnabled": 0,
         "ampAA2Full": 1,
@@ -494,7 +600,16 @@
         "reverbMode": 2,
         "reverbMix": 0.26,
         "widenerWidth": 1.25,
-        "widenerSpread": 0.28
+        "widenerSpread": 0.28,
+        "cabMixMode": 0,
+        "cabMic1Model": 1,
+        "cabMic2Model": 11,
+        "cabMic1Position": 0.34,
+        "cabMic2Position": 0.38,
+        "cabMic1LevelDb": 0.0,
+        "cabMic2LevelDb": -5.0,
+        "cabAPan": -0.05,
+        "cabBPan": 0.05
       }
     },
     {
@@ -505,8 +620,8 @@
       "ampAModel": "tworock-classic-reverb.nam",
       "ampBModel": "morgan-ac20.nam",
       "pedalModel": "pedal-klon-centaur-a2.nam",
-      "cabAIr": "cab-tworock-2x12.wav",
-      "cabBIr": "cab-morgan-ac20-1x12.wav",
+      "cabAIr": "ya-york-212-m65.vfcab",
+      "cabBIr": "",
       "params": {
         "dualChainEnabled": 0,
         "ampAA2Full": 1,
@@ -527,7 +642,16 @@
         "reverbEnabled": 1,
         "reverbMode": 0,
         "reverbMix": 0.24,
-        "reverbDecay": 0.54
+        "reverbDecay": 0.54,
+        "cabMixMode": 0,
+        "cabMic1Model": 1,
+        "cabMic2Model": 11,
+        "cabMic1Position": 0.34,
+        "cabMic2Position": 0.38,
+        "cabMic1LevelDb": 0.0,
+        "cabMic2LevelDb": -5.0,
+        "cabAPan": -0.05,
+        "cabBPan": 0.05
       }
     },
     {
@@ -538,8 +662,8 @@
       "ampAModel": "orange-or30.nam",
       "ampBModel": "orange-rockerverb-100.nam",
       "pedalModel": "pedal-klon-centaur-a2.nam",
-      "cabAIr": "cab-orange-ppc212-2x12.wav",
-      "cabBIr": "cab-orange-ppc412-4x12.wav",
+      "cabAIr": "ya-vx30-212-blue.vfcab",
+      "cabBIr": "",
       "params": {
         "dualChainEnabled": 0,
         "ampAA2Full": 1,
@@ -559,7 +683,16 @@
         "cabBlend": 0.18,
         "reverbEnabled": 1,
         "reverbMode": 1,
-        "reverbMix": 0.16
+        "reverbMix": 0.16,
+        "cabMixMode": 0,
+        "cabMic1Model": 1,
+        "cabMic2Model": 11,
+        "cabMic1Position": 0.34,
+        "cabMic2Position": 0.38,
+        "cabMic1LevelDb": 0.0,
+        "cabMic2LevelDb": -5.0,
+        "cabAPan": -0.05,
+        "cabBPan": 0.05
       }
     },
     {
@@ -570,8 +703,8 @@
       "ampAModel": "prs-mt15.nam",
       "ampBModel": "soldano-slo-100.nam",
       "pedalModel": "pedal-ts9-drive-a2.nam",
-      "cabAIr": "cab-prs-mt15-1x12.wav",
-      "cabBIr": "cab-soldano-slo-4x12.wav",
+      "cabAIr": "ya-mes-212-v30.vfcab",
+      "cabBIr": "",
       "params": {
         "dualChainEnabled": 0,
         "ampAA2Full": 1,
@@ -596,7 +729,16 @@
         "delayPingPong": 1,
         "reverbEnabled": 1,
         "reverbMode": 1,
-        "reverbMix": 0.16
+        "reverbMix": 0.16,
+        "cabMixMode": 0,
+        "cabMic1Model": 1,
+        "cabMic2Model": 11,
+        "cabMic1Position": 0.34,
+        "cabMic2Position": 0.38,
+        "cabMic1LevelDb": 0.0,
+        "cabMic2LevelDb": -5.0,
+        "cabAPan": -0.05,
+        "cabBPan": 0.05
       }
     },
     {
@@ -607,8 +749,8 @@
       "ampAModel": "diezel-vh4.nam",
       "ampBModel": "mesa-dual-rectifier-revc.nam",
       "pedalModel": "pedal-ts9-drive-a2.nam",
-      "cabAIr": "cab-diezel-412fc-4x12.wav",
-      "cabBIr": "cab-mesa-recto-os-4x12.wav",
+      "cabAIr": "ya-vh-412-p50e.vfcab",
+      "cabBIr": "",
       "params": {
         "dualChainEnabled": 0,
         "ampAA2Full": 1,
@@ -645,7 +787,16 @@
         "geq2200": 1.6,
         "geq6600": 0.4,
         "reverbEnabled": 0,
-        "delayEnabled": 0
+        "delayEnabled": 0,
+        "cabMixMode": 0,
+        "cabMic1Model": 1,
+        "cabMic2Model": 11,
+        "cabMic1Position": 0.34,
+        "cabMic2Position": 0.38,
+        "cabMic1LevelDb": 0.0,
+        "cabMic2LevelDb": -5.0,
+        "cabAPan": -0.05,
+        "cabBPan": 0.05
       }
     }
   ]

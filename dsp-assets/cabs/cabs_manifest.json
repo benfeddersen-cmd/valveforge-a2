@@ -1,0 +1,1002 @@
+{
+  "schemaVersion": 1,
+  "mics": [
+    {
+      "index": 0,
+      "code": "57",
+      "type": "Dyn",
+      "label": "Dyn 57",
+      "fullName": "Shure SM57",
+      "sprite": "assets/hw/mics/mic_dyn_57.webp"
+    },
+    {
+      "index": 1,
+      "code": "57m",
+      "type": "Dyn",
+      "label": "Dyn 57m",
+      "fullName": "Shure SM57 (Modern)",
+      "sprite": "assets/hw/mics/mic_dyn_57.webp"
+    },
+    {
+      "index": 2,
+      "code": "57v",
+      "type": "Dyn",
+      "label": "Dyn 57v",
+      "fullName": "Shure SM57 (Vintage)",
+      "sprite": "assets/hw/mics/mic_dyn_57.webp"
+    },
+    {
+      "index": 3,
+      "code": "58",
+      "type": "Dyn",
+      "label": "Dyn 58",
+      "fullName": "Shure SM58",
+      "sprite": "assets/hw/mics/mic_dyn_58.webp"
+    },
+    {
+      "index": 4,
+      "code": "SM7",
+      "type": "Dyn",
+      "label": "Dyn SM7",
+      "fullName": "Shure SM7B",
+      "sprite": "assets/hw/mics/mic_dyn_sm7.webp"
+    },
+    {
+      "index": 5,
+      "code": "421",
+      "type": "Dyn",
+      "label": "Dyn 421",
+      "fullName": "Sennheiser MD421",
+      "sprite": "assets/hw/mics/mic_dyn_421.webp"
+    },
+    {
+      "index": 6,
+      "code": "421m",
+      "type": "Dyn",
+      "label": "Dyn 421m",
+      "fullName": "Sennheiser MD421 (M)",
+      "sprite": "assets/hw/mics/mic_dyn_421.webp"
+    },
+    {
+      "index": 7,
+      "code": "421v",
+      "type": "Dyn",
+      "label": "Dyn 421v",
+      "fullName": "Sennheiser MD421 (V)",
+      "sprite": "assets/hw/mics/mic_dyn_421.webp"
+    },
+    {
+      "index": 8,
+      "code": "906",
+      "type": "Dyn",
+      "label": "Dyn 906",
+      "fullName": "Sennheiser e906",
+      "sprite": "assets/hw/mics/mic_dyn_906.webp"
+    },
+    {
+      "index": 9,
+      "code": "i5",
+      "type": "Dyn",
+      "label": "Dyn i5",
+      "fullName": "Audix i5",
+      "sprite": "assets/hw/mics/mic_dyn_58.webp"
+    },
+    {
+      "index": 10,
+      "code": "121",
+      "type": "Rib",
+      "label": "Rib 121",
+      "fullName": "Royer R-121",
+      "sprite": "assets/hw/mics/mic_rib_121.webp"
+    },
+    {
+      "index": 11,
+      "code": "160",
+      "type": "Rib",
+      "label": "Rib 160",
+      "fullName": "Beyerdynamic M160",
+      "sprite": "assets/hw/mics/mic_rib_160.webp"
+    },
+    {
+      "index": 12,
+      "code": "313",
+      "type": "Rib",
+      "label": "Rib 313",
+      "fullName": "Shure KSM313",
+      "sprite": "assets/hw/mics/mic_rib_121.webp"
+    },
+    {
+      "index": 13,
+      "code": "N22",
+      "type": "Rib",
+      "label": "Rib N22",
+      "fullName": "AEA Nuvo N22",
+      "sprite": "assets/hw/mics/mic_rib_n22.webp"
+    },
+    {
+      "index": 14,
+      "code": "4119",
+      "type": "Rib",
+      "label": "Rib 4119",
+      "fullName": "Coles 4119",
+      "sprite": "assets/hw/mics/mic_rib_n22.webp"
+    },
+    {
+      "index": 15,
+      "code": "U47",
+      "type": "Cnd",
+      "label": "Cnd U47",
+      "fullName": "Telefunken U47",
+      "sprite": "assets/hw/mics/mic_cnd_u47.webp"
+    },
+    {
+      "index": 16,
+      "code": "F47",
+      "type": "Cnd",
+      "label": "Cnd F47",
+      "fullName": "Neumann FET47",
+      "sprite": "assets/hw/mics/mic_cnd_u47.webp"
+    },
+    {
+      "index": 17,
+      "code": "T49",
+      "type": "Cnd",
+      "label": "Cnd T49",
+      "fullName": "Neumann TLM49",
+      "sprite": "assets/hw/mics/mic_cnd_u47.webp"
+    },
+    {
+      "index": 18,
+      "code": "414",
+      "type": "Cnd",
+      "label": "Cnd 414",
+      "fullName": "AKG C414",
+      "sprite": "assets/hw/mics/mic_cnd_u47.webp"
+    },
+    {
+      "index": 19,
+      "code": "184",
+      "type": "Cnd",
+      "label": "Cnd 184",
+      "fullName": "Neumann KM184",
+      "sprite": "assets/hw/mics/mic_cnd_184.webp"
+    },
+    {
+      "index": 20,
+      "code": "E22",
+      "type": "Cnd",
+      "label": "Cnd E22",
+      "fullName": "Josephson e22S",
+      "sprite": "assets/hw/mics/mic_cnd_184.webp"
+    }
+  ],
+  "ampToDefaultCab": {
+    "fender_deluxe": "ya-ftwn-212-d120.vfcab",
+    "fender_supersonic": "ya-ftwn-212-d120.vfcab",
+    "tworock_classic": "ya-york-212-m65.vfcab",
+    "morgan_ac20": "ya-vx15-112-blue.vfcab",
+    "matchless_ac30": "ya-mtch-212-esd.vfcab",
+    "marshall_jmp": "ya-mrsh-412-t75.vfcab",
+    "marshall_jcm800": "ya-mrsh-412-mv30.vfcab",
+    "orange_or100": "ya-fdmn-412-m25-v30.vfcab",
+    "orange_or30": "ya-vx30-212-blue.vfcab",
+    "prs_mt15": "ya-mes-212-v30.vfcab",
+    "peavey_5150": "ya-5153-412-vh20.vfcab",
+    "soldano_slo100": "ya-vh-412-p50e.vfcab",
+    "diezel_vh4": "ya-vh-412-p50e.vfcab",
+    "mesa_rectifier_revc": "ya-mes-412-os.vfcab"
+  },
+  "cabinets": [
+    {
+      "id": "ya-ftwn-212-d120",
+      "file": "ya-ftwn-212-d120.vfcab",
+      "name": "1971 Fender Twin 2x12 (JBL D120F)",
+      "shortTag": "FTWN 212",
+      "config": "2x12",
+      "speakerDesc": "2x12 JBL D120F Open-Back",
+      "resonanceHz": 47.0,
+      "visual": "ya_ftwn_212",
+      "speakers": [
+        "D120"
+      ],
+      "mics": [
+        "57m",
+        "57v",
+        "58",
+        "SM7",
+        "421",
+        "906",
+        "121",
+        "160",
+        "N22",
+        "U47",
+        "184"
+      ],
+      "mixes": [
+        "Mix 01",
+        "Mix 02",
+        "Mix 03",
+        "Mix 04",
+        "Mix 05",
+        "Mix 06",
+        "Mix 07",
+        "Mix 08",
+        "Mix 09",
+        "Mix 10",
+        "Mix 11",
+        "Mix 12",
+        "Mix 13",
+        "Mix 14",
+        "Mix 15",
+        "Mix 16",
+        "Mix 17",
+        "Mix 18",
+        "Mix FRED"
+      ],
+      "ambients": [
+        "REAR-1",
+        "REAR-2",
+        "ROOM L",
+        "ROOM R",
+        "ROOM-1",
+        "ROOM-2",
+        "ROOM-3",
+        "SIDE",
+        "SUM"
+      ],
+      "cones": [
+        {
+          "x": 0.325,
+          "y": 0.505,
+          "r": 0.17
+        },
+        {
+          "x": 0.675,
+          "y": 0.505,
+          "r": 0.17
+        }
+      ],
+      "defaultAmp": "fender_supersonic",
+      "sizeBytes": 689672
+    },
+    {
+      "id": "ya-vx15-112-blue",
+      "file": "ya-vx15-112-blue.vfcab",
+      "name": "Vox AC15 Handwired 1x12 (Alnico Blue)",
+      "shortTag": "VX15 112",
+      "config": "1x12",
+      "speakerDesc": "1x12 Celestion Alnico Blue",
+      "resonanceHz": 82.0,
+      "visual": "ya_vx15_112",
+      "speakers": [
+        "BLUE"
+      ],
+      "mics": [
+        "57",
+        "58",
+        "SM7",
+        "421",
+        "906",
+        "121",
+        "160",
+        "313",
+        "F47"
+      ],
+      "mixes": [
+        "Mix 01",
+        "Mix 02",
+        "Mix 03",
+        "Mix 04",
+        "Mix 05",
+        "Mix 06",
+        "Mix 07",
+        "Mix 08",
+        "Mix 09",
+        "Mix 10"
+      ],
+      "ambients": [
+        "REAR",
+        "ROOM 1",
+        "ROOM 2"
+      ],
+      "cones": [
+        {
+          "x": 0.5,
+          "y": 0.52,
+          "r": 0.21
+        }
+      ],
+      "defaultAmp": "morgan_ac20",
+      "sizeBytes": 427184
+    },
+    {
+      "id": "ya-vx30-212-blue",
+      "file": "ya-vx30-212-blue.vfcab",
+      "name": "1994 Vox AC30 2x12 (Alnico Blue)",
+      "shortTag": "VX30 212",
+      "config": "2x12",
+      "speakerDesc": "2x12 Celestion Alnico Blue",
+      "resonanceHz": 78.0,
+      "visual": "ya_vx30_212",
+      "speakers": [
+        "BLUE"
+      ],
+      "mics": [
+        "57m",
+        "57v",
+        "58",
+        "SM7",
+        "421",
+        "906",
+        "i5",
+        "121",
+        "160",
+        "313",
+        "4119",
+        "U47",
+        "E22"
+      ],
+      "mixes": [
+        "Mix 01",
+        "Mix 02",
+        "Mix 03",
+        "Mix 04",
+        "Mix 05",
+        "Mix 06",
+        "Mix 07",
+        "Mix 08",
+        "Mix 09",
+        "Mix 10",
+        "Mix 11",
+        "Mix 12",
+        "Mix 13",
+        "Mix BMAY",
+        "Mix EDGY",
+        "Mix FRED"
+      ],
+      "ambients": [
+        "REAR 1",
+        "REAR 2",
+        "ROOM 1",
+        "ROOM 2",
+        "SIDE"
+      ],
+      "cones": [
+        {
+          "x": 0.325,
+          "y": 0.515,
+          "r": 0.17
+        },
+        {
+          "x": 0.675,
+          "y": 0.515,
+          "r": 0.17
+        }
+      ],
+      "defaultAmp": "orange_or30",
+      "sizeBytes": 690976
+    },
+    {
+      "id": "ya-mtch-212-esd",
+      "file": "ya-mtch-212-esd.vfcab",
+      "name": "Matchless ESD 2x12 (G12H-30 + G12M-25)",
+      "shortTag": "MTCH 212",
+      "config": "2x12",
+      "speakerDesc": "G12H-30 / G12M-25 Dual",
+      "resonanceHz": 88.0,
+      "visual": "ya_mtch_212",
+      "speakers": [
+        "H30",
+        "M25"
+      ],
+      "mics": [
+        "57m",
+        "57v",
+        "58",
+        "SM7",
+        "421m",
+        "421v",
+        "906",
+        "121",
+        "160",
+        "313",
+        "U47",
+        "T49"
+      ],
+      "mixes": [
+        "BLND Mix 01",
+        "BLND Mix 02",
+        "BLND Mix 03",
+        "BLND Mix 04",
+        "BLND Mix 05",
+        "BLND Mix 06",
+        "BLND Mix 07",
+        "BLND Mix 08",
+        "BLND Mix 09",
+        "BLND Mix 10",
+        "BLND Mix 11",
+        "H30 Mix 01",
+        "H30 Mix 02",
+        "H30 Mix 03",
+        "H30 Mix 04",
+        "H30 Mix 05",
+        "H30 Mix 06",
+        "H30 Mix 07",
+        "H30 Mix 08",
+        "H30 Mix 09",
+        "H30 Mix 10",
+        "H30 Mix 11",
+        "M25 Mix 01",
+        "M25 Mix 02"
+      ],
+      "ambients": [
+        "REAR 1",
+        "REAR 2",
+        "ROOM 1",
+        "ROOM 2",
+        "ROOM 3",
+        "SIDE"
+      ],
+      "cones": [
+        {
+          "x": 0.325,
+          "y": 0.515,
+          "r": 0.17
+        },
+        {
+          "x": 0.675,
+          "y": 0.515,
+          "r": 0.17
+        }
+      ],
+      "defaultAmp": "matchless_ac30",
+      "sizeBytes": 1114384
+    },
+    {
+      "id": "ya-york-212-m65",
+      "file": "ya-york-212-m65.vfcab",
+      "name": "York Custom 2x12 (G12M-65 Creamback)",
+      "shortTag": "YORK 212",
+      "config": "2x12",
+      "speakerDesc": "2x12 Celestion G12M-65",
+      "resonanceHz": 86.0,
+      "visual": "ya_york_212",
+      "speakers": [
+        "M65"
+      ],
+      "mics": [
+        "57m",
+        "57v",
+        "58",
+        "SM7",
+        "421m",
+        "421v",
+        "906",
+        "121",
+        "160",
+        "313",
+        "U47",
+        "184"
+      ],
+      "mixes": [
+        "Mix 01",
+        "Mix 02",
+        "Mix 03",
+        "Mix 04",
+        "Mix 05",
+        "Mix 06",
+        "Mix 07",
+        "Mix 08",
+        "Mix 09",
+        "Mix 10",
+        "Mix 11",
+        "Mix 12",
+        "Mix 13",
+        "Mix 14",
+        "Mix 15",
+        "Mix FRED"
+      ],
+      "ambients": [
+        "REAR-1",
+        "REAR-2",
+        "ROOM-1",
+        "ROOM-2",
+        "ROOM-3",
+        "SIDE"
+      ],
+      "cones": [
+        {
+          "x": 0.325,
+          "y": 0.51,
+          "r": 0.17
+        },
+        {
+          "x": 0.675,
+          "y": 0.51,
+          "r": 0.17
+        }
+      ],
+      "defaultAmp": "tworock_classic",
+      "sizeBytes": 682244
+    },
+    {
+      "id": "ya-mes-212-v30",
+      "file": "ya-mes-212-v30.vfcab",
+      "name": "Mesa Rectifier 2x12 (70W English V30)",
+      "shortTag": "MES 212",
+      "config": "2x12",
+      "speakerDesc": "2x12 English Celestion V30",
+      "resonanceHz": 96.0,
+      "visual": "ya_mes_212",
+      "speakers": [
+        "V30"
+      ],
+      "mics": [
+        "57",
+        "421",
+        "121",
+        "160",
+        "414"
+      ],
+      "mixes": [
+        "Mix 01",
+        "Mix 02",
+        "Mix 03",
+        "Mix 10",
+        "Mix 12"
+      ],
+      "ambients": [
+        "REAR-1",
+        "REAR-2",
+        "ROOM-1",
+        "ROOM-2",
+        "ROOM-3",
+        "SIDE"
+      ],
+      "cones": [
+        {
+          "x": 0.325,
+          "y": 0.51,
+          "r": 0.17
+        },
+        {
+          "x": 0.675,
+          "y": 0.51,
+          "r": 0.17
+        }
+      ],
+      "defaultAmp": "prs_mt15",
+      "sizeBytes": 195568
+    },
+    {
+      "id": "ya-mrsh-412-mv30",
+      "file": "ya-mrsh-412-mv30.vfcab",
+      "name": "1999 Marshall 1960BV 4x12 (Dual MV30)",
+      "shortTag": "MRSH MV30",
+      "config": "4x12",
+      "speakerDesc": "4x12 Marshall OEM G12V (a/b)",
+      "resonanceHz": 113.0,
+      "visual": "ya_mrsh_412_mv30",
+      "speakers": [
+        "MV30a",
+        "MV30b"
+      ],
+      "mics": [
+        "57m",
+        "57v",
+        "58",
+        "SM7",
+        "421m",
+        "421v",
+        "906",
+        "121",
+        "160",
+        "313",
+        "N22",
+        "U47",
+        "184"
+      ],
+      "mixes": [
+        "BLND Mix 01",
+        "BLND Mix 02",
+        "BLND Mix 03",
+        "BLND Mix 04",
+        "BLND Mix 05",
+        "BLND Mix 06",
+        "BLND Mix 07",
+        "BLND Mix 08",
+        "BLND Mix 09",
+        "BLND Mix 10",
+        "BLND Mix 11",
+        "BLND Mix 12",
+        "BLND Mix 13",
+        "BLND Mix 14",
+        "BLND Mix UYI",
+        "MV30a Mix 01",
+        "MV30a Mix 02",
+        "MV30a Mix 03",
+        "MV30a Mix 04",
+        "MV30a Mix 05",
+        "MV30a Mix 06",
+        "MV30a Mix 07",
+        "MV30a Mix 08",
+        "MV30b Mix AFD"
+      ],
+      "ambients": [
+        "REAR-1",
+        "REAR-2",
+        "ROOM L",
+        "ROOM R",
+        "ROOM-1",
+        "ROOM-2",
+        "ROOM-3",
+        "SIDE",
+        "SUM"
+      ],
+      "cones": [
+        {
+          "x": 0.33,
+          "y": 0.51,
+          "r": 0.165
+        },
+        {
+          "x": 0.67,
+          "y": 0.51,
+          "r": 0.165
+        }
+      ],
+      "defaultAmp": "marshall_jcm800",
+      "sizeBytes": 1348632
+    },
+    {
+      "id": "ya-mrsh-412-t75",
+      "file": "ya-mrsh-412-t75.vfcab",
+      "name": "1990 Marshall 1960A 4x12 (G12T-75)",
+      "shortTag": "MRSH T75",
+      "config": "4x12",
+      "speakerDesc": "4x12 Celestion G12T-75",
+      "resonanceHz": 104.0,
+      "visual": "ya_mrsh_412_t75",
+      "speakers": [
+        "T75"
+      ],
+      "mics": [
+        "57",
+        "58",
+        "SM7",
+        "421",
+        "906",
+        "121",
+        "160",
+        "313",
+        "U47",
+        "E22"
+      ],
+      "mixes": [
+        "Mix 01",
+        "Mix 02",
+        "Mix 03",
+        "Mix 04",
+        "Mix 05",
+        "Mix 06",
+        "Mix 07",
+        "Mix 08",
+        "Mix 09",
+        "Mix 10",
+        "Mix 11",
+        "Mix 12",
+        "Mix 13",
+        "Mix 14",
+        "Mix 15",
+        "Mix 16",
+        "Mix FRED",
+        "Mix YJM"
+      ],
+      "ambients": [
+        "REAR",
+        "ROOM 1",
+        "ROOM 2"
+      ],
+      "cones": [
+        {
+          "x": 0.33,
+          "y": 0.51,
+          "r": 0.165
+        },
+        {
+          "x": 0.67,
+          "y": 0.51,
+          "r": 0.165
+        }
+      ],
+      "defaultAmp": "marshall_jmp",
+      "sizeBytes": 532172
+    },
+    {
+      "id": "ya-fdmn-412-m25-v30",
+      "file": "ya-fdmn-412-m25-v30.vfcab",
+      "name": "Friedman Vintage 4x12 (M25 + V30)",
+      "shortTag": "FDMN 412",
+      "config": "4x12",
+      "speakerDesc": "4x12 Greenback M25 / V30",
+      "resonanceHz": 98.0,
+      "visual": "ya_fdmn_412",
+      "speakers": [
+        "M25",
+        "V30"
+      ],
+      "mics": [
+        "57m",
+        "57v",
+        "58",
+        "SM7",
+        "421",
+        "906",
+        "i5",
+        "121",
+        "160",
+        "313",
+        "U47",
+        "E22"
+      ],
+      "mixes": [
+        "BLND Mix 01",
+        "BLND Mix 02",
+        "BLND Mix 03",
+        "BLND Mix 04",
+        "BLND Mix 05",
+        "BLND Mix 06",
+        "BLND Mix 07",
+        "BLND Mix 08",
+        "BLND Mix 09",
+        "BLND Mix 10",
+        "BLND Mix 11",
+        "BLND Mix 12",
+        "BLND Mix 13",
+        "BLND Mix 14",
+        "BLND Mix FRED",
+        "M25 Mix 01",
+        "M25 Mix 02",
+        "M25 Mix 03",
+        "M25 Mix 04",
+        "M25 Mix 05",
+        "M25 Mix 06",
+        "M25 Mix FRED",
+        "M25 Mix PX",
+        "V30 Mix FRED"
+      ],
+      "ambients": [
+        "REAR",
+        "ROOM",
+        "SIDE"
+      ],
+      "cones": [
+        {
+          "x": 0.33,
+          "y": 0.51,
+          "r": 0.165
+        },
+        {
+          "x": 0.67,
+          "y": 0.51,
+          "r": 0.165
+        }
+      ],
+      "defaultAmp": "orange_or100",
+      "sizeBytes": 1182632
+    },
+    {
+      "id": "ya-5153-412-vh20",
+      "file": "ya-5153-412-vh20.vfcab",
+      "name": "EVH 5150 III 4x12 (Celestion G12EVH)",
+      "shortTag": "5153 412",
+      "config": "4x12",
+      "speakerDesc": "4x12 Celestion G12EVH 20W",
+      "resonanceHz": 102.0,
+      "visual": "ya_5153_412",
+      "speakers": [
+        "VH20"
+      ],
+      "mics": [
+        "57m",
+        "57v",
+        "58",
+        "SM7",
+        "421m",
+        "421v",
+        "906",
+        "121",
+        "160",
+        "N22",
+        "U47",
+        "T49"
+      ],
+      "mixes": [
+        "Mix 01",
+        "Mix 02",
+        "Mix 03",
+        "Mix 04",
+        "Mix 05",
+        "Mix 06",
+        "Mix 07",
+        "Mix 08",
+        "Mix 09",
+        "Mix 10",
+        "Mix 11",
+        "Mix 12",
+        "Mix 13",
+        "Mix 14",
+        "Mix 15",
+        "Mix 16",
+        "Mix 17",
+        "Mix 18",
+        "Mix DROP",
+        "Mix FRED"
+      ],
+      "ambients": [
+        "REAR-1",
+        "REAR-2",
+        "ROOM-1",
+        "ROOM-2",
+        "ROOM-3",
+        "SIDE"
+      ],
+      "cones": [
+        {
+          "x": 0.33,
+          "y": 0.51,
+          "r": 0.165
+        },
+        {
+          "x": 0.67,
+          "y": 0.51,
+          "r": 0.165
+        }
+      ],
+      "defaultAmp": "peavey_5150",
+      "sizeBytes": 699068
+    },
+    {
+      "id": "ya-vh-412-p50e",
+      "file": "ya-vh-412-p50e.vfcab",
+      "name": "VHT Fatbottom 4x12 (Eminence P50E)",
+      "shortTag": "VH+ 412",
+      "config": "4x12",
+      "speakerDesc": "4x12 Eminence P50E",
+      "resonanceHz": 94.0,
+      "visual": "ya_vh_412",
+      "speakers": [
+        "P50E"
+      ],
+      "mics": [
+        "57m",
+        "57v",
+        "58",
+        "SM7",
+        "421m",
+        "421v",
+        "906",
+        "121",
+        "160",
+        "313",
+        "N22",
+        "U47",
+        "184"
+      ],
+      "mixes": [
+        "Mix 01",
+        "Mix 02",
+        "Mix 03",
+        "Mix 04",
+        "Mix 05",
+        "Mix 06",
+        "Mix 07",
+        "Mix 08",
+        "Mix 09",
+        "Mix 10",
+        "Mix 11",
+        "Mix 12",
+        "Mix 13",
+        "Mix 14",
+        "Mix 15",
+        "Mix 16",
+        "Mix FRED"
+      ],
+      "ambients": [
+        "REAR-1",
+        "REAR-2",
+        "ROOM-1",
+        "ROOM-2",
+        "ROOM-3",
+        "SIDE",
+        "SUM"
+      ],
+      "cones": [
+        {
+          "x": 0.33,
+          "y": 0.51,
+          "r": 0.165
+        },
+        {
+          "x": 0.67,
+          "y": 0.51,
+          "r": 0.165
+        }
+      ],
+      "defaultAmp": "soldano_slo100",
+      "sizeBytes": 728084
+    },
+    {
+      "id": "ya-mes-412-os",
+      "file": "ya-mes-412-os.vfcab",
+      "name": "2008 Mesa Oversized 4x12 (Vintage 30)",
+      "shortTag": "MES 412",
+      "config": "4x12",
+      "speakerDesc": "4x12 Mesa-Spec Celestion V30",
+      "resonanceHz": 92.0,
+      "visual": "ya_mes_412",
+      "speakers": [
+        "V30"
+      ],
+      "mics": [
+        "57m",
+        "57v",
+        "58",
+        "SM7",
+        "421m",
+        "421v",
+        "906",
+        "121",
+        "160",
+        "313",
+        "U47",
+        "414"
+      ],
+      "mixes": [
+        "Mix 01",
+        "Mix 02",
+        "Mix 03",
+        "Mix 04",
+        "Mix 05",
+        "Mix 06",
+        "Mix 07",
+        "Mix 08",
+        "Mix 09",
+        "Mix 10",
+        "Mix 11",
+        "Mix 12",
+        "Mix 13",
+        "Mix 14",
+        "Mix 15",
+        "Mix 16",
+        "Mix 17",
+        "Mix 18",
+        "Mix 19",
+        "Mix FRED",
+        "Mix JP"
+      ],
+      "ambients": [
+        "REAR-1",
+        "REAR-2",
+        "ROOM-1",
+        "ROOM-2",
+        "ROOM-3",
+        "SIDE"
+      ],
+      "cones": [
+        {
+          "x": 0.33,
+          "y": 0.51,
+          "r": 0.165
+        },
+        {
+          "x": 0.67,
+          "y": 0.51,
+          "r": 0.165
+        }
+      ],
+      "defaultAmp": "mesa_rectifier_revc",
+      "sizeBytes": 703260
+    }
+  ]
+}

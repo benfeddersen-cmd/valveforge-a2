@@ -235,6 +235,7 @@ const ctx = {
       if (res && res.ok) {
         if (res.params) Object.assign(state.params, res.params);
         if (res.telemetry) onTelemetry(res.telemetry);
+        cabsViewApi?.syncFromParams?.();
         ctx.onRigAssetChanged();
         return;
       }
@@ -380,8 +381,7 @@ async function applyPresetById(presetId) {
         knobs.applyAll(state.params);
         ampViewApi?.refreshLayout();
         ampViewApi?.syncSelectsFromState();
-        knobs.controls.get('cabAMicSync')?.setValue(1);
-        knobs.controls.get('cabBMicSync')?.setValue(1);
+        cabsViewApi?.syncFromParams?.();
         eqViewApi?.drawEqCurve();
       }
       if (res.telemetry) onTelemetry(res.telemetry);

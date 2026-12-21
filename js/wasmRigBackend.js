@@ -55,13 +55,31 @@ const DEFAULT_PARAMS = {
   cabALowCutHz: 75.0,
   cabAHighCutHz: 9500.0,
   cabADelayMs: 0.0,
+  cabAPhaseInvert: 0.0,
   cabAPan: 0.0,
   cabBEnabled: 1.0,
   cabBLowCutHz: 80.0,
   cabBHighCutHz: 9000.0,
   cabBDelayMs: 0.0,
+  cabBPhaseInvert: 0.0,
   cabBPan: 0.0,
   cabBlend: 0.25,
+  cabSpeakerVariant: 2.0,
+  cabMixMode: 0.0,
+  cabMic1Model: 1.0,
+  cabMic1Position: 0.34,
+  cabMic1Distance: 0.0,
+  cabMic1LevelDb: 0.0,
+  cabMic1RoomSend: 0.0,
+  cabMic1RoomLevelDb: -19.5,
+  cabMic2Model: 11.0,
+  cabMic2Position: 0.38,
+  cabMic2Distance: 0.0,
+  cabMic2LevelDb: -5.0,
+  cabMic2RoomSend: 0.0,
+  cabMic2RoomLevelDb: -19.5,
+  cabRoomType: 0.0,
+  cabResonanceDb: 0.0,
   widenerEnabled: 1.0,
   widenerWidth: 1.10,
   widenerSpread: 0.15,
@@ -208,8 +226,8 @@ const PRELOAD_SPRITE_URLS = [
   'assets/hw/led_green_on.webp',
   'assets/hw/led_red_off.webp',
   'assets/hw/led_red_on.webp',
-  'assets/hw/mic_r121.webp',
-  'assets/hw/mic_sm57.webp',
+  'assets/hw/mics/mic_dyn_57.webp',
+  'assets/hw/mics/mic_rib_160.webp',
   'assets/hw/rocker_amber_off.webp',
   'assets/hw/rocker_amber_on.webp',
   'assets/hw/rocker_red_off.webp',
@@ -500,12 +518,17 @@ async function initCatalogIfNeeded() {
     fullPath: `/assets/models/${m.file}`,
     fetchUrl: `dsp-assets/models/${m.file}`,
   }));
-  state.irs = (manifest.irs || []).map((ir) => ({
-    ...ir,
-    isBundled: true,
-    fullPath: `/assets/irs/${ir.file}`,
-    fetchUrl: `dsp-assets/irs/${ir.file}`,
-  }));
+  state.irs = (manifest.irs || []).map((ir) => {
+    const isVfcab = String(ir.file || '').toLowerCase().endsWith('.vfcab');
+    const dir = isVfcab ? 'cabs' : 'irs';
+    return {
+      ...ir,
+      isBundled: true,
+      isYorkCab: isVfcab,
+      fullPath: `/assets/${dir}/${ir.file}`,
+      fetchUrl: `dsp-assets/${dir}/${ir.file}`,
+    };
+  });
 
   const factory = (presetsJson.presets || []).map((p) => ({ ...p, isUserPreset: false }));
   const user = loadUserPresets().map((p) => ({ ...p, isUserPreset: true }));
@@ -514,16 +537,15 @@ async function initCatalogIfNeeded() {
   applyMirrorPreset(state.presets[0]?.id || '01-morgan-ac20-twilight');
   state.initialized = true;
 
-  // Pre-warm WASM, AudioWorklet wrapper, DSP models/IRs/DI WAV, and all 47 hardware sprites at page load.
+  // Lightweight startup: pre-warm WASM, AudioWorklet, DI WAV, and ONLY the active preset's model & cab bank.
+  // Other models and York .vfcab banks are fetched lazily on demand (< 40 ms each).
   getWasmBinaryPromise().catch(() => {});
   getWorkletScriptPromise().catch(() => {});
   fetchBinaryCached('dsp-assets/audio/di-guitar.wav').catch(() => {});
-  for (const m of state.models) {
-    if (m?.fetchUrl) fetchBinaryCached(m.fetchUrl).catch(() => {});
-  }
-  for (const ir of state.irs) {
-    if (ir?.fetchUrl) fetchBinaryCached(ir.fetchUrl).catch(() => {});
-  }
+  const initAmp = findModel(state.telemetry.ampA?.path);
+  const initCab = findIr(state.telemetry.cabA?.path);
+  if (initAmp?.fetchUrl) fetchBinaryCached(initAmp.fetchUrl).catch(() => {});
+  if (initCab?.fetchUrl) fetchBinaryCached(initCab.fetchUrl).catch(() => {});
   if (typeof Image !== 'undefined') {
     for (const src of PRELOAD_SPRITE_URLS) {
       const img = new Image();
