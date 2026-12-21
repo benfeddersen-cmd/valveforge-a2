@@ -464,8 +464,6 @@ export function buildAmpView(root, ctx) {
     cableEl.classList.remove('flip-x');
     cableEl.style.transform = 'translate(-49.9%, -5.04%)';
 
-    const prefix = editingSlot === 'B' ? 'ampB' : 'ampA';
-    const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
     const isRightCable = cfg.cable.side === 'right';
     const hasSecondJack = Boolean(cfg.cable.secondaryJackOffset);
     const cablePadPct = cfg.cablePadPct || (hasSecondJack ? '9.6%' : '6.8%');
