@@ -76,20 +76,20 @@
     {
       "id": "matchless-ac30",
       "file": "matchless-ac30.nam",
-      "name": "Matchless HC-30 / AC30",
+      "name": "Matchless HC-30 2-Channel Dynamic",
       "make": "Matchless",
       "model": "HC-30",
       "badge": "HC-30",
       "gearType": "amp",
       "skin": "matchless_ac30",
-      "knobStyle": "chicken_cream",
+      "knobStyle": "matchless_cream",
       "cabSkin": "cab_boutique_weave",
       "architecture": "NAM A2 (Slimmable)",
       "defaultIr": "ya-mtch-212-esd.vfcab",
       "isArchetype": true,
-      "description": "NAM A2 Slimmable boutique 30W quad-EL84 Top-Boost sparkle with lush harmonic bloom.",
+      "description": "46-capture Amalgam Audio NAM A2 dynamic 2-channel matrix (CH 1 12AX7 + CH 2 EF86 + 4 Boutique Pedal Boosts) paired with a Matchless ESD 2x12.",
       "sourceUrl": "https://github.com/0xtam225/namstack-oss/blob/main/app/src/main/assets/tones/vox-ac30-top-boost-1964-edge-of-breakup.nam",
-      "license": "Public TONE3000"
+      "license": "User Supplied (Amalgam Audio)"
     },
     {
       "id": "marshall-jmp",
@@ -620,6 +620,30 @@
       "cabSkin": "cab_highgain_4x12",
       "speaker": "4x12 Diezel German V30/K100",
       "source": "ValveForge Matching IR"
+    },
+    {
+      "id": "amalgam-mtch-2x12-v3a",
+      "file": "amalgam-mtch-2x12-v3a.wav",
+      "name": "Amalgam Matchless 2x12 (V3a)",
+      "cabSkin": "cab_boutique_weave",
+      "speaker": "G12H + G12M",
+      "source": "Amalgam Audio MTCH HD30 Pack"
+    },
+    {
+      "id": "amalgam-mtch-2x12-v3b",
+      "file": "amalgam-mtch-2x12-v3b.wav",
+      "name": "Amalgam Matchless 2x12 (V3b)",
+      "cabSkin": "cab_boutique_weave",
+      "speaker": "G12H + G12M",
+      "source": "Amalgam Audio MTCH HD30 Pack"
+    },
+    {
+      "id": "amalgam-mtch-2x12-v4",
+      "file": "amalgam-mtch-2x12-v4.wav",
+      "name": "Amalgam Matchless 2x12 (V4)",
+      "cabSkin": "cab_boutique_weave",
+      "speaker": "G12H + G12M",
+      "source": "Amalgam Audio MTCH HD30 Pack"
     }
   ]
 }

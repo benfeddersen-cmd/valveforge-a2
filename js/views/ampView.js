@@ -4,18 +4,20 @@
 
 import { ARCHETYPE_ORDER, SKIN_CONFIGS, getOrangeGlyph } from './ampSkinLayouts.js';
 import { renderVh4Faceplate } from './vh4Faceplate.js';
+import { renderMtchFaceplate } from './mtchFaceplate.js';
 
 export function buildAmpView(root, ctx) {
   let editingSlot = 'A'; // 'A' or 'B'
   let activeRenderedSkin = '';
   let lastOrangeModelId = 'orange-or100';
   let vh4Handle = null;
+  let mtchHandle = null;
 
   root.innerHTML = `
     <div class="amp-stage-canvas" id="amp-stage-canvas">
       <img id="amp-hero-img" class="amp-hero-img" src="assets/amps/morgan_ac20.webp" alt="Studio Amplifier Head" />
 
-      <!-- Calm Borderless Top HUD (Dual Chain A/B, Optional Orange OR 100 / OR 30 Switcher, OS & Output Calibration) -->
+      <!-- Calm Borderless Top HUD (Dual Chain A/B, Optional Variant Switchers, OS & Output Calibration) -->
       <div class="amp-stage-hud">
         <div class="amp-hud-pill">
           <button id="btn-edit-amp-a" class="hud-slot-btn active" type="button">AMP A</button>
@@ -30,6 +32,20 @@ export function buildAmpView(root, ctx) {
           <span class="hud-variant-title">ORANGE MODEL</span>
           <button id="btn-orange-or100" class="hud-slot-btn hud-variant-btn active" data-model-id="orange-or100" data-skin="orange_or100" type="button">OR 100</button>
           <button id="btn-orange-or30" class="hud-slot-btn hud-variant-btn" data-model-id="orange-or30" data-skin="orange_or30" type="button">OR 30</button>
+        </div>
+
+        <div class="amp-hud-pill amp-hud-variant-pill" id="matchless-variant-pill" hidden role="group" aria-label="Matchless HC-30 Controls">
+          <span class="hud-variant-title">HC-30</span>
+          <button id="btn-mtch-hud-ch1" class="hud-slot-btn hud-variant-btn active" type="button">CH I · 12AX7</button>
+          <button id="btn-mtch-hud-ch2" class="hud-slot-btn hud-variant-btn" type="button">CH II · EF86</button>
+          <button id="btn-mtch-hud-pad" class="hud-slot-btn hud-variant-btn" type="button" title="Toggle High (0 dB) / Low (-6 dB) Input Jack">HI</button>
+          <select id="sel-mtch-hud-boost" class="hud-variant-select" aria-label="Matchless Pedal Boost">
+            <option value="0">BOOST: OFF</option>
+            <option value="1">TIMMY (AMBER)</option>
+            <option value="2">TMY+KLN (RED)</option>
+            <option value="3">ZENDRIVE (BLUE)</option>
+            <option value="4">FUZZ GE (GREEN)</option>
+          </select>
         </div>
 
         <div class="amp-hud-pill">
@@ -76,6 +92,11 @@ export function buildAmpView(root, ctx) {
   const orangeVariantPill = root.querySelector('#orange-variant-pill');
   const btnOr100 = root.querySelector('#btn-orange-or100');
   const btnOr30 = root.querySelector('#btn-orange-or30');
+  const matchlessVariantPill = root.querySelector('#matchless-variant-pill');
+  const btnMtchCh1 = root.querySelector('#btn-mtch-hud-ch1');
+  const btnMtchCh2 = root.querySelector('#btn-mtch-hud-ch2');
+  const btnMtchPad = root.querySelector('#btn-mtch-hud-pad');
+  const selMtchBoost = root.querySelector('#sel-mtch-hud-boost');
   const selOs = root.querySelector('#sel-amp-oversampling');
   const selOut = root.querySelector('#sel-amp-outmode');
   const btnA = root.querySelector('#btn-edit-amp-a');
@@ -118,6 +139,19 @@ export function buildAmpView(root, ctx) {
   k.registerCustom('ampAOutputMode', () => syncSelectsFromState());
   k.registerCustom('ampBOutputMode', () => syncSelectsFromState());
 
+  function syncMatchlessHud() {
+    const p = ctx.state.params;
+    const pedalMode = Math.max(0, Math.min(4, Math.round(p.mtchPedalMode ?? 0)));
+    const ch = Math.max(0, Math.min(1, Math.round(p.mtchChannel ?? 0)));
+    const activeCh = pedalMode > 0 ? 0 : ch;
+    const isLow = (p.mtchInputLow ?? 0) >= 0.5;
+    btnMtchCh1.classList.toggle('active', activeCh === 0);
+    btnMtchCh2.classList.toggle('active', activeCh === 1);
+    btnMtchPad.classList.toggle('active', isLow);
+    btnMtchPad.textContent = isLow ? 'LO (-6)' : 'HI (0)';
+    selMtchBoost.value = String(pedalMode);
+  }
+
   function resolveActiveSkin(tel) {
     if (!tel) return 'morgan_ac20';
     const slotTel = editingSlot === 'B' ? tel.ampB : tel.ampA;
@@ -137,12 +171,25 @@ export function buildAmpView(root, ctx) {
     if (cfg.isVh4Custom) {
       const prefix = editingSlot === 'B' ? 'ampB' : 'ampA';
       const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
+      mtchHandle = null;
+      plateOverlay.classList.remove('mtch-custom-plate');
       vh4Handle = renderVh4Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
       return;
     }
 
+    if (cfg.isMtchCustom) {
+      const prefix = editingSlot === 'B' ? 'ampB' : 'ampA';
+      const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
+      vh4Handle = null;
+      plateOverlay.classList.remove('vh4-custom-plate');
+      mtchHandle = renderMtchFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
+      syncMatchlessHud();
+      return;
+    }
+
     vh4Handle = null;
-    plateOverlay.classList.remove('vh4-custom-plate');
+    mtchHandle = null;
+    plateOverlay.classList.remove('vh4-custom-plate', 'mtch-custom-plate');
     plateOverlay.style.display = '';
     jacksLayer.style.pointerEvents = '';
     plateOverlay.style.left = `${cfg.plate.left}%`;
@@ -329,6 +376,34 @@ export function buildAmpView(root, ctx) {
   btnOr100.addEventListener('click', () => selectVariant('orange-or100'));
   btnOr30.addEventListener('click', () => selectVariant('orange-or30'));
 
+  btnMtchCh1.addEventListener('click', () => {
+    ctx.setParam('mtchPedalMode', 0);
+    ctx.setParam('mtchChannel', 0);
+    mtchHandle?.syncMtchIndicators?.();
+    syncMatchlessHud();
+  });
+  btnMtchCh2.addEventListener('click', () => {
+    ctx.setParam('mtchPedalMode', 0);
+    ctx.setParam('mtchChannel', 1);
+    mtchHandle?.syncMtchIndicators?.();
+    syncMatchlessHud();
+  });
+  btnMtchPad.addEventListener('click', () => {
+    const next = (ctx.state.params.mtchInputLow ?? 0) >= 0.5 ? 0 : 1;
+    ctx.setParam('mtchInputLow', next);
+    mtchHandle?.syncMtchIndicators?.();
+    syncMatchlessHud();
+  });
+  selMtchBoost.addEventListener('change', () => {
+    const val = Number(selMtchBoost.value);
+    if (mtchHandle?.applyPedalMode) {
+      mtchHandle.applyPedalMode(val);
+    } else {
+      ctx.setParam('mtchPedalMode', val);
+    }
+    syncMatchlessHud();
+  });
+
   root.querySelectorAll('.arch-badge-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const modelId = btn.dataset.skin === 'orange_or100' ? lastOrangeModelId : btn.dataset.modelId;
@@ -349,6 +424,9 @@ export function buildAmpView(root, ctx) {
       renderFaceplateControls(skin);
     } else if (vh4Handle) {
       vh4Handle.syncVh4Indicators();
+    } else if (mtchHandle) {
+      mtchHandle.syncMtchIndicators();
+      syncMatchlessHud();
     }
 
     const isOrange = skin === 'orange_or100' || skin === 'orange_or30';
@@ -358,6 +436,10 @@ export function buildAmpView(root, ctx) {
     orangeVariantPill.hidden = !isOrange;
     btnOr100.classList.toggle('active', skin === 'orange_or100');
     btnOr30.classList.toggle('active', skin === 'orange_or30');
+
+    const isMtch = skin === 'matchless_ac30';
+    matchlessVariantPill.hidden = !isMtch;
+    if (isMtch) syncMatchlessHud();
 
     const model = editingSlot === 'B' ? tel.ampB : tel.ampA;
     const nameEl = root.querySelector('#amp-capture-name');

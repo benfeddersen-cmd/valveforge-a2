@@ -86,9 +86,9 @@ export const SKIN_CONFIGS = {
   },
   matchless_ac30: {
     image: 'assets/amps/matchless_ac30.webp',
-    knobSprite: 'assets/knobs/chicken_cream.webp',
-    knobSizePx: 32,
-    plate: { left: 28.5, top: 26.2, width: 43.0, height: 8.6 },
+    knobSprite: 'assets/knobs/matchless_cream.webp',
+    knobSizePx: 25,
+    plate: { left: 29.2, top: 28.0, width: 41.6, height: 8.6 },
     switchVariant: 'toggle',
     jewelSrc: 'assets/hw/jewel_blue.webp',
     jewelTone: 'blue',
@@ -96,7 +96,8 @@ export const SKIN_CONFIGS = {
     ink: '#f1eee8',
     tickColor: 'rgba(241, 238, 232, 0.34)',
     textShadow: '0 1px 2px rgba(0,0,0,0.9)',
-    cable: { side: 'left', leftPct: 30.8, topPct: 30.5, secondaryJackOffset: { dxPct: 2.3, dyPct: 0 } },
+    cable: { side: 'left', leftPct: 31.07, topPct: 30.58 },
+    isMtchCustom: true,
   },
   marshall_jcm800: {
     image: 'assets/amps/marshall_jcm800.webp',

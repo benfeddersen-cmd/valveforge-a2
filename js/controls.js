@@ -6,7 +6,7 @@
 // 5. HiDPI Vertical LED Meters
 
 function attachRotaryInteraction(hitEl, cfg, currentGetter, commitFn) {
-  const { min = 0, max = 10, defaultVal = 5, onUserAdjust = null } = cfg;
+  const { min = 0, max = 10, defaultVal = 5, step = 0, onUserAdjust = null } = cfg;
   let dragging = false;
   let activePointerId = null;
   let lastX = 0;
@@ -80,14 +80,14 @@ function attachRotaryInteraction(hitEl, cfg, currentGetter, commitFn) {
     e.preventDefault();
     const dir = e.deltaY < 0 ? 1 : -1;
     const span = max - min;
-    const delta = dir * (e.shiftKey ? span * 0.008 : span * 0.03);
+    const delta = dir * (step >= 1 ? step : (e.shiftKey ? span * 0.008 : span * 0.03));
     notifyUserAdjust();
     commitFn(currentGetter() + delta);
   }, { passive: false });
 
   hitEl.addEventListener('keydown', (e) => {
     const span = max - min;
-    const delta = e.shiftKey ? span * 0.01 : span * 0.04;
+    const delta = step >= 1 ? step : (e.shiftKey ? span * 0.01 : span * 0.04);
     if (e.key === 'ArrowUp' || e.key === 'ArrowRight') {
       e.preventDefault();
       notifyUserAdjust();

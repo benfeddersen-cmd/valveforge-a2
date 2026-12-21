@@ -2,6 +2,7 @@
 // Used automatically when served as the static WebAssembly build (index.html meta tag).
 
 import { VH4_CAPTURES, resolveVh4CaptureJs } from './vh4Matrix.js';
+import { MTCH_CAPTURES, resolveMtchCaptureJs } from './mtchMatrix.js';
 
 const DEFAULT_PARAMS = {
   inputGainDb: 0.0,
@@ -135,6 +136,18 @@ const DEFAULT_PARAMS = {
   vh4Master: 5.0,
   vh4Presence: 6.0,
   vh4Deep: 6.0,
+  mtchChannel: 0.0,
+  mtchPedalMode: 0.0,
+  mtchInputLow: 0.0,
+  mtchHalfPower: 0.0,
+  mtchMasterBypass: 0.0,
+  mtchCh1Volume: 4.0,
+  mtchCh1Bass: 1.0,
+  mtchCh1Treble: 3.0,
+  mtchCh2Volume: 3.0,
+  mtchCh2Tone: 6.0,
+  mtchCut: 9.0,
+  mtchMaster: 6.5,
 };
 
 const USER_PRESETS_KEY = 'valveforge_a2_user_presets_v1';
@@ -188,6 +201,8 @@ const fetchedBytesCache = new Map(); // fetchUrl -> Uint8Array
 const vfsLoadedSet = new Set();      // vfsPath written in worklet MEMFS
 let vh4BankPromise = null;
 let lastMirroredVh4Idx = -1;
+let mtchBankPromise = null;
+let lastMirroredMtchIdx = -1;
 let wasmBinaryPromise = null;
 let workletScriptPromise = null;
 const preloadedSprites = [];
@@ -234,6 +249,7 @@ const PRELOAD_SPRITE_URLS = [
   'assets/hw/rocker_red_on.webp',
   'assets/hw/toggle_down.webp',
   'assets/hw/toggle_up.webp',
+  'assets/hw/vh4_btn_amber.webp',
   'assets/hw/vh4_btn_blue.webp',
   'assets/hw/vh4_btn_green.webp',
   'assets/hw/vh4_btn_off.webp',
@@ -245,6 +261,7 @@ const PRELOAD_SPRITE_URLS = [
   'assets/knobs/ivory_radio.webp',
   'assets/knobs/knurled_chrome.webp',
   'assets/knobs/marshall_gold.webp',
+  'assets/knobs/matchless_cream.webp',
   'assets/knobs/soldano_fluted.webp',
   'assets/knobs/tworock_silver.webp',
   'assets/stages/eq_rack_scene.webp',
@@ -444,11 +461,28 @@ function applyMirrorPreset(presetId) {
 
   if (ampA) {
     state.effectiveSkin = ampA.skin || state.skinMode;
+    let ampAPath = ampA.fullPath;
+    let ampAName = ampA.name;
+    if (ampA.id === 'diezel-vh4' || ampA.skin === 'diezel_vh4' || ampAPath.includes('/vh4/')) {
+      const cap = resolveVh4CaptureJs(state.params, -1);
+      if (cap) {
+        lastMirroredVh4Idx = cap.index;
+        ampAPath = `/assets/models/vh4/${cap.file}`;
+        ampAName = `Diezel VH4 · ${cap.tag}`;
+      }
+    } else if (ampA.id === 'matchless-ac30' || ampA.skin === 'matchless_ac30' || ampAPath.includes('/mtch/')) {
+      const cap = resolveMtchCaptureJs(state.params, -1);
+      if (cap) {
+        lastMirroredMtchIdx = cap.index;
+        ampAPath = `/assets/models/mtch/${cap.file}`;
+        ampAName = `Matchless HC-30 · ${cap.tag}`;
+      }
+    }
     state.telemetry.ampA = {
       ...state.telemetry.ampA,
       loaded: true,
-      path: ampA.fullPath,
-      name: ampA.name,
+      path: ampAPath,
+      name: ampAName,
       architecture: ampA.architecture,
       slimmable: true,
       a2Full: (state.params.ampAA2Full ?? 1) >= 0.5,
@@ -650,10 +684,18 @@ async function ensureAudioEngineReady() {
       { path: state.telemetry.cabA?.path, item: findIr(state.telemetry.cabA?.path) },
       { path: state.telemetry.cabB?.path, item: findIr(state.telemetry.cabB?.path) },
     ];
+    const resolveCandidateFetchUrl = (p, item) => {
+      if (item?.fetchUrl) return item.fetchUrl;
+      if (!p) return null;
+      if (p.startsWith('/assets/models/vh4/')) return 'dsp-assets' + p.slice('/assets'.length);
+      if (p.startsWith('/assets/models/mtch/')) return 'dsp-assets' + p.slice('/assets'.length);
+      return null;
+    };
     for (const c of candidates) {
       if (c.path) {
         try {
-          const data = fetchedBytesCache.get(c.path) || (c.item?.fetchUrl ? await fetchBinaryCached(c.item.fetchUrl) : null);
+          const fetchUrl = resolveCandidateFetchUrl(c.path, c.item);
+          const data = fetchedBytesCache.get(c.path) || (fetchUrl ? await fetchBinaryCached(fetchUrl) : null);
           if (data) {
             initialFiles.push({ path: c.path, data });
             vfsLoadedSet.add(c.path);
@@ -692,6 +734,8 @@ async function ensureAudioEngineReady() {
           }
           workletNode.port.postMessage({ type: 'setParamsBatch', params: { ...state.params } });
           if (msg.telemetry) emitTelemetry(msg.telemetry);
+          if (state.effectiveSkin === 'diezel_vh4') ensureVh4BankLoaded().catch(() => {});
+          if (state.effectiveSkin === 'matchless_ac30') ensureMtchBankLoaded().catch(() => {});
           emitIoChange();
           resolve();
           return;
@@ -913,6 +957,25 @@ async function ensureVh4BankLoaded() {
   return vh4BankPromise;
 }
 
+async function ensureMtchBankLoaded() {
+  if (mtchBankPromise) return mtchBankPromise;
+  if (!workletNode || !ioState.workletReady) return;
+  mtchBankPromise = (async () => {
+    const batchSize = 8;
+    for (let i = 0; i < MTCH_CAPTURES.length; i += batchSize) {
+      const slice = MTCH_CAPTURES.slice(i, i + batchSize);
+      await Promise.all(
+        slice.map((cap) =>
+          ensureVfsFile(`/assets/models/mtch/${cap.file}`, `dsp-assets/models/mtch/${cap.file}`).catch(() => {}),
+        ),
+      );
+    }
+  })().catch(() => {
+    mtchBankPromise = null;
+  });
+  return mtchBankPromise;
+}
+
 export async function wasmRpc(method, args = {}) {
   await initCatalogIfNeeded();
 
@@ -964,6 +1027,26 @@ export async function wasmRpc(method, args = {}) {
           }
         }
       }
+      if (id.startsWith('mtch') && state.effectiveSkin === 'matchless_ac30') {
+        const cap = resolveMtchCaptureJs(state.params, lastMirroredMtchIdx);
+        if (cap) {
+          lastMirroredMtchIdx = cap.index;
+          state.telemetry.ampA = {
+            ...state.telemetry.ampA,
+            loaded: true,
+            path: `/assets/models/mtch/${cap.file}`,
+            name: `Matchless HC-30 · ${cap.tag}`,
+            architecture: 'SlimmableContainer',
+            slimmable: true,
+            a2Full: (state.params.ampAA2Full ?? 1) >= 0.5,
+            skinHint: 'matchless_ac30',
+          };
+          emitTelemetry(state.telemetry);
+          if (workletNode && ioState.workletReady) {
+            ensureVfsFile(`/assets/models/mtch/${cap.file}`, `dsp-assets/models/mtch/${cap.file}`).catch(() => {});
+          }
+        }
+      }
       return { ok: true };
     }
 
@@ -984,6 +1067,10 @@ export async function wasmRpc(method, args = {}) {
       const initialVh4Cap = isVh4 ? resolveVh4CaptureJs(state.params, -1) : null;
       if (initialVh4Cap) lastMirroredVh4Idx = initialVh4Cap.index;
 
+      const isMtch = m.id === 'matchless-ac30' || m.skin === 'matchless_ac30';
+      const initialMtchCap = isMtch ? resolveMtchCaptureJs(state.params, -1) : null;
+      if (initialMtchCap) lastMirroredMtchIdx = initialMtchCap.index;
+
       if (workletInitPromise && !ioState.workletReady) {
         await workletInitPromise.catch(() => {});
       }
@@ -996,6 +1083,12 @@ export async function wasmRpc(method, args = {}) {
             `dsp-assets/models/vh4/${initialVh4Cap.file}`,
           ).catch(() => {});
         }
+        if (initialMtchCap) {
+          await ensureVfsFile(
+            `/assets/models/mtch/${initialMtchCap.file}`,
+            `dsp-assets/models/mtch/${initialMtchCap.file}`,
+          ).catch(() => {});
+        }
         if (slot === 'ampA' && m.skin) {
           await sendWorkletCmd('setSkinMode', { mode: m.skin });
         }
@@ -1005,6 +1098,9 @@ export async function wasmRpc(method, args = {}) {
         });
         if (isVh4) {
           ensureVh4BankLoaded().catch(() => {});
+        }
+        if (isMtch) {
+          ensureMtchBankLoaded().catch(() => {});
         }
         if (matchCab && m.defaultIr) {
           const ir = findIr(m.defaultIr);
@@ -1022,11 +1118,17 @@ export async function wasmRpc(method, args = {}) {
           emitTelemetry(res.telemetry);
         }
       } else {
+        const offlinePath = initialVh4Cap
+          ? `/assets/models/vh4/${initialVh4Cap.file}`
+          : (initialMtchCap ? `/assets/models/mtch/${initialMtchCap.file}` : m.fullPath);
+        const offlineName = initialVh4Cap
+          ? `Diezel VH4 · ${initialVh4Cap.tag}`
+          : (initialMtchCap ? `Matchless HC-30 · ${initialMtchCap.tag}` : m.name);
         state.telemetry[slot] = {
           ...state.telemetry[slot],
           loaded: true,
-          path: initialVh4Cap ? `/assets/models/vh4/${initialVh4Cap.file}` : m.fullPath,
-          name: initialVh4Cap ? `Diezel VH4 · ${initialVh4Cap.tag}` : m.name,
+          path: offlinePath,
+          name: offlineName,
           architecture: m.architecture,
           slimmable: true,
           a2Full: (state.params[slot === 'ampB' ? 'ampBA2Full' : 'ampAA2Full'] ?? 1) >= 0.5,
@@ -1245,6 +1347,15 @@ export async function wasmRpc(method, args = {}) {
             await ensureVfsFile(`/assets/models/vh4/${cap.file}`, `dsp-assets/models/vh4/${cap.file}`).catch(() => {});
           }
           ensureVh4BankLoaded().catch(() => {});
+        }
+        const usesMtch = aPath.includes('matchless-ac30') || bPath.includes('matchless-ac30') || aPath.includes('/mtch/') || bPath.includes('/mtch/');
+        if (usesMtch) {
+          const cap = resolveMtchCaptureJs(state.params, -1);
+          if (cap) {
+            lastMirroredMtchIdx = cap.index;
+            await ensureVfsFile(`/assets/models/mtch/${cap.file}`, `dsp-assets/models/mtch/${cap.file}`).catch(() => {});
+          }
+          ensureMtchBankLoaded().catch(() => {});
         }
 
         if (aPath) await sendWorkletCmd('loadAmpModel', { slot: 0, path: aPath });

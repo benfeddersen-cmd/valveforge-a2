@@ -2634,4 +2634,115 @@ button.amp-jack-socket.vh4-jack-btn:hover {
           drop-shadow(0 calc(2px * var(--amp-scale)) calc(3px * var(--amp-scale)) rgba(0, 0, 0, 0.85));
 }
 
+/* ==========================================================================
+   MATCHLESS HC-30 / HD-30 AUTHENTIC 2-CHANNEL BACKLIT FACEPLATE
+   ========================================================================== */
+.amp-faceplate-overlay.mtch-custom-plate {
+  display: block;
+  padding: 0;
+}
 
+.mtch-abs-control {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.mtch-knob-host:hover,
+.mtch-knob-host:focus-within {
+  z-index: 25;
+}
+
+.mtch-knob-host .sprite-knob-unit {
+  gap: 0;
+}
+
+.mtch-knob-host .sprite-knob-dial {
+  filter: drop-shadow(0 calc(2.2px * var(--amp-scale)) calc(3px * var(--amp-scale)) rgba(0, 0, 0, 0.88));
+}
+
+.mtch-knob-host.mtch-knob-active-ch .sprite-knob-dial::after {
+  content: '';
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 224, 150, 0.34);
+  pointer-events: none;
+}
+
+.mtch-knob-host .sprite-knob-tooltip {
+  top: calc(-20px * var(--amp-scale));
+  font-size: calc(8px * var(--amp-scale));
+}
+
+.mtch-btn-host {
+  z-index: 12;
+}
+
+.mtch-boost-btn {
+  width: calc(16px * var(--amp-scale));
+  height: calc(16px * var(--amp-scale));
+}
+
+.mtch-mv-byp-host {
+  z-index: 13;
+}
+
+.mtch-mv-byp-btn {
+  width: calc(8px * var(--amp-scale));
+  height: calc(8px * var(--amp-scale));
+  border-radius: 50%;
+  border: 1px solid rgba(130, 142, 160, 0.72);
+  background: radial-gradient(circle at 38% 35%, #2a303a 0%, #14171c 100%);
+  cursor: pointer;
+  padding: 0;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.8);
+  transition: transform 0.08s ease, box-shadow 0.14s ease;
+}
+
+.mtch-mv-byp-btn:active {
+  transform: scale(0.9);
+}
+
+.mtch-mv-byp-btn.on {
+  border-color: #79c8ff;
+  background: radial-gradient(circle at 38% 35%, #dff4ff 0%, #3d9eff 52%, #0e4cb8 100%);
+  box-shadow: 0 0 calc(7px * var(--amp-scale)) rgba(64, 162, 255, 0.95);
+}
+
+.mtch-jewel-host .pilot-jewel-sprite {
+  width: calc(18px * var(--amp-scale));
+  height: calc(18px * var(--amp-scale));
+  display: block;
+  pointer-events: none;
+}
+
+.mtch-toggle-host .hw-sprite-switch.toggle img,
+.mtch-toggle-btn img {
+  width: calc(14px * var(--amp-scale));
+  height: calc(19px * var(--amp-scale));
+}
+
+button.amp-jack-socket.mtch-jack-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+button.amp-jack-socket.mtch-jack-btn:hover {
+  filter: drop-shadow(0 0 calc(5px * var(--amp-scale)) rgba(255, 224, 150, 0.82))
+          drop-shadow(0 calc(2px * var(--amp-scale)) calc(3px * var(--amp-scale)) rgba(0, 0, 0, 0.85));
+}
+
+.hud-variant-select {
+  background: rgba(18, 20, 25, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  color: #edf1f6;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding: 3px 6px;
+  cursor: pointer;
+}
