@@ -150,6 +150,7 @@ export function renderMorgFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
   }
 
   function syncMorgIndicators() {
+    if (!plateOverlay.classList.contains('morg-custom-plate')) return;
     const isBrt = (ctx.state.params.morgBright ?? 0) >= 0.5;
     const isEf86 = Math.round(ctx.state.params.morgTube ?? 0) === 1;
 

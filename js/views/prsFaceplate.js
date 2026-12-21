@@ -207,6 +207,7 @@ export function renderPrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
   }
 
   function syncPrsIndicators() {
+    if (!plateOverlay.classList.contains('prs-custom-plate')) return;
     const ch = Math.max(0, Math.min(1, Math.round(ctx.state.params.prsChannel ?? 1)));
     const isHalf = (ctx.state.params.prsHalfPower ?? 0) >= 0.5;
     const isCleanBst = (ctx.state.params.prsCleanBoost ?? 0) >= 0.5;

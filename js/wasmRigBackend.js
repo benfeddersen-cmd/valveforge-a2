@@ -815,13 +815,18 @@ async function ensureAudioEngineReady() {
     }
 
     // Pre-fetch initial active paths so worklet constructor gets them immediately in MEMFS.
+    const bootAmpA = state.telemetry.ampA?.path || '';
+    const bootAmpB = state.telemetry.ampB?.path || '';
+    const bootPedal = state.telemetry.pedal?.path || '';
+    const bootCabA = state.telemetry.cabA?.path || '';
+    const bootCabB = state.telemetry.cabB?.path || '';
     const initialFiles = [];
     const candidates = [
-      { path: state.telemetry.ampA?.path, item: findModel(state.telemetry.ampA?.path) },
-      { path: state.telemetry.ampB?.path, item: findModel(state.telemetry.ampB?.path) },
-      { path: state.telemetry.pedal?.path, item: findModel(state.telemetry.pedal?.path) },
-      { path: state.telemetry.cabA?.path, item: findIr(state.telemetry.cabA?.path) },
-      { path: state.telemetry.cabB?.path, item: findIr(state.telemetry.cabB?.path) },
+      { path: bootAmpA, item: findModel(bootAmpA) },
+      { path: bootAmpB, item: findModel(bootAmpB) },
+      { path: bootPedal, item: findModel(bootPedal) },
+      { path: bootCabA, item: findIr(bootCabA) },
+      { path: bootCabB, item: findIr(bootCabB) },
     ];
     const resolveCandidateFetchUrl = (p, item) => {
       if (item?.fetchUrl) return item.fetchUrl;
@@ -861,11 +866,11 @@ async function ensureAudioEngineReady() {
           files: initialFiles,
           initialParams: { ...state.params },
           skinMode: state.skinMode,
-          initialAmpA: state.telemetry.ampA?.path || '',
-          initialAmpB: state.telemetry.ampB?.path || '',
-          initialPedal: state.telemetry.pedal?.path || '',
-          initialCabA: state.telemetry.cabA?.path || '',
-          initialCabB: state.telemetry.cabB?.path || '',
+          initialAmpA: bootAmpA,
+          initialAmpB: bootAmpB,
+          initialPedal: bootPedal,
+          initialCabA: bootCabA,
+          initialCabB: bootCabB,
         },
       });
 
@@ -878,7 +883,22 @@ async function ensureAudioEngineReady() {
             state.paramSpecs = msg.paramSpecs;
           }
           workletNode.port.postMessage({ type: 'setParamsBatch', params: { ...state.params } });
-          if (msg.telemetry) emitTelemetry(msg.telemetry);
+          const curAmpAPath = state.telemetry.ampA?.path || '';
+          const ampAChangedDuringBoot = curAmpAPath && curAmpAPath !== bootAmpA;
+          if (msg.telemetry) {
+            const nextTel = ampAChangedDuringBoot
+              ? { ...msg.telemetry, ampA: { ...state.telemetry.ampA } }
+              : msg.telemetry;
+            emitTelemetry(nextTel);
+          }
+          if (ampAChangedDuringBoot) {
+            ensureVfsFile(curAmpAPath, resolveCandidateFetchUrl(curAmpAPath, findModel(curAmpAPath)))
+              .then(() => sendWorkletCmd('loadAmpModel', { slot: 0, path: curAmpAPath }))
+              .then((r) => {
+                if (r?.telemetry) emitTelemetry(r.telemetry);
+              })
+              .catch(() => {});
+          }
           if (state.effectiveSkin === 'diezel_vh4') ensureVh4BankLoaded().catch(() => {});
           if (state.effectiveSkin === 'matchless_ac30') ensureMtchBankLoaded().catch(() => {});
           if (state.effectiveSkin === 'soldano_slo100') ensureSloBankLoaded().catch(() => {});

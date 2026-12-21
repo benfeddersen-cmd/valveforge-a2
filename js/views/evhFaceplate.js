@@ -218,6 +218,7 @@ export function renderEvhFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
   }
 
   function syncEvhIndicators() {
+    if (!plateOverlay.classList.contains('evh-custom-plate')) return;
     const ch = Math.max(0, Math.min(2, Math.round(ctx.state.params.evhChannel ?? 2)));
     const isFull = (ctx.state.params[`${prefix}A2Full`] ?? 1) >= 0.5;
 

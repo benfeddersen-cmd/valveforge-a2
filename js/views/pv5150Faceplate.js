@@ -209,6 +209,7 @@ export function renderPv5150Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
   }
 
   function syncPv5150Indicators() {
+    if (!plateOverlay.classList.contains('pv5150-custom-plate')) return;
     const ch = Math.max(0, Math.min(1, Math.round(ctx.state.params.pvChannel ?? 1)));
     const boost = Math.max(0, Math.min(2, Math.round(ctx.state.params.pvBoost ?? 0)));
     const isBright = (ctx.state.params.pvBright ?? 0) >= 0.5;
