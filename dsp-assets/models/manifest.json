@@ -58,7 +58,7 @@
     {
       "id": "morgan-ac20",
       "file": "morgan-ac20.nam",
-      "name": "Morgan AC20 Deluxe",
+      "name": "Morgan AC20 Deluxe 2-Tube Dynamic",
       "make": "Morgan",
       "model": "AC20 Deluxe",
       "badge": "AC 20",
@@ -69,9 +69,9 @@
       "architecture": "NAM A2 (Slimmable)",
       "defaultIr": "ya-vx15-112-blue.vfcab",
       "isArchetype": true,
-      "description": "NAM A2 Slimmable EF86 + EL84 Class-A chime and harmonic touch-sensitivity in twilight linen.",
-      "sourceUrl": "https://github.com/0xtam225/namstack-oss/blob/main/app/src/main/assets/tones/vox-ac30-4-fawn-ef86-1961-crunch.nam",
-      "license": "Public TONE3000"
+      "description": "8-capture NAM A2 dynamic matrix (12AX7 + EF86 voicing channels across Clean, Crunch, Drive, and Hi-Gain) paired with a Vox Alnico Blue 1x12.",
+      "sourceUrl": "https://drive.google.com/file/d/1xS2mEMoXgh-WLgfzTI4ksxc6esm9MkhB/view?usp=drivesdk",
+      "license": "User Supplied (EN Analog Captures)"
     },
     {
       "id": "matchless-ac30",
@@ -130,7 +130,7 @@
     {
       "id": "peavey-5150",
       "file": "peavey-5150.nam",
-      "name": "Peavey 5150 Block Letter",
+      "name": "Peavey 5150 '92 Block Letter Dynamic",
       "make": "Peavey",
       "model": "5150",
       "badge": "5150",
@@ -141,9 +141,27 @@
       "architecture": "NAM A2 (Slimmable)",
       "defaultIr": "ya-5153-412-vh20.vfcab",
       "isArchetype": true,
-      "description": "NAM A2 Slimmable high-gain 120W 6L6 metal powerhouse with laser-tight midrange bite.",
-      "sourceUrl": "https://github.com/pawelKapl/Casette/blob/master/models/APP-6505%2B-Crunch-IV.nam",
-      "license": "Public TONE3000"
+      "description": "66-capture Amalgam Audio NAM A2 dynamic 2-channel matrix (Rhythm Clean/Crunch + Lead + O808/TS9 front boosts) paired with a 4x12.",
+      "sourceUrl": "https://drive.google.com/file/d/1gY50n1MnO0R87LXb7J7uoQNDu6EhhxpC/view?usp=drivesdk",
+      "license": "User Supplied (Amalgam Audio)"
+    },
+    {
+      "id": "evh-5150iii-stealth",
+      "file": "evh-5150iii-stealth.nam",
+      "name": "EVH 5150III 100S Stealth 3-Channel Dynamic",
+      "make": "EVH",
+      "model": "5150III 100S Stealth",
+      "badge": "5150 III",
+      "gearType": "amp",
+      "skin": "evh_5150iii_stealth",
+      "knobStyle": "chicken_black",
+      "cabSkin": "ya_5153_412",
+      "architecture": "NAM A2 (Slimmable)",
+      "defaultIr": "ya-5153-412-vh20.vfcab",
+      "isArchetype": true,
+      "description": "44-capture Amalgam Audio NAM A2 dynamic 3-channel matrix (CH I Green, CH II Blue, CH III Red) with independent per-channel EQ, Presence, and rear Resonance.",
+      "sourceUrl": "https://drive.google.com/file/d/1G-MRyqwxhFyZXqM1NOWegP5cBViNPkOW/view?usp=drivesdk",
+      "license": "User Supplied (Amalgam Audio)"
     },
     {
       "id": "orange-or100",
@@ -184,20 +202,20 @@
     {
       "id": "prs-mt15",
       "file": "prs-mt15.nam",
-      "name": "PRS MT 15 Mark Tremonti Lead",
+      "name": "PRS MT 15 2-Channel Dynamic",
       "make": "PRS",
       "model": "MT 15",
       "badge": "MT 15",
       "gearType": "amp",
       "skin": "prs_mt15",
-      "knobStyle": "chicken_black",
+      "knobStyle": "soldano_fluted",
       "cabSkin": "cab_highgain_4x12",
       "architecture": "NAM A2 (Slimmable)",
       "defaultIr": "ya-mes-212-v30.vfcab",
       "isArchetype": true,
-      "description": "NAM A2 Slimmable modern 6L6 lunchbox high-gain articulation paired with a stealth 1x12 V30 cab.",
-      "sourceUrl": "https://github.com/tone-3000/nam-wasm/blob/main/library/models/5153.nam",
-      "license": "MIT"
+      "description": "8-capture NAM A2 dynamic 2-channel matrix (Clean w/ Pull-Boost + Lead w/ Pull-Overdrive) paired with a Mesa 2x12 V30.",
+      "sourceUrl": "https://drive.google.com/file/d/1RXLedDwPtLvlvOLBzcGyj-nZEkN2YFzY/view?usp=drivesdk",
+      "license": "User Supplied (TONE3000)"
     },
     {
       "id": "soldano-slo100",
@@ -684,6 +702,14 @@
       "cabSkin": "cab_highgain_4x12",
       "speaker": "4x12 Celestion G12-65",
       "source": "Amalgam Audio SLDN SL100 Pack (48 kHz)"
+    },
+    {
+      "id": "amalgam-mes-4x12-v30-v4-no-hp",
+      "file": "amalgam-mes-4x12-v30-v4-no-hp.wav",
+      "name": "Amalgam Mesa 4x12 V30 (V4 No HP)",
+      "cabSkin": "cab_highgain_4x12",
+      "speaker": "4x12 Celestion V30",
+      "source": "Amalgam Audio EV 5050IIIS Pack (48 kHz)"
     }
   ]
 }

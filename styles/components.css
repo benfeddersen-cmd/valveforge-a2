@@ -2909,3 +2909,414 @@ button.amp-jack-socket.mtch-jack-btn:hover {
   box-shadow: 0 0 calc(6px * var(--amp-scale)) rgba(255, 71, 66, 0.95);
 }
 
+/* ==========================================================================
+   MORGAN AC20 DELUXE AUTHENTIC 2-TUBE FACEPLATE
+   ========================================================================== */
+.amp-faceplate-overlay.morg-custom-plate {
+  display: block;
+  padding: 0;
+}
+
+.morg-abs-control {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.morg-knob-host:hover,
+.morg-knob-host:focus-within {
+  z-index: 25;
+}
+
+.morg-knob-host .sprite-knob-unit {
+  gap: 0;
+}
+
+.morg-knob-host .sprite-knob-dial {
+  filter: drop-shadow(0 calc(2.2px * var(--amp-scale)) calc(3px * var(--amp-scale)) rgba(0, 0, 0, 0.88));
+}
+
+.morg-knob-host .sprite-knob-tooltip {
+  top: calc(-20px * var(--amp-scale));
+  font-size: calc(8px * var(--amp-scale));
+}
+
+.morg-toggle-host .hw-sprite-switch.toggle img,
+.morg-power-static img {
+  width: calc(13px * var(--amp-scale));
+  height: calc(18px * var(--amp-scale));
+}
+
+.morg-power-static {
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.morg-mini-toggle-host .hw-sprite-switch.toggle img,
+.morg-mini-toggle-btn img {
+  width: calc(9.5px * var(--amp-scale));
+  height: calc(13px * var(--amp-scale));
+}
+
+/* ==========================================================================
+   PRS MT 15 MARK TREMONTI 2-CHANNEL FACEPLATE
+   ========================================================================== */
+.amp-faceplate-overlay.prs-custom-plate {
+  display: block;
+  padding: 0;
+}
+
+.prs-abs-control {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.prs-knob-host:hover,
+.prs-knob-host:focus-within {
+  z-index: 25;
+}
+
+.prs-knob-host .sprite-knob-unit {
+  gap: 0;
+}
+
+.prs-knob-host .sprite-knob-dial {
+  filter: drop-shadow(0 calc(2.4px * var(--amp-scale)) calc(3.2px * var(--amp-scale)) rgba(0, 0, 0, 0.9));
+}
+
+.prs-knob-host.prs-ch-lead .sprite-knob-dial::after {
+  content: '';
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 78, 72, 0.56);
+  pointer-events: none;
+}
+
+.prs-knob-host.prs-ch-clean .sprite-knob-dial::after {
+  content: '';
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  border: 1px solid rgba(82, 168, 255, 0.56);
+  pointer-events: none;
+}
+
+.prs-knob-host .sprite-knob-tooltip {
+  top: calc(-20px * var(--amp-scale));
+  font-size: calc(8px * var(--amp-scale));
+}
+
+.prs-toggle-host .hw-sprite-switch.toggle img,
+.prs-toggle-btn img {
+  width: calc(14px * var(--amp-scale));
+  height: calc(19px * var(--amp-scale));
+}
+
+.prs-mini-toggle-host .hw-sprite-switch.toggle img,
+.prs-mini-toggle-btn img {
+  width: calc(11px * var(--amp-scale));
+  height: calc(15px * var(--amp-scale));
+}
+
+.prs-pull-pill {
+  padding: calc(1.5px * var(--amp-scale)) calc(5px * var(--amp-scale));
+  font-size: calc(6.5px * var(--amp-scale));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(14, 16, 20, 0.86);
+  color: rgba(218, 224, 232, 0.78);
+  cursor: pointer;
+  line-height: 1.25;
+  text-transform: uppercase;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.prs-pull-pill.blue.active {
+  background: rgba(29, 108, 214, 0.92);
+  border-color: #79c8ff;
+  color: #f4f9ff;
+  box-shadow: 0 0 calc(7px * var(--amp-scale)) rgba(64, 158, 255, 0.75);
+}
+
+.prs-pull-pill.red.active {
+  background: rgba(198, 40, 40, 0.92);
+  border-color: #ff8783;
+  color: #fff5f5;
+  box-shadow: 0 0 calc(7px * var(--amp-scale)) rgba(255, 71, 66, 0.75);
+}
+
+.prs-micro-led {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: calc(5px * var(--amp-scale));
+  height: calc(5px * var(--amp-scale));
+  border-radius: 50%;
+  background: #1a2130;
+  border: 1px solid rgba(85, 95, 112, 0.85);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+  z-index: 11;
+}
+
+.prs-micro-led.red.on {
+  background: radial-gradient(circle at 38% 35%, #ffd6d4 0%, #ff4742 48%, #991310 100%);
+  border-color: #ff8783;
+  box-shadow: 0 0 calc(7px * var(--amp-scale)) rgba(255, 71, 66, 0.95);
+}
+
+.prs-micro-led.blue.on {
+  background: radial-gradient(circle at 38% 35%, #d6f0ff 0%, #3d9eff 48%, #0f4db8 100%);
+  border-color: #79c8ff;
+  box-shadow: 0 0 calc(7px * var(--amp-scale)) rgba(64, 158, 255, 0.95);
+}
+
+/* ==========================================================================
+   PEAVEY 5150 '92 BLOCK LETTER BRUSHED ALUMINUM FACEPLATE
+   ========================================================================== */
+.amp-faceplate-overlay.pv5150-custom-plate {
+  display: block;
+  padding: 0;
+}
+
+.pv5150-abs-control {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.pv5150-knob-host:hover,
+.pv5150-knob-host:focus-within {
+  z-index: 25;
+}
+
+.pv5150-knob-host .sprite-knob-unit {
+  gap: 0;
+}
+
+.pv5150-knob-host .sprite-knob-dial {
+  filter: drop-shadow(0 calc(2px * var(--amp-scale)) calc(2.8px * var(--amp-scale)) rgba(0, 0, 0, 0.85));
+}
+
+.pv5150-knob-host.pv5150-ch-lead .sprite-knob-dial::after {
+  content: '';
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 78, 72, 0.56);
+  pointer-events: none;
+}
+
+.pv5150-knob-host.pv5150-ch-rhythm .sprite-knob-dial::after {
+  content: '';
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  border: 1px solid rgba(74, 222, 128, 0.56);
+  pointer-events: none;
+}
+
+.pv5150-knob-host .sprite-knob-tooltip {
+  top: calc(-20px * var(--amp-scale));
+  font-size: calc(8px * var(--amp-scale));
+}
+
+.pv5150-btn-host {
+  z-index: 12;
+}
+
+.pv5150-sq-btn {
+  width: calc(15px * var(--amp-scale));
+  height: calc(15px * var(--amp-scale));
+}
+
+.pv5150-sm-btn {
+  width: calc(11.5px * var(--amp-scale));
+  height: calc(11.5px * var(--amp-scale));
+}
+
+.pv5150-led-host img {
+  width: calc(9px * var(--amp-scale));
+  height: calc(9px * var(--amp-scale));
+  display: block;
+  pointer-events: none;
+}
+
+.pv5150-rocker-host .hw-sprite-switch.rocker img,
+.pv5150-power-static img {
+  width: calc(15px * var(--amp-scale));
+  height: calc(20px * var(--amp-scale));
+}
+
+.pv5150-power-static {
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pv5150-jack-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.pv5150-jack-btn.active img {
+  filter: drop-shadow(0 0 calc(4px * var(--amp-scale)) rgba(255, 220, 145, 0.65));
+}
+
+/* ==========================================================================
+   EVH 5150III 100S BLACK STEALTH 3-CHANNEL FACEPLATE
+   ========================================================================== */
+.amp-faceplate-overlay.evh-custom-plate {
+  display: block;
+  padding: 0;
+}
+
+.evh-abs-control {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.evh-knob-host:hover,
+.evh-knob-host:focus-within {
+  z-index: 25;
+}
+
+.evh-knob-host .sprite-knob-unit {
+  gap: 0;
+}
+
+.evh-knob-host .sprite-knob-dial {
+  filter: drop-shadow(0 calc(1.8px * var(--amp-scale)) calc(2.6px * var(--amp-scale)) rgba(0, 0, 0, 0.92));
+}
+
+.evh-knob-host.evh-ch-green .sprite-knob-dial::after {
+  content: '';
+  position: absolute;
+  inset: -9%;
+  border-radius: 50%;
+  border: 1px solid rgba(74, 222, 128, 0.56);
+  pointer-events: none;
+}
+
+.evh-knob-host.evh-ch-blue .sprite-knob-dial::after {
+  content: '';
+  position: absolute;
+  inset: -9%;
+  border-radius: 50%;
+  border: 1px solid rgba(82, 168, 255, 0.58);
+  pointer-events: none;
+}
+
+.evh-knob-host.evh-ch-red .sprite-knob-dial::after {
+  content: '';
+  position: absolute;
+  inset: -9%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 78, 72, 0.58);
+  pointer-events: none;
+}
+
+.evh-knob-host .sprite-knob-tooltip {
+  top: calc(-19px * var(--amp-scale));
+  font-size: calc(8px * var(--amp-scale));
+}
+
+.evh-btn-host {
+  z-index: 12;
+}
+
+.evh-sel-btn {
+  width: calc(13.5px * var(--amp-scale));
+  height: calc(13.5px * var(--amp-scale));
+}
+
+.evh-micro-led {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: calc(4.8px * var(--amp-scale));
+  height: calc(4.8px * var(--amp-scale));
+  border-radius: 50%;
+  background: #1a2130;
+  border: 1px solid rgba(85, 95, 112, 0.85);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+  z-index: 11;
+}
+
+.evh-micro-led.green.on {
+  background: radial-gradient(circle at 38% 35%, #dbffe6 0%, #2dd46c 48%, #0d6f33 100%);
+  border-color: #79f2a5;
+  box-shadow: 0 0 calc(7px * var(--amp-scale)) rgba(45, 212, 108, 0.95);
+}
+
+.evh-micro-led.blue.on {
+  background: radial-gradient(circle at 38% 35%, #d6f0ff 0%, #3d9eff 48%, #0f4db8 100%);
+  border-color: #79c8ff;
+  box-shadow: 0 0 calc(7px * var(--amp-scale)) rgba(64, 158, 255, 0.95);
+}
+
+.evh-micro-led.red.on {
+  background: radial-gradient(circle at 38% 35%, #ffd6d4 0%, #ff4742 48%, #991310 100%);
+  border-color: #ff8783;
+  box-shadow: 0 0 calc(7px * var(--amp-scale)) rgba(255, 71, 66, 0.95);
+}
+
+.evh-jewel-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.evh-jewel-btn .pilot-jewel-sprite {
+  width: calc(17px * var(--amp-scale));
+  height: calc(17px * var(--amp-scale));
+  display: block;
+  transition: filter 0.14s ease, opacity 0.14s ease;
+}
+
+.evh-jewel-btn.is-lite .pilot-jewel-sprite {
+  opacity: 0.58;
+  filter: saturate(0.55) brightness(0.75);
+}
+
+/* Inline Resonance slider inside EVH HUD pill */
+.hud-inline-range {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(215, 222, 232, 0.8);
+  padding: 0 4px;
+}
+
+.hud-inline-range input[type="range"] {
+  width: 64px;
+  height: 3px;
+  accent-color: #ff5b56;
+  cursor: pointer;
+}
+
+.hud-inline-range span {
+  min-width: 22px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #edf2f7;
+}
+
+

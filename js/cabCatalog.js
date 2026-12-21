@@ -872,6 +872,7 @@ export const AMP_TO_DEFAULT_YORK_CAB = {
   "orange_or30": "ya-vx30-212-blue.vfcab",
   "prs_mt15": "ya-mes-212-v30.vfcab",
   "peavey_5150": "ya-5153-412-vh20.vfcab",
+  "evh_5150iii_stealth": "ya-5153-412-vh20.vfcab",
   "soldano_slo100": "ya-vh-412-p50e.vfcab",
   "diezel_vh4": "ya-vh-412-p50e.vfcab",
   "mesa_rectifier_revc": "ya-mes-412-os.vfcab"

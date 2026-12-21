@@ -5,6 +5,10 @@ import { VH4_CAPTURES, resolveVh4CaptureJs } from './vh4Matrix.js';
 import { MTCH_CAPTURES, resolveMtchCaptureJs } from './mtchMatrix.js';
 import { SLO_CAPTURES, resolveSloCaptureJs } from './sloMatrix.js';
 import { FNDR_CAPTURES, resolveFndrCaptureJs } from './fndrMatrix.js';
+import { MORG_CAPTURES, resolveMorgCaptureJs } from './morgMatrix.js';
+import { PRS_CAPTURES, resolvePrsCaptureJs } from './prsMatrix.js';
+import { PV5150_CAPTURES, resolvePv5150CaptureJs } from './pv5150Matrix.js';
+import { EV5153_CAPTURES, resolveEv5153CaptureJs } from './ev5153Matrix.js';
 
 const DEFAULT_PARAMS = {
   inputGainDb: 0.0,
@@ -174,6 +178,59 @@ const DEFAULT_PARAMS = {
   fndrBurnBass: 5.0,
   fndrBurnMid: 5.5,
   fndrBurnVol: 6.0,
+  morgTube: 0.0,
+  morgBright: 0.0,
+  morgPower: 8.0,
+  morgCut: 2.0,
+  morgVolume: 5.0,
+  prsChannel: 1.0,
+  prsHalfPower: 0.0,
+  prsCleanBoost: 0.0,
+  prsLeadOverdrive: 0.0,
+  prsPresence: 5.0,
+  prsMaster: 5.5,
+  prsCleanBass: 5.0,
+  prsCleanMid: 5.0,
+  prsCleanTreble: 7.5,
+  prsCleanVolume: 3.5,
+  prsLeadBass: 5.5,
+  prsLeadMid: 5.0,
+  prsLeadTreble: 6.0,
+  prsLeadGain: 6.0,
+  pvChannel: 1.0,
+  pvBoost: 0.0,
+  pvBright: 0.0,
+  pvCrunch: 0.0,
+  pvInputLow: 0.0,
+  pvRhythmPre: 4.0,
+  pvLeadPre: 5.5,
+  pvLow: 4.0,
+  pvMid: 6.0,
+  pvHigh: 6.0,
+  pvRhythmPost: 6.0,
+  pvLeadPost: 3.5,
+  pvResonance: 7.0,
+  pvPresence: 6.0,
+  evhChannel: 2.0,
+  evhCh1Gain: 0.2,
+  evhCh1Low: 3.0,
+  evhCh1Mid: 4.0,
+  evhCh1High: 7.0,
+  evhCh1Vol: 5.0,
+  evhCh1Pres: 6.0,
+  evhCh2Gain: 5.0,
+  evhCh2Low: 5.0,
+  evhCh2Mid: 5.0,
+  evhCh2High: 4.0,
+  evhCh2Vol: 3.0,
+  evhCh2Pres: 3.0,
+  evhCh3Gain: 4.0,
+  evhCh3Low: 6.0,
+  evhCh3Mid: 6.0,
+  evhCh3High: 8.0,
+  evhCh3Vol: 3.0,
+  evhCh3Pres: 6.0,
+  evhResonance: 6.0,
 };
 
 const USER_PRESETS_KEY = 'valveforge_a2_user_presets_v1';
@@ -233,12 +290,21 @@ let sloBankPromise = null;
 let lastMirroredSloIdx = -1;
 let fndrBankPromise = null;
 let lastMirroredFndrIdx = -1;
+let morgBankPromise = null;
+let lastMirroredMorgIdx = -1;
+let prsBankPromise = null;
+let lastMirroredPrsIdx = -1;
+let pv5150BankPromise = null;
+let lastMirroredPv5150Idx = -1;
+let ev5153BankPromise = null;
+let lastMirroredEv5153Idx = -1;
 let wasmBinaryPromise = null;
 let workletScriptPromise = null;
 const preloadedSprites = [];
 
 const PRELOAD_SPRITE_URLS = [
   'assets/amps/diezel_vh4.webp',
+  'assets/amps/evh_5150iii_stealth.webp',
   'assets/amps/fender_deluxe.webp',
   'assets/amps/fender_supersonic.webp',
   'assets/amps/marshall_jcm800.webp',
@@ -522,6 +588,34 @@ function applyMirrorPreset(presetId) {
         ampAPath = `/assets/models/fndr/${cap.file}`;
         ampAName = `Fender Super-Sonic 60 · ${cap.tag}`;
       }
+    } else if (ampA.id === 'morgan-ac20' || ampA.skin === 'morgan_ac20' || ampAPath.includes('/morg/')) {
+      const cap = resolveMorgCaptureJs(state.params, -1);
+      if (cap) {
+        lastMirroredMorgIdx = cap.index;
+        ampAPath = `/assets/models/morg/${cap.file}`;
+        ampAName = `Morgan AC20 Deluxe · ${cap.tag}`;
+      }
+    } else if (ampA.id === 'prs-mt15' || ampA.skin === 'prs_mt15' || ampAPath.includes('/prs/')) {
+      const cap = resolvePrsCaptureJs(state.params, -1);
+      if (cap) {
+        lastMirroredPrsIdx = cap.index;
+        ampAPath = `/assets/models/prs/${cap.file}`;
+        ampAName = `PRS MT 15 · ${cap.tag}`;
+      }
+    } else if (ampA.id === 'evh-5150iii-stealth' || ampA.skin === 'evh_5150iii_stealth' || ampAPath.includes('/ev5153/')) {
+      const cap = resolveEv5153CaptureJs(state.params, -1);
+      if (cap) {
+        lastMirroredEv5153Idx = cap.index;
+        ampAPath = `/assets/models/ev5153/${cap.file}`;
+        ampAName = `EVH 5150III Stealth · ${cap.tag}`;
+      }
+    } else if (ampA.id === 'peavey-5150' || ampA.skin === 'peavey_5150' || ampAPath.includes('/pv5150/')) {
+      const cap = resolvePv5150CaptureJs(state.params, -1);
+      if (cap) {
+        lastMirroredPv5150Idx = cap.index;
+        ampAPath = `/assets/models/pv5150/${cap.file}`;
+        ampAName = `Peavey 5150 · ${cap.tag}`;
+      }
     }
     state.telemetry.ampA = {
       ...state.telemetry.ampA,
@@ -736,6 +830,10 @@ async function ensureAudioEngineReady() {
       if (p.startsWith('/assets/models/mtch/')) return 'dsp-assets' + p.slice('/assets'.length);
       if (p.startsWith('/assets/models/slo/')) return 'dsp-assets' + p.slice('/assets'.length);
       if (p.startsWith('/assets/models/fndr/')) return 'dsp-assets' + p.slice('/assets'.length);
+      if (p.startsWith('/assets/models/morg/')) return 'dsp-assets' + p.slice('/assets'.length);
+      if (p.startsWith('/assets/models/prs/')) return 'dsp-assets' + p.slice('/assets'.length);
+      if (p.startsWith('/assets/models/pv5150/')) return 'dsp-assets' + p.slice('/assets'.length);
+      if (p.startsWith('/assets/models/ev5153/')) return 'dsp-assets' + p.slice('/assets'.length);
       return null;
     };
     for (const c of candidates) {
@@ -785,6 +883,10 @@ async function ensureAudioEngineReady() {
           if (state.effectiveSkin === 'matchless_ac30') ensureMtchBankLoaded().catch(() => {});
           if (state.effectiveSkin === 'soldano_slo100') ensureSloBankLoaded().catch(() => {});
           if (state.effectiveSkin === 'fender_supersonic') ensureFndrBankLoaded().catch(() => {});
+          if (state.effectiveSkin === 'morgan_ac20') ensureMorgBankLoaded().catch(() => {});
+          if (state.effectiveSkin === 'prs_mt15') ensurePrsBankLoaded().catch(() => {});
+          if (state.effectiveSkin === 'peavey_5150') ensurePv5150BankLoaded().catch(() => {});
+          if (state.effectiveSkin === 'evh_5150iii_stealth') ensureEv5153BankLoaded().catch(() => {});
           emitIoChange();
           resolve();
           return;
@@ -1063,6 +1165,82 @@ async function ensureFndrBankLoaded() {
   return fndrBankPromise;
 }
 
+async function ensureMorgBankLoaded() {
+  if (morgBankPromise) return morgBankPromise;
+  if (!workletNode || !ioState.workletReady) return;
+  morgBankPromise = (async () => {
+    const batchSize = 8;
+    for (let i = 0; i < MORG_CAPTURES.length; i += batchSize) {
+      const slice = MORG_CAPTURES.slice(i, i + batchSize);
+      await Promise.all(
+        slice.map((cap) =>
+          ensureVfsFile(`/assets/models/morg/${cap.file}`, `dsp-assets/models/morg/${cap.file}`).catch(() => {}),
+        ),
+      );
+    }
+  })().catch(() => {
+    morgBankPromise = null;
+  });
+  return morgBankPromise;
+}
+
+async function ensurePrsBankLoaded() {
+  if (prsBankPromise) return prsBankPromise;
+  if (!workletNode || !ioState.workletReady) return;
+  prsBankPromise = (async () => {
+    const batchSize = 8;
+    for (let i = 0; i < PRS_CAPTURES.length; i += batchSize) {
+      const slice = PRS_CAPTURES.slice(i, i + batchSize);
+      await Promise.all(
+        slice.map((cap) =>
+          ensureVfsFile(`/assets/models/prs/${cap.file}`, `dsp-assets/models/prs/${cap.file}`).catch(() => {}),
+        ),
+      );
+    }
+  })().catch(() => {
+    prsBankPromise = null;
+  });
+  return prsBankPromise;
+}
+
+async function ensurePv5150BankLoaded() {
+  if (pv5150BankPromise) return pv5150BankPromise;
+  if (!workletNode || !ioState.workletReady) return;
+  pv5150BankPromise = (async () => {
+    const batchSize = 8;
+    for (let i = 0; i < PV5150_CAPTURES.length; i += batchSize) {
+      const slice = PV5150_CAPTURES.slice(i, i + batchSize);
+      await Promise.all(
+        slice.map((cap) =>
+          ensureVfsFile(`/assets/models/pv5150/${cap.file}`, `dsp-assets/models/pv5150/${cap.file}`).catch(() => {}),
+        ),
+      );
+    }
+  })().catch(() => {
+    pv5150BankPromise = null;
+  });
+  return pv5150BankPromise;
+}
+
+async function ensureEv5153BankLoaded() {
+  if (ev5153BankPromise) return ev5153BankPromise;
+  if (!workletNode || !ioState.workletReady) return;
+  ev5153BankPromise = (async () => {
+    const batchSize = 8;
+    for (let i = 0; i < EV5153_CAPTURES.length; i += batchSize) {
+      const slice = EV5153_CAPTURES.slice(i, i + batchSize);
+      await Promise.all(
+        slice.map((cap) =>
+          ensureVfsFile(`/assets/models/ev5153/${cap.file}`, `dsp-assets/models/ev5153/${cap.file}`).catch(() => {}),
+        ),
+      );
+    }
+  })().catch(() => {
+    ev5153BankPromise = null;
+  });
+  return ev5153BankPromise;
+}
+
 export async function wasmRpc(method, args = {}) {
   await initCatalogIfNeeded();
 
@@ -1174,6 +1352,86 @@ export async function wasmRpc(method, args = {}) {
           }
         }
       }
+      if (id.startsWith('morg') && state.effectiveSkin === 'morgan_ac20') {
+        const cap = resolveMorgCaptureJs(state.params, lastMirroredMorgIdx);
+        if (cap) {
+          lastMirroredMorgIdx = cap.index;
+          state.telemetry.ampA = {
+            ...state.telemetry.ampA,
+            loaded: true,
+            path: `/assets/models/morg/${cap.file}`,
+            name: `Morgan AC20 Deluxe · ${cap.tag}`,
+            architecture: 'SlimmableContainer',
+            slimmable: true,
+            a2Full: (state.params.ampAA2Full ?? 1) >= 0.5,
+            skinHint: 'morgan_ac20',
+          };
+          emitTelemetry(state.telemetry);
+          if (workletNode && ioState.workletReady) {
+            ensureVfsFile(`/assets/models/morg/${cap.file}`, `dsp-assets/models/morg/${cap.file}`).catch(() => {});
+          }
+        }
+      }
+      if (id.startsWith('prs') && state.effectiveSkin === 'prs_mt15') {
+        const cap = resolvePrsCaptureJs(state.params, lastMirroredPrsIdx);
+        if (cap) {
+          lastMirroredPrsIdx = cap.index;
+          state.telemetry.ampA = {
+            ...state.telemetry.ampA,
+            loaded: true,
+            path: `/assets/models/prs/${cap.file}`,
+            name: `PRS MT 15 · ${cap.tag}`,
+            architecture: 'SlimmableContainer',
+            slimmable: true,
+            a2Full: (state.params.ampAA2Full ?? 1) >= 0.5,
+            skinHint: 'prs_mt15',
+          };
+          emitTelemetry(state.telemetry);
+          if (workletNode && ioState.workletReady) {
+            ensureVfsFile(`/assets/models/prs/${cap.file}`, `dsp-assets/models/prs/${cap.file}`).catch(() => {});
+          }
+        }
+      }
+      if (id.startsWith('pv') && state.effectiveSkin === 'peavey_5150') {
+        const cap = resolvePv5150CaptureJs(state.params, lastMirroredPv5150Idx);
+        if (cap) {
+          lastMirroredPv5150Idx = cap.index;
+          state.telemetry.ampA = {
+            ...state.telemetry.ampA,
+            loaded: true,
+            path: `/assets/models/pv5150/${cap.file}`,
+            name: `Peavey 5150 · ${cap.tag}`,
+            architecture: 'SlimmableContainer',
+            slimmable: true,
+            a2Full: (state.params.ampAA2Full ?? 1) >= 0.5,
+            skinHint: 'peavey_5150',
+          };
+          emitTelemetry(state.telemetry);
+          if (workletNode && ioState.workletReady) {
+            ensureVfsFile(`/assets/models/pv5150/${cap.file}`, `dsp-assets/models/pv5150/${cap.file}`).catch(() => {});
+          }
+        }
+      }
+      if (id.startsWith('evh') && state.effectiveSkin === 'evh_5150iii_stealth') {
+        const cap = resolveEv5153CaptureJs(state.params, lastMirroredEv5153Idx);
+        if (cap) {
+          lastMirroredEv5153Idx = cap.index;
+          state.telemetry.ampA = {
+            ...state.telemetry.ampA,
+            loaded: true,
+            path: `/assets/models/ev5153/${cap.file}`,
+            name: `EVH 5150III Stealth · ${cap.tag}`,
+            architecture: 'SlimmableContainer',
+            slimmable: true,
+            a2Full: (state.params.ampAA2Full ?? 1) >= 0.5,
+            skinHint: 'evh_5150iii_stealth',
+          };
+          emitTelemetry(state.telemetry);
+          if (workletNode && ioState.workletReady) {
+            ensureVfsFile(`/assets/models/ev5153/${cap.file}`, `dsp-assets/models/ev5153/${cap.file}`).catch(() => {});
+          }
+        }
+      }
       return { ok: true };
     }
 
@@ -1206,6 +1464,22 @@ export async function wasmRpc(method, args = {}) {
       const initialFndrCap = isFndr ? resolveFndrCaptureJs(state.params, -1) : null;
       if (initialFndrCap) lastMirroredFndrIdx = initialFndrCap.index;
 
+      const isMorg = m.id === 'morgan-ac20' || m.skin === 'morgan_ac20';
+      const initialMorgCap = isMorg ? resolveMorgCaptureJs(state.params, -1) : null;
+      if (initialMorgCap) lastMirroredMorgIdx = initialMorgCap.index;
+
+      const isPrs = m.id === 'prs-mt15' || m.skin === 'prs_mt15';
+      const initialPrsCap = isPrs ? resolvePrsCaptureJs(state.params, -1) : null;
+      if (initialPrsCap) lastMirroredPrsIdx = initialPrsCap.index;
+
+      const isEvh = m.id === 'evh-5150iii-stealth' || m.skin === 'evh_5150iii_stealth';
+      const initialEvhCap = isEvh ? resolveEv5153CaptureJs(state.params, -1) : null;
+      if (initialEvhCap) lastMirroredEv5153Idx = initialEvhCap.index;
+
+      const isPv = !isEvh && (m.id === 'peavey-5150' || m.skin === 'peavey_5150');
+      const initialPvCap = isPv ? resolvePv5150CaptureJs(state.params, -1) : null;
+      if (initialPvCap) lastMirroredPv5150Idx = initialPvCap.index;
+
       if (workletInitPromise && !ioState.workletReady) {
         await workletInitPromise.catch(() => {});
       }
@@ -1236,6 +1510,30 @@ export async function wasmRpc(method, args = {}) {
             `dsp-assets/models/fndr/${initialFndrCap.file}`,
           ).catch(() => {});
         }
+        if (initialMorgCap) {
+          await ensureVfsFile(
+            `/assets/models/morg/${initialMorgCap.file}`,
+            `dsp-assets/models/morg/${initialMorgCap.file}`,
+          ).catch(() => {});
+        }
+        if (initialPrsCap) {
+          await ensureVfsFile(
+            `/assets/models/prs/${initialPrsCap.file}`,
+            `dsp-assets/models/prs/${initialPrsCap.file}`,
+          ).catch(() => {});
+        }
+        if (initialPvCap) {
+          await ensureVfsFile(
+            `/assets/models/pv5150/${initialPvCap.file}`,
+            `dsp-assets/models/pv5150/${initialPvCap.file}`,
+          ).catch(() => {});
+        }
+        if (initialEvhCap) {
+          await ensureVfsFile(
+            `/assets/models/ev5153/${initialEvhCap.file}`,
+            `dsp-assets/models/ev5153/${initialEvhCap.file}`,
+          ).catch(() => {});
+        }
         if (slot === 'ampA' && m.skin) {
           await sendWorkletCmd('setSkinMode', { mode: m.skin });
         }
@@ -1254,6 +1552,18 @@ export async function wasmRpc(method, args = {}) {
         }
         if (isFndr) {
           ensureFndrBankLoaded().catch(() => {});
+        }
+        if (isMorg) {
+          ensureMorgBankLoaded().catch(() => {});
+        }
+        if (isPrs) {
+          ensurePrsBankLoaded().catch(() => {});
+        }
+        if (isPv) {
+          ensurePv5150BankLoaded().catch(() => {});
+        }
+        if (isEvh) {
+          ensureEv5153BankLoaded().catch(() => {});
         }
         if (matchCab && m.defaultIr) {
           const ir = findIr(m.defaultIr);
@@ -1277,14 +1587,30 @@ export async function wasmRpc(method, args = {}) {
               ? `/assets/models/mtch/${initialMtchCap.file}`
               : (initialSloCap
                   ? `/assets/models/slo/${initialSloCap.file}`
-                  : (initialFndrCap ? `/assets/models/fndr/${initialFndrCap.file}` : m.fullPath)));
+                  : (initialFndrCap
+                      ? `/assets/models/fndr/${initialFndrCap.file}`
+                      : (initialMorgCap
+                          ? `/assets/models/morg/${initialMorgCap.file}`
+                          : (initialPrsCap
+                              ? `/assets/models/prs/${initialPrsCap.file}`
+                              : (initialPvCap
+                                  ? `/assets/models/pv5150/${initialPvCap.file}`
+                                  : (initialEvhCap ? `/assets/models/ev5153/${initialEvhCap.file}` : m.fullPath)))))));
         const offlineName = initialVh4Cap
           ? `Diezel VH4 · ${initialVh4Cap.tag}`
           : (initialMtchCap
               ? `Matchless HC-30 · ${initialMtchCap.tag}`
               : (initialSloCap
                   ? `Soldano SLO-100 · ${initialSloCap.tag}`
-                  : (initialFndrCap ? `Fender Super-Sonic 60 · ${initialFndrCap.tag}` : m.name)));
+                  : (initialFndrCap
+                      ? `Fender Super-Sonic 60 · ${initialFndrCap.tag}`
+                      : (initialMorgCap
+                          ? `Morgan AC20 Deluxe · ${initialMorgCap.tag}`
+                          : (initialPrsCap
+                              ? `PRS MT 15 · ${initialPrsCap.tag}`
+                              : (initialPvCap
+                                  ? `Peavey 5150 · ${initialPvCap.tag}`
+                                  : (initialEvhCap ? `EVH 5150III Stealth · ${initialEvhCap.tag}` : m.name)))))));
         state.telemetry[slot] = {
           ...state.telemetry[slot],
           loaded: true,
@@ -1535,6 +1861,42 @@ export async function wasmRpc(method, args = {}) {
             await ensureVfsFile(`/assets/models/fndr/${cap.file}`, `dsp-assets/models/fndr/${cap.file}`).catch(() => {});
           }
           ensureFndrBankLoaded().catch(() => {});
+        }
+        const usesMorg = aPath.includes('morgan-ac20') || bPath.includes('morgan-ac20') || aPath.includes('/morg/') || bPath.includes('/morg/');
+        if (usesMorg) {
+          const cap = resolveMorgCaptureJs(state.params, -1);
+          if (cap) {
+            lastMirroredMorgIdx = cap.index;
+            await ensureVfsFile(`/assets/models/morg/${cap.file}`, `dsp-assets/models/morg/${cap.file}`).catch(() => {});
+          }
+          ensureMorgBankLoaded().catch(() => {});
+        }
+        const usesPrs = aPath.includes('prs-mt15') || bPath.includes('prs-mt15') || aPath.includes('/prs/') || bPath.includes('/prs/');
+        if (usesPrs) {
+          const cap = resolvePrsCaptureJs(state.params, -1);
+          if (cap) {
+            lastMirroredPrsIdx = cap.index;
+            await ensureVfsFile(`/assets/models/prs/${cap.file}`, `dsp-assets/models/prs/${cap.file}`).catch(() => {});
+          }
+          ensurePrsBankLoaded().catch(() => {});
+        }
+        const usesPv5150 = aPath.includes('peavey-5150') || bPath.includes('peavey-5150') || aPath.includes('/pv5150/') || bPath.includes('/pv5150/');
+        if (usesPv5150) {
+          const cap = resolvePv5150CaptureJs(state.params, -1);
+          if (cap) {
+            lastMirroredPv5150Idx = cap.index;
+            await ensureVfsFile(`/assets/models/pv5150/${cap.file}`, `dsp-assets/models/pv5150/${cap.file}`).catch(() => {});
+          }
+          ensurePv5150BankLoaded().catch(() => {});
+        }
+        const usesEv5153 = aPath.includes('evh-5150iii-stealth') || bPath.includes('evh-5150iii-stealth') || aPath.includes('/ev5153/') || bPath.includes('/ev5153/');
+        if (usesEv5153) {
+          const cap = resolveEv5153CaptureJs(state.params, -1);
+          if (cap) {
+            lastMirroredEv5153Idx = cap.index;
+            await ensureVfsFile(`/assets/models/ev5153/${cap.file}`, `dsp-assets/models/ev5153/${cap.file}`).catch(() => {});
+          }
+          ensureEv5153BankLoaded().catch(() => {});
         }
 
         if (aPath) await sendWorkletCmd('loadAmpModel', { slot: 0, path: aPath });

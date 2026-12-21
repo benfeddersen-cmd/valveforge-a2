@@ -7,15 +7,24 @@ import { renderVh4Faceplate } from './vh4Faceplate.js';
 import { renderMtchFaceplate } from './mtchFaceplate.js';
 import { renderSloFaceplate } from './sloFaceplate.js';
 import { renderFndrFaceplate } from './fndrFaceplate.js';
+import { renderMorgFaceplate } from './morgFaceplate.js';
+import { renderPrsFaceplate } from './prsFaceplate.js';
+import { renderPv5150Faceplate } from './pv5150Faceplate.js';
+import { renderEvhFaceplate } from './evhFaceplate.js';
 
 export function buildAmpView(root, ctx) {
   let editingSlot = 'A'; // 'A' or 'B'
   let activeRenderedSkin = '';
   let lastOrangeModelId = 'orange-or100';
+  let last5150ModelId = 'peavey-5150';
   let vh4Handle = null;
   let mtchHandle = null;
   let sloHandle = null;
   let fndrHandle = null;
+  let morgHandle = null;
+  let prsHandle = null;
+  let pv5150Handle = null;
+  let evhHandle = null;
 
   root.innerHTML = `
     <div class="amp-stage-canvas" id="amp-stage-canvas">
@@ -36,6 +45,48 @@ export function buildAmpView(root, ctx) {
           <span class="hud-variant-title">ORANGE MODEL</span>
           <button id="btn-orange-or100" class="hud-slot-btn hud-variant-btn active" data-model-id="orange-or100" data-skin="orange_or100" type="button">OR 100</button>
           <button id="btn-orange-or30" class="hud-slot-btn hud-variant-btn" data-model-id="orange-or30" data-skin="orange_or30" type="button">OR 30</button>
+        </div>
+
+        <div class="amp-hud-pill amp-hud-variant-pill" id="morgan-variant-pill" hidden role="group" aria-label="Morgan AC20 Controls">
+          <span class="hud-variant-title">AC20</span>
+          <button id="btn-morg-hud-12ax7" class="hud-slot-btn hud-variant-btn active" type="button">12AX7</button>
+          <button id="btn-morg-hud-ef86" class="hud-slot-btn hud-variant-btn" type="button">EF86</button>
+          <button id="btn-morg-hud-brt" class="hud-slot-btn hud-variant-btn" type="button" title="Toggle Bright / Normal">BRT</button>
+        </div>
+
+        <div class="amp-hud-pill amp-hud-variant-pill" id="prs-variant-pill" hidden role="group" aria-label="PRS MT 15 Controls">
+          <span class="hud-variant-title">MT 15</span>
+          <button id="btn-prs-hud-clean" class="hud-slot-btn hud-variant-btn" type="button">CLEAN</button>
+          <button id="btn-prs-hud-lead" class="hud-slot-btn hud-variant-btn active" type="button">LEAD</button>
+          <button id="btn-prs-hud-boost" class="hud-slot-btn hud-variant-btn" type="button" title="Clean Pull-Boost">BOOST</button>
+          <button id="btn-prs-hud-od" class="hud-slot-btn hud-variant-btn" type="button" title="Lead Pull-Overdrive">OD</button>
+          <button id="btn-prs-hud-power" class="hud-slot-btn hud-variant-btn" type="button" title="Toggle 15W Full / 7W Half Power">15W</button>
+        </div>
+
+        <div class="amp-hud-pill amp-hud-variant-pill" id="v5150-variant-pill" hidden role="group" aria-label="5150 Family Model Selector">
+          <span class="hud-variant-title">5150 MODEL</span>
+          <button id="btn-5150-peavey" class="hud-slot-btn hud-variant-btn active" data-model-id="peavey-5150" data-skin="peavey_5150" type="button">PV 5150</button>
+          <button id="btn-5150-evh" class="hud-slot-btn hud-variant-btn" data-model-id="evh-5150iii-stealth" data-skin="evh_5150iii_stealth" type="button">5150 III</button>
+          <span id="v5150-pv-controls" style="display:inline-flex;align-items:center;gap:4px;">
+            <button id="btn-pv-hud-rh" class="hud-slot-btn hud-variant-btn" type="button">RH</button>
+            <button id="btn-pv-hud-ld" class="hud-slot-btn hud-variant-btn active" type="button">LD</button>
+            <button id="btn-pv-hud-brt" class="hud-slot-btn hud-variant-btn" type="button">BRT</button>
+            <button id="btn-pv-hud-crunch" class="hud-slot-btn hud-variant-btn" type="button">CRNCH</button>
+            <select id="sel-pv-hud-boost" class="hud-variant-select" aria-label="5150 Front Boost">
+              <option value="0">BOOST: OFF</option>
+              <option value="1">O808</option>
+              <option value="2">TS9</option>
+            </select>
+          </span>
+          <span id="v5150-evh-controls" hidden style="display:none;align-items:center;gap:4px;">
+            <button id="btn-evh-hud-ch1" class="hud-slot-btn hud-variant-btn" type="button">CH I</button>
+            <button id="btn-evh-hud-ch2" class="hud-slot-btn hud-variant-btn" type="button">CH II</button>
+            <button id="btn-evh-hud-ch3" class="hud-slot-btn hud-variant-btn active" type="button">CH III</button>
+            <label class="hud-inline-range" title="Rear-Panel Power Amp Resonance">RES
+              <input id="rng-evh-res" type="range" min="0" max="10" step="0.1" value="6.0" />
+              <span id="val-evh-res">6.0</span>
+            </label>
+          </span>
         </div>
 
         <div class="amp-hud-pill amp-hud-variant-pill" id="matchless-variant-pill" hidden role="group" aria-label="Matchless HC-30 Controls">
@@ -91,11 +142,11 @@ export function buildAmpView(root, ctx) {
         <img src="assets/hw/cable_plug_right.webp" alt="" draggable="false" />
       </div>
 
-      <!-- Bottom 11-Column Symmetrical Architectural Selector Bar (Orange tab switches OR 100 / OR 30) -->
+      <!-- Bottom 11-Column Symmetrical Architectural Selector Bar (Orange OR 100/30 & 5150/III consolidated) -->
       <div class="amp-archetype-bar" id="amp-archetype-bar" role="group" aria-label="Amplifier Archetype Selector">
         ${ARCHETYPE_ORDER.map((a) => `
-          <button class="arch-badge-btn" data-skin="${a.id}" data-model-id="${a.modelId}" ${a.skins ? `data-skins="${a.skins.join(',')}"` : ''} type="button" title="${a.make} ${a.inactiveBadge || a.badge}">
-            <span class="arch-badge-make">${a.make}</span>
+          <button class="arch-badge-btn" data-skin="${a.id}" data-model-id="${a.modelId}" ${a.skins ? `data-skins="${a.skins.join(',')}"` : ''} type="button" title="${a.inactiveMake || a.make} ${a.inactiveBadge || a.badge}">
+            <span class="arch-badge-make">${a.inactiveMake || a.make}</span>
             <span class="arch-badge-code">${a.inactiveBadge || a.badge}</span>
           </button>
         `).join('')}
@@ -112,6 +163,31 @@ export function buildAmpView(root, ctx) {
   const orangeVariantPill = root.querySelector('#orange-variant-pill');
   const btnOr100 = root.querySelector('#btn-orange-or100');
   const btnOr30 = root.querySelector('#btn-orange-or30');
+  const morganVariantPill = root.querySelector('#morgan-variant-pill');
+  const btnMorg12ax7 = root.querySelector('#btn-morg-hud-12ax7');
+  const btnMorgEf86 = root.querySelector('#btn-morg-hud-ef86');
+  const btnMorgBrt = root.querySelector('#btn-morg-hud-brt');
+  const prsVariantPill = root.querySelector('#prs-variant-pill');
+  const btnPrsClean = root.querySelector('#btn-prs-hud-clean');
+  const btnPrsLead = root.querySelector('#btn-prs-hud-lead');
+  const btnPrsBoost = root.querySelector('#btn-prs-hud-boost');
+  const btnPrsOd = root.querySelector('#btn-prs-hud-od');
+  const btnPrsPower = root.querySelector('#btn-prs-hud-power');
+  const v5150VariantPill = root.querySelector('#v5150-variant-pill');
+  const btn5150Peavey = root.querySelector('#btn-5150-peavey');
+  const btn5150Evh = root.querySelector('#btn-5150-evh');
+  const pvHudControls = root.querySelector('#v5150-pv-controls');
+  const evhHudControls = root.querySelector('#v5150-evh-controls');
+  const btnPvRh = root.querySelector('#btn-pv-hud-rh');
+  const btnPvLd = root.querySelector('#btn-pv-hud-ld');
+  const btnPvBrt = root.querySelector('#btn-pv-hud-brt');
+  const btnPvCrunch = root.querySelector('#btn-pv-hud-crunch');
+  const selPvBoost = root.querySelector('#sel-pv-hud-boost');
+  const btnEvhCh1 = root.querySelector('#btn-evh-hud-ch1');
+  const btnEvhCh2 = root.querySelector('#btn-evh-hud-ch2');
+  const btnEvhCh3 = root.querySelector('#btn-evh-hud-ch3');
+  const rngEvhRes = root.querySelector('#rng-evh-res');
+  const valEvhRes = root.querySelector('#val-evh-res');
   const matchlessVariantPill = root.querySelector('#matchless-variant-pill');
   const btnMtchCh1 = root.querySelector('#btn-mtch-hud-ch1');
   const btnMtchCh2 = root.querySelector('#btn-mtch-hud-ch2');
@@ -208,6 +284,83 @@ export function buildAmpView(root, ctx) {
     btnFndrVoicing.textContent = isBm ? 'BASSMAN' : 'VIBROLUX';
   }
 
+  function syncMorganHud() {
+    const p = ctx.state.params;
+    const tube = Math.round(p.morgTube ?? 0) === 1 ? 1 : 0;
+    const isBrt = (p.morgBright ?? 0) >= 0.5;
+    btnMorg12ax7.classList.toggle('active', tube === 0);
+    btnMorgEf86.classList.toggle('active', tube === 1);
+    btnMorgBrt.classList.toggle('active', isBrt);
+    btnMorgBrt.textContent = isBrt ? 'BRT ON' : 'BRT';
+  }
+
+  function syncPrsHud() {
+    const p = ctx.state.params;
+    const ch = Math.max(0, Math.min(1, Math.round(p.prsChannel ?? 1)));
+    const isCleanBst = (p.prsCleanBoost ?? 0) >= 0.5;
+    const isLeadOd = (p.prsLeadOverdrive ?? 0) >= 0.5;
+    const isHalf = (p.prsHalfPower ?? 0) >= 0.5;
+    btnPrsClean.classList.toggle('active', ch === 0);
+    btnPrsLead.classList.toggle('active', ch === 1);
+    btnPrsBoost.classList.toggle('active', isCleanBst);
+    btnPrsOd.classList.toggle('active', isLeadOd);
+    btnPrsPower.classList.toggle('active', isHalf);
+    btnPrsPower.textContent = isHalf ? '7W' : '15W';
+  }
+
+  function sync5150Hud(skin) {
+    const isEvh = skin === 'evh_5150iii_stealth';
+    btn5150Peavey.classList.toggle('active', !isEvh);
+    btn5150Evh.classList.toggle('active', isEvh);
+    pvHudControls.hidden = isEvh;
+    pvHudControls.style.display = isEvh ? 'none' : 'inline-flex';
+    evhHudControls.hidden = !isEvh;
+    evhHudControls.style.display = isEvh ? 'inline-flex' : 'none';
+
+    const p = ctx.state.params;
+    if (!isEvh) {
+      const ch = Math.max(0, Math.min(1, Math.round(p.pvChannel ?? 1)));
+      const boost = Math.max(0, Math.min(2, Math.round(p.pvBoost ?? 0)));
+      const isBrt = (p.pvBright ?? 0) >= 0.5;
+      const isCrnch = (p.pvCrunch ?? 0) >= 0.5;
+      btnPvRh.classList.toggle('active', ch === 0);
+      btnPvLd.classList.toggle('active', ch === 1);
+      btnPvBrt.classList.toggle('active', isBrt);
+      btnPvCrunch.classList.toggle('active', isCrnch);
+      selPvBoost.value = String(boost);
+    } else {
+      const ch = Math.max(0, Math.min(2, Math.round(p.evhChannel ?? 2)));
+      btnEvhCh1.classList.toggle('active', ch === 0);
+      btnEvhCh2.classList.toggle('active', ch === 1);
+      btnEvhCh3.classList.toggle('active', ch === 2);
+      const resVal = Number(p.evhResonance ?? 6.0);
+      rngEvhRes.value = resVal.toFixed(1);
+      valEvhRes.textContent = resVal.toFixed(1);
+    }
+  }
+
+  const CUSTOM_PLATE_CLASSES = [
+    'vh4-custom-plate',
+    'mtch-custom-plate',
+    'slo-custom-plate',
+    'fndr-custom-plate',
+    'morg-custom-plate',
+    'prs-custom-plate',
+    'pv5150-custom-plate',
+    'evh-custom-plate',
+  ];
+
+  function clearCustomHandles() {
+    vh4Handle = null;
+    mtchHandle = null;
+    sloHandle = null;
+    fndrHandle = null;
+    morgHandle = null;
+    prsHandle = null;
+    pv5150Handle = null;
+    evhHandle = null;
+  }
+
   function resolveActiveSkin(tel) {
     if (!tel) return 'morgan_ac20';
     const slotTel = editingSlot === 'B' ? tel.ampB : tel.ampA;
@@ -224,58 +377,58 @@ export function buildAmpView(root, ctx) {
     heroImg.src = cfg.image;
     updateStageScale();
 
+    const prefix = editingSlot === 'B' ? 'ampB' : 'ampA';
+    const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
+    clearCustomHandles();
+    plateOverlay.classList.remove(...CUSTOM_PLATE_CLASSES);
+
     if (cfg.isVh4Custom) {
-      const prefix = editingSlot === 'B' ? 'ampB' : 'ampA';
-      const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
-      mtchHandle = null;
-      sloHandle = null;
-      fndrHandle = null;
-      plateOverlay.classList.remove('mtch-custom-plate', 'slo-custom-plate', 'fndr-custom-plate');
       vh4Handle = renderVh4Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
       return;
     }
 
     if (cfg.isMtchCustom) {
-      const prefix = editingSlot === 'B' ? 'ampB' : 'ampA';
-      const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
-      vh4Handle = null;
-      sloHandle = null;
-      fndrHandle = null;
-      plateOverlay.classList.remove('vh4-custom-plate', 'slo-custom-plate', 'fndr-custom-plate');
       mtchHandle = renderMtchFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
       syncMatchlessHud();
       return;
     }
 
     if (cfg.isSloCustom) {
-      const prefix = editingSlot === 'B' ? 'ampB' : 'ampA';
-      const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
-      vh4Handle = null;
-      mtchHandle = null;
-      fndrHandle = null;
-      plateOverlay.classList.remove('vh4-custom-plate', 'mtch-custom-plate', 'fndr-custom-plate');
       sloHandle = renderSloFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
       syncSoldanoHud();
       return;
     }
 
     if (cfg.isFndrCustom) {
-      const prefix = editingSlot === 'B' ? 'ampB' : 'ampA';
-      const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
-      vh4Handle = null;
-      mtchHandle = null;
-      sloHandle = null;
-      plateOverlay.classList.remove('vh4-custom-plate', 'mtch-custom-plate', 'slo-custom-plate');
       fndrHandle = renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
       syncSupersonicHud();
       return;
     }
 
-    vh4Handle = null;
-    mtchHandle = null;
-    sloHandle = null;
-    fndrHandle = null;
-    plateOverlay.classList.remove('vh4-custom-plate', 'mtch-custom-plate', 'slo-custom-plate', 'fndr-custom-plate');
+    if (cfg.isMorgCustom) {
+      morgHandle = renderMorgFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
+      syncMorganHud();
+      return;
+    }
+
+    if (cfg.isPrsCustom) {
+      prsHandle = renderPrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
+      syncPrsHud();
+      return;
+    }
+
+    if (cfg.isPv5150Custom) {
+      pv5150Handle = renderPv5150Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
+      sync5150Hud(normalizedSkin);
+      return;
+    }
+
+    if (cfg.isEvhCustom) {
+      evhHandle = renderEvhFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
+      sync5150Hud(normalizedSkin);
+      return;
+    }
+
     plateOverlay.style.display = '';
     jacksLayer.style.pointerEvents = '';
     plateOverlay.style.left = `${cfg.plate.left}%`;
@@ -541,9 +694,119 @@ export function buildAmpView(root, ctx) {
     syncSupersonicHud();
   });
 
+  btnMorg12ax7.addEventListener('click', () => {
+    ctx.setParam('morgTube', 0);
+    morgHandle?.syncMorgIndicators?.();
+    syncMorganHud();
+  });
+  btnMorgEf86.addEventListener('click', () => {
+    ctx.setParam('morgTube', 1);
+    morgHandle?.syncMorgIndicators?.();
+    syncMorganHud();
+  });
+  btnMorgBrt.addEventListener('click', () => {
+    const next = (ctx.state.params.morgBright ?? 0) >= 0.5 ? 0 : 1;
+    ctx.setParam('morgBright', next);
+    morgHandle?.syncMorgIndicators?.();
+    syncMorganHud();
+  });
+
+  btnPrsClean.addEventListener('click', () => {
+    ctx.setParam('prsChannel', 0);
+    prsHandle?.syncPrsIndicators?.();
+    syncPrsHud();
+  });
+  btnPrsLead.addEventListener('click', () => {
+    ctx.setParam('prsChannel', 1);
+    prsHandle?.syncPrsIndicators?.();
+    syncPrsHud();
+  });
+  btnPrsBoost.addEventListener('click', () => {
+    const next = (ctx.state.params.prsCleanBoost ?? 0) >= 0.5 ? 0 : 1;
+    ctx.setParam('prsChannel', 0);
+    ctx.setParam('prsCleanBoost', next);
+    prsHandle?.syncPrsIndicators?.();
+    syncPrsHud();
+  });
+  btnPrsOd.addEventListener('click', () => {
+    const next = (ctx.state.params.prsLeadOverdrive ?? 0) >= 0.5 ? 0 : 1;
+    ctx.setParam('prsChannel', 1);
+    ctx.setParam('prsLeadOverdrive', next);
+    prsHandle?.syncPrsIndicators?.();
+    syncPrsHud();
+  });
+  btnPrsPower.addEventListener('click', () => {
+    const next = (ctx.state.params.prsHalfPower ?? 0) >= 0.5 ? 0 : 1;
+    ctx.setParam('prsHalfPower', next);
+    prsHandle?.syncPrsIndicators?.();
+    syncPrsHud();
+  });
+
+  const select5150Variant = async (modelId) => {
+    last5150ModelId = modelId;
+    const matchCab = document.getElementById('btn-match-cab')?.classList.contains('active') ?? true;
+    await ctx.selectArchetype(editingSlot === 'B' ? 'ampB' : 'ampA', modelId, matchCab);
+  };
+  btn5150Peavey.addEventListener('click', () => select5150Variant('peavey-5150'));
+  btn5150Evh.addEventListener('click', () => select5150Variant('evh-5150iii-stealth'));
+
+  btnPvRh.addEventListener('click', () => {
+    ctx.setParam('pvChannel', 0);
+    pv5150Handle?.syncPv5150Indicators?.();
+    sync5150Hud(activeRenderedSkin);
+  });
+  btnPvLd.addEventListener('click', () => {
+    ctx.setParam('pvChannel', 1);
+    pv5150Handle?.syncPv5150Indicators?.();
+    sync5150Hud(activeRenderedSkin);
+  });
+  btnPvBrt.addEventListener('click', () => {
+    const next = (ctx.state.params.pvBright ?? 0) >= 0.5 ? 0 : 1;
+    ctx.setParam('pvBright', next);
+    pv5150Handle?.syncPv5150Indicators?.();
+    sync5150Hud(activeRenderedSkin);
+  });
+  btnPvCrunch.addEventListener('click', () => {
+    const next = (ctx.state.params.pvCrunch ?? 0) >= 0.5 ? 0 : 1;
+    ctx.setParam('pvCrunch', next);
+    pv5150Handle?.syncPv5150Indicators?.();
+    sync5150Hud(activeRenderedSkin);
+  });
+  selPvBoost.addEventListener('change', () => {
+    ctx.setParam('pvBoost', Number(selPvBoost.value));
+    pv5150Handle?.syncPv5150Indicators?.();
+    sync5150Hud(activeRenderedSkin);
+  });
+
+  btnEvhCh1.addEventListener('click', () => {
+    ctx.setParam('evhChannel', 0);
+    evhHandle?.syncEvhIndicators?.();
+    sync5150Hud(activeRenderedSkin);
+  });
+  btnEvhCh2.addEventListener('click', () => {
+    ctx.setParam('evhChannel', 1);
+    evhHandle?.syncEvhIndicators?.();
+    sync5150Hud(activeRenderedSkin);
+  });
+  btnEvhCh3.addEventListener('click', () => {
+    ctx.setParam('evhChannel', 2);
+    evhHandle?.syncEvhIndicators?.();
+    sync5150Hud(activeRenderedSkin);
+  });
+  rngEvhRes.addEventListener('input', () => {
+    const val = Number(rngEvhRes.value);
+    valEvhRes.textContent = val.toFixed(1);
+    ctx.setParam('evhResonance', val);
+  });
+  k.registerCustom('evhResonance', () => {
+    if (activeRenderedSkin === 'evh_5150iii_stealth') sync5150Hud(activeRenderedSkin);
+  });
+
   root.querySelectorAll('.arch-badge-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const modelId = btn.dataset.skin === 'orange_or100' ? lastOrangeModelId : btn.dataset.modelId;
+      const modelId = btn.dataset.skin === 'orange_or100'
+        ? lastOrangeModelId
+        : (btn.dataset.skin === 'peavey_5150' ? last5150ModelId : btn.dataset.modelId);
       const matchCab = document.getElementById('btn-match-cab')?.classList.contains('active') ?? true;
       await ctx.selectArchetype(editingSlot === 'B' ? 'ampB' : 'ampA', modelId, matchCab);
     });
@@ -570,6 +833,18 @@ export function buildAmpView(root, ctx) {
     } else if (fndrHandle) {
       fndrHandle.syncFndrIndicators();
       syncSupersonicHud();
+    } else if (morgHandle) {
+      morgHandle.syncMorgIndicators();
+      syncMorganHud();
+    } else if (prsHandle) {
+      prsHandle.syncPrsIndicators();
+      syncPrsHud();
+    } else if (pv5150Handle) {
+      pv5150Handle.syncPv5150Indicators();
+      sync5150Hud(skin);
+    } else if (evhHandle) {
+      evhHandle.syncEvhIndicators();
+      sync5150Hud(skin);
     }
 
     const isOrange = skin === 'orange_or100' || skin === 'orange_or30';
@@ -579,6 +854,21 @@ export function buildAmpView(root, ctx) {
     orangeVariantPill.hidden = !isOrange;
     btnOr100.classList.toggle('active', skin === 'orange_or100');
     btnOr30.classList.toggle('active', skin === 'orange_or30');
+
+    const isMorg = skin === 'morgan_ac20';
+    morganVariantPill.hidden = !isMorg;
+    if (isMorg) syncMorganHud();
+
+    const isPrs = skin === 'prs_mt15';
+    prsVariantPill.hidden = !isPrs;
+    if (isPrs) syncPrsHud();
+
+    const is5150 = skin === 'peavey_5150' || skin === 'evh_5150iii_stealth';
+    if (is5150) {
+      last5150ModelId = skin === 'evh_5150iii_stealth' ? 'evh-5150iii-stealth' : 'peavey-5150';
+    }
+    v5150VariantPill.hidden = !is5150;
+    if (is5150) sync5150Hud(skin);
 
     const isMtch = skin === 'matchless_ac30';
     matchlessVariantPill.hidden = !isMtch;
@@ -614,6 +904,15 @@ export function buildAmpView(root, ctx) {
         const codeEl = b.querySelector('.arch-badge-code');
         if (codeEl) {
           codeEl.textContent = isActive ? (skin === 'orange_or30' ? 'OR 30' : 'OR 100') : 'OR 100 / 30';
+        }
+      } else if (b.dataset.skin === 'peavey_5150') {
+        const makeEl = b.querySelector('.arch-badge-make');
+        const codeEl = b.querySelector('.arch-badge-code');
+        if (makeEl) {
+          makeEl.textContent = isActive ? (skin === 'evh_5150iii_stealth' ? 'EVH' : 'Peavey') : 'Peavey · EVH';
+        }
+        if (codeEl) {
+          codeEl.textContent = isActive ? (skin === 'evh_5150iii_stealth' ? '5150 III' : '5150') : '5150 / III';
         }
       }
     });
