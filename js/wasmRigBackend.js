@@ -1,6 +1,8 @@
 // WebAssembly AudioWorklet DSP Backend + Windows/WebAudio Live Guitar I/O Manager
 // Used automatically when served as the static WebAssembly build (index.html meta tag).
 
+import { VH4_CAPTURES, resolveVh4CaptureJs } from './vh4Matrix.js';
+
 const DEFAULT_PARAMS = {
   inputGainDb: 0.0,
   calibrateInput: 0.0,
@@ -86,6 +88,35 @@ const DEFAULT_PARAMS = {
   geq2200: 0.0,
   geq6600: 0.0,
   masterOutputDb: 0.0,
+  vh4Channel: 2.0,
+  vh4ToolMode: 0.0,
+  vh4Ch1Bright: 0.0,
+  vh4Ch2Bright: 0.0,
+  vh4InputLow: 0.0,
+  vh4Mute: 0.0,
+  vh4Ch1Gain: 2.5,
+  vh4Ch1Volume: 6.0,
+  vh4Ch1Treble: 5.5,
+  vh4Ch1Mid: 5.0,
+  vh4Ch1Bass: 5.0,
+  vh4Ch2Gain: 6.5,
+  vh4Ch2Volume: 5.0,
+  vh4Ch2Treble: 6.0,
+  vh4Ch2Mid: 5.0,
+  vh4Ch2Bass: 3.0,
+  vh4Ch3Gain: 5.0,
+  vh4Ch3Volume: 5.0,
+  vh4Ch3Treble: 6.0,
+  vh4Ch3Mid: 5.0,
+  vh4Ch3Bass: 4.5,
+  vh4Ch4Gain: 6.0,
+  vh4Ch4Volume: 4.5,
+  vh4Ch4Treble: 6.5,
+  vh4Ch4Mid: 5.0,
+  vh4Ch4Bass: 4.0,
+  vh4Master: 5.0,
+  vh4Presence: 6.0,
+  vh4Deep: 6.0,
 };
 
 const USER_PRESETS_KEY = 'valveforge_a2_user_presets_v1';
@@ -137,6 +168,8 @@ const audioIoListeners = new Set();
 
 const fetchedBytesCache = new Map(); // fetchUrl -> Uint8Array
 const vfsLoadedSet = new Set();      // vfsPath written in worklet MEMFS
+let vh4BankPromise = null;
+let lastMirroredVh4Idx = -1;
 let wasmBinaryPromise = null;
 let workletScriptPromise = null;
 const preloadedSprites = [];
@@ -183,8 +216,13 @@ const PRELOAD_SPRITE_URLS = [
   'assets/hw/rocker_red_on.webp',
   'assets/hw/toggle_down.webp',
   'assets/hw/toggle_up.webp',
+  'assets/hw/vh4_btn_blue.webp',
+  'assets/hw/vh4_btn_green.webp',
+  'assets/hw/vh4_btn_off.webp',
+  'assets/hw/vh4_btn_red.webp',
   'assets/knobs/chicken_black.webp',
   'assets/knobs/chicken_cream.webp',
+  'assets/knobs/diezel_pointer.webp',
   'assets/knobs/fender_skirted.webp',
   'assets/knobs/ivory_radio.webp',
   'assets/knobs/knurled_chrome.webp',
@@ -834,6 +872,25 @@ export function subscribeWasmTelemetry(cb) {
   return () => telemetryListeners.delete(cb);
 }
 
+async function ensureVh4BankLoaded() {
+  if (vh4BankPromise) return vh4BankPromise;
+  if (!workletNode || !ioState.workletReady) return;
+  vh4BankPromise = (async () => {
+    const batchSize = 8;
+    for (let i = 0; i < VH4_CAPTURES.length; i += batchSize) {
+      const slice = VH4_CAPTURES.slice(i, i + batchSize);
+      await Promise.all(
+        slice.map((cap) =>
+          ensureVfsFile(`/assets/models/vh4/${cap.file}`, `dsp-assets/models/vh4/${cap.file}`).catch(() => {}),
+        ),
+      );
+    }
+  })().catch(() => {
+    vh4BankPromise = null;
+  });
+  return vh4BankPromise;
+}
+
 export async function wasmRpc(method, args = {}) {
   await initCatalogIfNeeded();
 
@@ -865,6 +922,26 @@ export async function wasmRpc(method, args = {}) {
       if (workletNode && ioState.workletReady) {
         workletNode.port.postMessage({ type: 'setParam', paramId: id, value: val });
       }
+      if (id.startsWith('vh4') && state.effectiveSkin === 'diezel_vh4') {
+        const cap = resolveVh4CaptureJs(state.params, lastMirroredVh4Idx);
+        if (cap) {
+          lastMirroredVh4Idx = cap.index;
+          state.telemetry.ampA = {
+            ...state.telemetry.ampA,
+            loaded: true,
+            path: `/assets/models/vh4/${cap.file}`,
+            name: `Diezel VH4 · ${cap.tag}`,
+            architecture: 'SlimmableContainer',
+            slimmable: true,
+            a2Full: (state.params.ampAA2Full ?? 1) >= 0.5,
+            skinHint: 'diezel_vh4',
+          };
+          emitTelemetry(state.telemetry);
+          if (workletNode && ioState.workletReady) {
+            ensureVfsFile(`/assets/models/vh4/${cap.file}`, `dsp-assets/models/vh4/${cap.file}`).catch(() => {});
+          }
+        }
+      }
       return { ok: true };
     }
 
@@ -881,12 +958,22 @@ export async function wasmRpc(method, args = {}) {
         state.telemetry.effectiveSkin = m.skin;
       }
 
+      const isVh4 = m.id === 'diezel-vh4' || m.skin === 'diezel_vh4';
+      const initialVh4Cap = isVh4 ? resolveVh4CaptureJs(state.params, -1) : null;
+      if (initialVh4Cap) lastMirroredVh4Idx = initialVh4Cap.index;
+
       if (workletInitPromise && !ioState.workletReady) {
         await workletInitPromise.catch(() => {});
       }
 
       if (workletNode && ioState.workletReady) {
         await ensureVfsFile(m.fullPath, m.fetchUrl);
+        if (initialVh4Cap) {
+          await ensureVfsFile(
+            `/assets/models/vh4/${initialVh4Cap.file}`,
+            `dsp-assets/models/vh4/${initialVh4Cap.file}`,
+          ).catch(() => {});
+        }
         if (slot === 'ampA' && m.skin) {
           await sendWorkletCmd('setSkinMode', { mode: m.skin });
         }
@@ -894,6 +981,9 @@ export async function wasmRpc(method, args = {}) {
           slot: slot === 'ampB' ? 1 : 0,
           path: m.fullPath,
         });
+        if (isVh4) {
+          ensureVh4BankLoaded().catch(() => {});
+        }
         if (matchCab && m.defaultIr) {
           const ir = findIr(m.defaultIr);
           if (ir) {
@@ -913,8 +1003,8 @@ export async function wasmRpc(method, args = {}) {
         state.telemetry[slot] = {
           ...state.telemetry[slot],
           loaded: true,
-          path: m.fullPath,
-          name: m.name,
+          path: initialVh4Cap ? `/assets/models/vh4/${initialVh4Cap.file}` : m.fullPath,
+          name: initialVh4Cap ? `Diezel VH4 · ${initialVh4Cap.tag}` : m.name,
           architecture: m.architecture,
           slimmable: true,
           a2Full: (state.params[slot === 'ampB' ? 'ampBA2Full' : 'ampAA2Full'] ?? 1) >= 0.5,
@@ -1125,6 +1215,15 @@ export async function wasmRpc(method, args = {}) {
         const pedPath = findModel(p.pedalModel)?.fullPath || p.pedalModel || '';
         const cAPath = findIr(p.cabAIr)?.fullPath || p.cabAIr || '';
         const cBPath = findIr(p.cabBIr)?.fullPath || p.cabBIr || '';
+        const usesVh4 = aPath.includes('diezel-vh4') || bPath.includes('diezel-vh4') || aPath.includes('/vh4/') || bPath.includes('/vh4/');
+        if (usesVh4) {
+          const cap = resolveVh4CaptureJs(state.params, -1);
+          if (cap) {
+            lastMirroredVh4Idx = cap.index;
+            await ensureVfsFile(`/assets/models/vh4/${cap.file}`, `dsp-assets/models/vh4/${cap.file}`).catch(() => {});
+          }
+          ensureVh4BankLoaded().catch(() => {});
+        }
 
         if (aPath) await sendWorkletCmd('loadAmpModel', { slot: 0, path: aPath });
         if (bPath) await sendWorkletCmd('loadAmpModel', { slot: 1, path: bPath });

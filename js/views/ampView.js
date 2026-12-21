@@ -3,11 +3,13 @@
 // centered in-tab OR 100 / OR 30 model selector, mounted hex jack sockets, flush Switchcraft plug, and 11-column bar.
 
 import { ARCHETYPE_ORDER, SKIN_CONFIGS, getOrangeGlyph } from './ampSkinLayouts.js';
+import { renderVh4Faceplate } from './vh4Faceplate.js';
 
 export function buildAmpView(root, ctx) {
   let editingSlot = 'A'; // 'A' or 'B'
   let activeRenderedSkin = '';
   let lastOrangeModelId = 'orange-or100';
+  let vh4Handle = null;
 
   root.innerHTML = `
     <div class="amp-stage-canvas" id="amp-stage-canvas">
@@ -132,6 +134,17 @@ export function buildAmpView(root, ctx) {
     heroImg.src = cfg.image;
     updateStageScale();
 
+    if (cfg.isVh4Custom) {
+      const prefix = editingSlot === 'B' ? 'ampB' : 'ampA';
+      const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
+      vh4Handle = renderVh4Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
+      return;
+    }
+
+    vh4Handle = null;
+    plateOverlay.classList.remove('vh4-custom-plate');
+    plateOverlay.style.display = '';
+    jacksLayer.style.pointerEvents = '';
     plateOverlay.style.left = `${cfg.plate.left}%`;
     plateOverlay.style.top = `${cfg.plate.top}%`;
     plateOverlay.style.width = `${cfg.plate.width}%`;
@@ -334,6 +347,8 @@ export function buildAmpView(root, ctx) {
     if (skin !== activeRenderedSkin || curDual !== lastDualState) {
       lastDualState = curDual;
       renderFaceplateControls(skin);
+    } else if (vh4Handle) {
+      vh4Handle.syncVh4Indicators();
     }
 
     const isOrange = skin === 'orange_or100' || skin === 'orange_or30';

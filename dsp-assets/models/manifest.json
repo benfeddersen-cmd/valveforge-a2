@@ -220,20 +220,20 @@
     {
       "id": "diezel-vh4",
       "file": "diezel-vh4.nam",
-      "name": "Diezel VH4 Channel 3 Mega",
+      "name": "Diezel VH4 4-Channel Dynamic",
       "make": "Diezel",
       "model": "VH4",
       "badge": "VH4",
       "gearType": "amp",
       "skin": "diezel_vh4",
-      "knobStyle": "chicken_black",
+      "knobStyle": "diezel_pointer",
       "cabSkin": "cab_highgain_4x12",
       "architecture": "NAM A2 (Slimmable)",
       "defaultIr": "cab-diezel-412fc-4x12.wav",
       "isArchetype": true,
-      "description": "NAM A2 Slimmable cab-free DI capture of German Channel 3 tight modern high-gain precision.",
-      "sourceUrl": "https://raw.githubusercontent.com/0xtam225/namstack-oss/main/app/src/main/assets/tones/diezel-vh4-channel-iii-high-gain.nam",
-      "license": "Public TONE3000"
+      "description": "42-capture Amalgam Audio NAM A2 dynamic 4-channel matrix (CH 1-4 + 3-mode Tool AJ) paired with a Diezel 412FC 4x12.",
+      "sourceUrl": "https://drive.google.com/drive/folders/1AwJVVtKwyaPpvxoquQK8ILClMesXvhMF",
+      "license": "User Supplied (Amalgam Audio)"
     },
     {
       "id": "mesa-rectifier-revc",
