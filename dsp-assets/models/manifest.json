@@ -22,20 +22,20 @@
     {
       "id": "fender-supersonic",
       "file": "fender-supersonic.nam",
-      "name": "Fender Super-Sonic 22",
+      "name": "Fender Super-Sonic 60 2-Channel Dynamic",
       "make": "Fender",
-      "model": "Super-Sonic",
+      "model": "Super-Sonic 60",
       "badge": "SUPER-SONIC",
       "gearType": "amp",
       "skin": "fender_supersonic",
-      "knobStyle": "chicken_black",
+      "knobStyle": "fender_black_radio",
       "cabSkin": "cab_fender_silver",
       "architecture": "NAM A2 (Slimmable)",
       "defaultIr": "ya-ftwn-212-d120.vfcab",
       "isArchetype": true,
-      "description": "NAM A2 Slimmable DI capture delivering glassy American cleans through cascaded burn saturation.",
-      "sourceUrl": "https://github.com/0xtam225/namstack-oss/blob/main/app/src/main/assets/tones/fender-super-reverb-1965-edge-of-breakup.nam",
-      "license": "Public TONE3000"
+      "description": "15-capture NAM A2 dynamic 2-channel matrix (Vintage Vibrolux/Bassman 14-capture pack + cascaded Burn lead channel).",
+      "sourceUrl": "https://drive.google.com/file/d/1PiUKprUyBz9SNm0NJszfyHk7A_PR_I7O/view?usp=drivesdk",
+      "license": "User Supplied (TONE3000 / Amalgam Audio)"
     },
     {
       "id": "tworock-classic-reverb",
@@ -202,7 +202,7 @@
     {
       "id": "soldano-slo100",
       "file": "soldano-slo-100.nam",
-      "name": "Soldano SLO-100",
+      "name": "Soldano SLO-100 2-Channel Dynamic",
       "make": "Soldano",
       "model": "SLO-100 Super Lead",
       "badge": "SLO-100",
@@ -210,12 +210,12 @@
       "skin": "soldano_slo100",
       "knobStyle": "soldano_fluted",
       "cabSkin": "cab_highgain_4x12",
-      "architecture": "NAM WaveNet (DI)",
+      "architecture": "NAM A2 (Slimmable)",
       "defaultIr": "ya-vh-412-p50e.vfcab",
       "isArchetype": true,
-      "description": "Liquid harmonic sustain and searing 6L6 boutique lead authority with silver faceplate.",
-      "sourceUrl": "https://github.com/pawelKapl/Casette/blob/master/models/Soldano%20SLO100.nam",
-      "license": "Public NAM"
+      "description": "60-capture Amalgam Audio NAM A2 dynamic 2-channel matrix (Normal Clean/Crunch + Overdrive + Maxon O808 Boost) paired with a 4x12.",
+      "sourceUrl": "https://drive.google.com/file/d/1biBI58A9dQLEx07Ub7e1-6NnZWdMjN8L/view?usp=drivesdk",
+      "license": "User Supplied (Amalgam Audio)"
     },
     {
       "id": "diezel-vh4",
@@ -644,6 +644,46 @@
       "cabSkin": "cab_boutique_weave",
       "speaker": "G12H + G12M",
       "source": "Amalgam Audio MTCH HD30 Pack"
+    },
+    {
+      "id": "amalgam-mes-4x12-v30-v5",
+      "file": "amalgam-mes-4x12-v30-v5.wav",
+      "name": "Amalgam Mesa 4x12 V30 (V5)",
+      "cabSkin": "cab_highgain_4x12",
+      "speaker": "4x12 Celestion V30",
+      "source": "Amalgam Audio SLDN SL100 Pack (48 kHz)"
+    },
+    {
+      "id": "amalgam-mes-4x12-v30-v5-6k",
+      "file": "amalgam-mes-4x12-v30-v5-6k.wav",
+      "name": "Amalgam Mesa 4x12 V30 (V5 6K)",
+      "cabSkin": "cab_highgain_4x12",
+      "speaker": "4x12 Celestion V30",
+      "source": "Amalgam Audio SLDN SL100 Pack (48 kHz)"
+    },
+    {
+      "id": "amalgam-mes-4x12-v30-v5-8k",
+      "file": "amalgam-mes-4x12-v30-v5-8k.wav",
+      "name": "Amalgam Mesa 4x12 V30 (V5 8K)",
+      "cabSkin": "cab_highgain_4x12",
+      "speaker": "4x12 Celestion V30",
+      "source": "Amalgam Audio SLDN SL100 Pack (48 kHz)"
+    },
+    {
+      "id": "amalgam-mrsh-4x12-g1265",
+      "file": "amalgam-mrsh-4x12-g1265.wav",
+      "name": "Amalgam Marshall 4x12 G12-65",
+      "cabSkin": "cab_highgain_4x12",
+      "speaker": "4x12 Celestion G12-65",
+      "source": "Amalgam Audio SLDN SL100 Pack (48 kHz)"
+    },
+    {
+      "id": "amalgam-mrsh-4x12-g1265-6k",
+      "file": "amalgam-mrsh-4x12-g1265-6k.wav",
+      "name": "Amalgam Marshall 4x12 G12-65 6K",
+      "cabSkin": "cab_highgain_4x12",
+      "speaker": "4x12 Celestion G12-65",
+      "source": "Amalgam Audio SLDN SL100 Pack (48 kHz)"
     }
   ]
 }

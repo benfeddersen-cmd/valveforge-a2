@@ -43,9 +43,9 @@ export function getOrangeGlyph(paramId) {
 export const SKIN_CONFIGS = {
   fender_supersonic: {
     image: 'assets/amps/fender_supersonic.webp',
-    knobSprite: 'assets/knobs/chicken_black.webp',
-    knobSizePx: 33,
-    plate: { left: 16.5, top: 23.6, width: 67.0, height: 8.0 },
+    knobSprite: 'assets/knobs/fender_black_radio.webp',
+    knobSizePx: 29,
+    plate: { left: 17.1, top: 25.6, width: 65.8, height: 7.7 },
     switchVariant: 'toggle',
     jewelSrc: 'assets/hw/jewel_blue.webp',
     jewelTone: 'blue',
@@ -53,7 +53,8 @@ export const SKIN_CONFIGS = {
     ink: '#edf2f7',
     tickColor: 'rgba(237, 242, 247, 0.36)',
     textShadow: '0 1px 2px rgba(0,0,0,0.9)',
-    cable: { side: 'left', leftPct: 18.8, topPct: 27.6 },
+    cable: { side: 'left', leftPct: 19.60, topPct: 29.14 },
+    isFndrCustom: true,
   },
   tworock_classic: {
     image: 'assets/amps/tworock_classic.webp',
@@ -180,8 +181,8 @@ export const SKIN_CONFIGS = {
   soldano_slo100: {
     image: 'assets/amps/soldano_slo100.webp',
     knobSprite: 'assets/knobs/soldano_fluted.webp',
-    knobSizePx: 35,
-    plate: { left: 21.4, top: 43.4, width: 57.0, height: 10.3 },
+    knobSizePx: 32,
+    plate: { left: 21.3, top: 43.5, width: 57.4, height: 10.6 },
     switchVariant: 'toggle',
     jewelSrc: 'assets/hw/jewel_blue.webp',
     jewelTone: 'blue',
@@ -189,7 +190,8 @@ export const SKIN_CONFIGS = {
     ink: '#111418',
     tickColor: 'rgba(17, 20, 24, 0.45)',
     textShadow: '0 1px 0 rgba(255,255,255,0.65)',
-    cable: { side: 'left', leftPct: 23.4, topPct: 48.55 },
+    cable: { side: 'left', leftPct: 24.17, topPct: 49.44 },
+    isSloCustom: true,
   },
   diezel_vh4: {
     image: 'assets/amps/diezel_vh4.webp',

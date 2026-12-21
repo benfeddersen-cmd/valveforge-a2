@@ -5,6 +5,8 @@
 import { ARCHETYPE_ORDER, SKIN_CONFIGS, getOrangeGlyph } from './ampSkinLayouts.js';
 import { renderVh4Faceplate } from './vh4Faceplate.js';
 import { renderMtchFaceplate } from './mtchFaceplate.js';
+import { renderSloFaceplate } from './sloFaceplate.js';
+import { renderFndrFaceplate } from './fndrFaceplate.js';
 
 export function buildAmpView(root, ctx) {
   let editingSlot = 'A'; // 'A' or 'B'
@@ -12,6 +14,8 @@ export function buildAmpView(root, ctx) {
   let lastOrangeModelId = 'orange-or100';
   let vh4Handle = null;
   let mtchHandle = null;
+  let sloHandle = null;
+  let fndrHandle = null;
 
   root.innerHTML = `
     <div class="amp-stage-canvas" id="amp-stage-canvas">
@@ -46,6 +50,22 @@ export function buildAmpView(root, ctx) {
             <option value="3">ZENDRIVE (BLUE)</option>
             <option value="4">FUZZ GE (GREEN)</option>
           </select>
+        </div>
+
+        <div class="amp-hud-pill amp-hud-variant-pill" id="soldano-variant-pill" hidden role="group" aria-label="Soldano SLO-100 Controls">
+          <span class="hud-variant-title">SLO-100</span>
+          <button id="btn-slo-hud-norm" class="hud-slot-btn hud-variant-btn" type="button">NORMAL</button>
+          <button id="btn-slo-hud-od" class="hud-slot-btn hud-variant-btn active" type="button">OVERDRIVE</button>
+          <button id="btn-slo-hud-crunch" class="hud-slot-btn hud-variant-btn" type="button" title="Toggle Normal Channel Crunch / Clean">CRUNCH</button>
+          <button id="btn-slo-hud-bright" class="hud-slot-btn hud-variant-btn" type="button" title="Toggle Bright Switch">BRIGHT</button>
+          <button id="btn-slo-hud-boost" class="hud-slot-btn hud-variant-btn" type="button" title="Toggle Maxon OD808 Boost (Overdrive)">OD808</button>
+        </div>
+
+        <div class="amp-hud-pill amp-hud-variant-pill" id="supersonic-variant-pill" hidden role="group" aria-label="Fender Super-Sonic 60 Controls">
+          <span class="hud-variant-title">SUPER-SONIC</span>
+          <button id="btn-fndr-hud-vintage" class="hud-slot-btn hud-variant-btn active" type="button">VINTAGE</button>
+          <button id="btn-fndr-hud-burn" class="hud-slot-btn hud-variant-btn" type="button">BURN</button>
+          <button id="btn-fndr-hud-voicing" class="hud-slot-btn hud-variant-btn" type="button" title="Toggle Vintage Voicing (Vibrolux / Bassman)">VIBROLUX</button>
         </div>
 
         <div class="amp-hud-pill">
@@ -97,6 +117,16 @@ export function buildAmpView(root, ctx) {
   const btnMtchCh2 = root.querySelector('#btn-mtch-hud-ch2');
   const btnMtchPad = root.querySelector('#btn-mtch-hud-pad');
   const selMtchBoost = root.querySelector('#sel-mtch-hud-boost');
+  const soldanoVariantPill = root.querySelector('#soldano-variant-pill');
+  const btnSloNorm = root.querySelector('#btn-slo-hud-norm');
+  const btnSloOd = root.querySelector('#btn-slo-hud-od');
+  const btnSloCrunch = root.querySelector('#btn-slo-hud-crunch');
+  const btnSloBright = root.querySelector('#btn-slo-hud-bright');
+  const btnSloBoost = root.querySelector('#btn-slo-hud-boost');
+  const supersonicVariantPill = root.querySelector('#supersonic-variant-pill');
+  const btnFndrVintage = root.querySelector('#btn-fndr-hud-vintage');
+  const btnFndrBurn = root.querySelector('#btn-fndr-hud-burn');
+  const btnFndrVoicing = root.querySelector('#btn-fndr-hud-voicing');
   const selOs = root.querySelector('#sel-amp-oversampling');
   const selOut = root.querySelector('#sel-amp-outmode');
   const btnA = root.querySelector('#btn-edit-amp-a');
@@ -152,6 +182,32 @@ export function buildAmpView(root, ctx) {
     selMtchBoost.value = String(pedalMode);
   }
 
+  function syncSoldanoHud() {
+    const p = ctx.state.params;
+    const ch = Math.max(0, Math.min(1, Math.round(p.sloChannel ?? 1)));
+    const isCrunch = (p.sloCrunch ?? 1) >= 0.5;
+    const isBright = (p.sloBright ?? 1) >= 0.5;
+    const isBoost = ch === 1 && (p.sloBoost ?? 0) >= 0.5;
+    btnSloNorm.classList.toggle('active', ch === 0);
+    btnSloOd.classList.toggle('active', ch === 1);
+    btnSloCrunch.classList.toggle('active', isCrunch);
+    btnSloCrunch.textContent = isCrunch ? 'CRUNCH' : 'CLEAN';
+    btnSloBright.classList.toggle('active', isBright);
+    btnSloBright.textContent = isBright ? 'BRIGHT' : 'BRT OFF';
+    btnSloBoost.classList.toggle('active', isBoost);
+    btnSloBoost.textContent = isBoost ? 'OD808 ON' : 'OD808';
+  }
+
+  function syncSupersonicHud() {
+    const p = ctx.state.params;
+    const ch = Math.max(0, Math.min(1, Math.round(p.fndrChannel ?? 0)));
+    const isBm = (p.fndrBassman ?? 0) >= 0.5;
+    btnFndrVintage.classList.toggle('active', ch === 0);
+    btnFndrBurn.classList.toggle('active', ch === 1);
+    btnFndrVoicing.classList.toggle('active', isBm);
+    btnFndrVoicing.textContent = isBm ? 'BASSMAN' : 'VIBROLUX';
+  }
+
   function resolveActiveSkin(tel) {
     if (!tel) return 'morgan_ac20';
     const slotTel = editingSlot === 'B' ? tel.ampB : tel.ampA;
@@ -172,7 +228,9 @@ export function buildAmpView(root, ctx) {
       const prefix = editingSlot === 'B' ? 'ampB' : 'ampA';
       const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
       mtchHandle = null;
-      plateOverlay.classList.remove('mtch-custom-plate');
+      sloHandle = null;
+      fndrHandle = null;
+      plateOverlay.classList.remove('mtch-custom-plate', 'slo-custom-plate', 'fndr-custom-plate');
       vh4Handle = renderVh4Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
       return;
     }
@@ -181,15 +239,43 @@ export function buildAmpView(root, ctx) {
       const prefix = editingSlot === 'B' ? 'ampB' : 'ampA';
       const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
       vh4Handle = null;
-      plateOverlay.classList.remove('vh4-custom-plate');
+      sloHandle = null;
+      fndrHandle = null;
+      plateOverlay.classList.remove('vh4-custom-plate', 'slo-custom-plate', 'fndr-custom-plate');
       mtchHandle = renderMtchFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
       syncMatchlessHud();
       return;
     }
 
+    if (cfg.isSloCustom) {
+      const prefix = editingSlot === 'B' ? 'ampB' : 'ampA';
+      const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
+      vh4Handle = null;
+      mtchHandle = null;
+      fndrHandle = null;
+      plateOverlay.classList.remove('vh4-custom-plate', 'mtch-custom-plate', 'fndr-custom-plate');
+      sloHandle = renderSloFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
+      syncSoldanoHud();
+      return;
+    }
+
+    if (cfg.isFndrCustom) {
+      const prefix = editingSlot === 'B' ? 'ampB' : 'ampA';
+      const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
+      vh4Handle = null;
+      mtchHandle = null;
+      sloHandle = null;
+      plateOverlay.classList.remove('vh4-custom-plate', 'mtch-custom-plate', 'slo-custom-plate');
+      fndrHandle = renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
+      syncSupersonicHud();
+      return;
+    }
+
     vh4Handle = null;
     mtchHandle = null;
-    plateOverlay.classList.remove('vh4-custom-plate', 'mtch-custom-plate');
+    sloHandle = null;
+    fndrHandle = null;
+    plateOverlay.classList.remove('vh4-custom-plate', 'mtch-custom-plate', 'slo-custom-plate', 'fndr-custom-plate');
     plateOverlay.style.display = '';
     jacksLayer.style.pointerEvents = '';
     plateOverlay.style.left = `${cfg.plate.left}%`;
@@ -404,6 +490,57 @@ export function buildAmpView(root, ctx) {
     syncMatchlessHud();
   });
 
+  btnSloNorm.addEventListener('click', () => {
+    ctx.setParam('sloChannel', 0);
+    ctx.setParam('sloBoost', 0);
+    sloHandle?.syncSloIndicators?.();
+    syncSoldanoHud();
+  });
+  btnSloOd.addEventListener('click', () => {
+    ctx.setParam('sloChannel', 1);
+    sloHandle?.syncSloIndicators?.();
+    syncSoldanoHud();
+  });
+  btnSloCrunch.addEventListener('click', () => {
+    const next = (ctx.state.params.sloCrunch ?? 1) >= 0.5 ? 0 : 1;
+    ctx.setParam('sloCrunch', next);
+    sloHandle?.syncSloIndicators?.();
+    syncSoldanoHud();
+  });
+  btnSloBright.addEventListener('click', () => {
+    const next = (ctx.state.params.sloBright ?? 1) >= 0.5 ? 0 : 1;
+    ctx.setParam('sloBright', next);
+    sloHandle?.syncSloIndicators?.();
+    syncSoldanoHud();
+  });
+  btnSloBoost.addEventListener('click', () => {
+    const ch = Math.round(ctx.state.params.sloChannel ?? 1);
+    const cur = ch === 1 && (ctx.state.params.sloBoost ?? 0) >= 0.5;
+    const next = cur ? 0 : 1;
+    if (next === 1) ctx.setParam('sloChannel', 1);
+    ctx.setParam('sloBoost', next);
+    sloHandle?.syncSloIndicators?.();
+    syncSoldanoHud();
+  });
+
+  btnFndrVintage.addEventListener('click', () => {
+    ctx.setParam('fndrChannel', 0);
+    fndrHandle?.syncFndrIndicators?.();
+    syncSupersonicHud();
+  });
+  btnFndrBurn.addEventListener('click', () => {
+    ctx.setParam('fndrChannel', 1);
+    fndrHandle?.syncFndrIndicators?.();
+    syncSupersonicHud();
+  });
+  btnFndrVoicing.addEventListener('click', () => {
+    const nextBm = (ctx.state.params.fndrBassman ?? 0) >= 0.5 ? 0 : 1;
+    ctx.setParam('fndrChannel', 0);
+    ctx.setParam('fndrBassman', nextBm);
+    fndrHandle?.syncFndrIndicators?.();
+    syncSupersonicHud();
+  });
+
   root.querySelectorAll('.arch-badge-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const modelId = btn.dataset.skin === 'orange_or100' ? lastOrangeModelId : btn.dataset.modelId;
@@ -427,6 +564,12 @@ export function buildAmpView(root, ctx) {
     } else if (mtchHandle) {
       mtchHandle.syncMtchIndicators();
       syncMatchlessHud();
+    } else if (sloHandle) {
+      sloHandle.syncSloIndicators();
+      syncSoldanoHud();
+    } else if (fndrHandle) {
+      fndrHandle.syncFndrIndicators();
+      syncSupersonicHud();
     }
 
     const isOrange = skin === 'orange_or100' || skin === 'orange_or30';
@@ -440,6 +583,14 @@ export function buildAmpView(root, ctx) {
     const isMtch = skin === 'matchless_ac30';
     matchlessVariantPill.hidden = !isMtch;
     if (isMtch) syncMatchlessHud();
+
+    const isSlo = skin === 'soldano_slo100';
+    soldanoVariantPill.hidden = !isSlo;
+    if (isSlo) syncSoldanoHud();
+
+    const isFndr = skin === 'fender_supersonic';
+    supersonicVariantPill.hidden = !isFndr;
+    if (isFndr) syncSupersonicHud();
 
     const model = editingSlot === 'B' ? tel.ampB : tel.ampA;
     const nameEl = root.querySelector('#amp-capture-name');

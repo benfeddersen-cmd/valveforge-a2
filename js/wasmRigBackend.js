@@ -3,6 +3,8 @@
 
 import { VH4_CAPTURES, resolveVh4CaptureJs } from './vh4Matrix.js';
 import { MTCH_CAPTURES, resolveMtchCaptureJs } from './mtchMatrix.js';
+import { SLO_CAPTURES, resolveSloCaptureJs } from './sloMatrix.js';
+import { FNDR_CAPTURES, resolveFndrCaptureJs } from './fndrMatrix.js';
 
 const DEFAULT_PARAMS = {
   inputGainDb: 0.0,
@@ -148,6 +150,30 @@ const DEFAULT_PARAMS = {
   mtchCh2Tone: 6.0,
   mtchCut: 9.0,
   mtchMaster: 6.5,
+  sloChannel: 1.0,
+  sloCrunch: 1.0,
+  sloBright: 1.0,
+  sloBoost: 0.0,
+  sloNormalPreamp: 7.0,
+  sloOverdrivePreamp: 6.0,
+  sloBass: 8.0,
+  sloMid: 5.5,
+  sloTreble: 6.5,
+  sloNormalMaster: 6.0,
+  sloOverdriveMaster: 4.5,
+  sloPresence: 8.0,
+  sloDepth: 2.0,
+  fndrChannel: 0.0,
+  fndrBassman: 0.0,
+  fndrVintageVol: 4.5,
+  fndrVintageTreble: 9.0,
+  fndrVintageBass: 3.0,
+  fndrBurnGain1: 6.5,
+  fndrBurnGain2: 6.0,
+  fndrBurnTreble: 5.5,
+  fndrBurnBass: 5.0,
+  fndrBurnMid: 5.5,
+  fndrBurnVol: 6.0,
 };
 
 const USER_PRESETS_KEY = 'valveforge_a2_user_presets_v1';
@@ -203,6 +229,10 @@ let vh4BankPromise = null;
 let lastMirroredVh4Idx = -1;
 let mtchBankPromise = null;
 let lastMirroredMtchIdx = -1;
+let sloBankPromise = null;
+let lastMirroredSloIdx = -1;
+let fndrBankPromise = null;
+let lastMirroredFndrIdx = -1;
 let wasmBinaryPromise = null;
 let workletScriptPromise = null;
 const preloadedSprites = [];
@@ -257,6 +287,7 @@ const PRELOAD_SPRITE_URLS = [
   'assets/knobs/chicken_black.webp',
   'assets/knobs/chicken_cream.webp',
   'assets/knobs/diezel_pointer.webp',
+  'assets/knobs/fender_black_radio.webp',
   'assets/knobs/fender_skirted.webp',
   'assets/knobs/ivory_radio.webp',
   'assets/knobs/knurled_chrome.webp',
@@ -477,6 +508,20 @@ function applyMirrorPreset(presetId) {
         ampAPath = `/assets/models/mtch/${cap.file}`;
         ampAName = `Matchless HC-30 · ${cap.tag}`;
       }
+    } else if (ampA.id === 'soldano-slo100' || ampA.id === 'soldano-slo-100' || ampA.skin === 'soldano_slo100' || ampAPath.includes('/slo/')) {
+      const cap = resolveSloCaptureJs(state.params, -1);
+      if (cap) {
+        lastMirroredSloIdx = cap.index;
+        ampAPath = `/assets/models/slo/${cap.file}`;
+        ampAName = `Soldano SLO-100 · ${cap.tag}`;
+      }
+    } else if (ampA.id === 'fender-supersonic' || ampA.skin === 'fender_supersonic' || ampAPath.includes('/fndr/')) {
+      const cap = resolveFndrCaptureJs(state.params, -1);
+      if (cap) {
+        lastMirroredFndrIdx = cap.index;
+        ampAPath = `/assets/models/fndr/${cap.file}`;
+        ampAName = `Fender Super-Sonic 60 · ${cap.tag}`;
+      }
     }
     state.telemetry.ampA = {
       ...state.telemetry.ampA,
@@ -689,6 +734,8 @@ async function ensureAudioEngineReady() {
       if (!p) return null;
       if (p.startsWith('/assets/models/vh4/')) return 'dsp-assets' + p.slice('/assets'.length);
       if (p.startsWith('/assets/models/mtch/')) return 'dsp-assets' + p.slice('/assets'.length);
+      if (p.startsWith('/assets/models/slo/')) return 'dsp-assets' + p.slice('/assets'.length);
+      if (p.startsWith('/assets/models/fndr/')) return 'dsp-assets' + p.slice('/assets'.length);
       return null;
     };
     for (const c of candidates) {
@@ -736,6 +783,8 @@ async function ensureAudioEngineReady() {
           if (msg.telemetry) emitTelemetry(msg.telemetry);
           if (state.effectiveSkin === 'diezel_vh4') ensureVh4BankLoaded().catch(() => {});
           if (state.effectiveSkin === 'matchless_ac30') ensureMtchBankLoaded().catch(() => {});
+          if (state.effectiveSkin === 'soldano_slo100') ensureSloBankLoaded().catch(() => {});
+          if (state.effectiveSkin === 'fender_supersonic') ensureFndrBankLoaded().catch(() => {});
           emitIoChange();
           resolve();
           return;
@@ -976,6 +1025,44 @@ async function ensureMtchBankLoaded() {
   return mtchBankPromise;
 }
 
+async function ensureSloBankLoaded() {
+  if (sloBankPromise) return sloBankPromise;
+  if (!workletNode || !ioState.workletReady) return;
+  sloBankPromise = (async () => {
+    const batchSize = 8;
+    for (let i = 0; i < SLO_CAPTURES.length; i += batchSize) {
+      const slice = SLO_CAPTURES.slice(i, i + batchSize);
+      await Promise.all(
+        slice.map((cap) =>
+          ensureVfsFile(`/assets/models/slo/${cap.file}`, `dsp-assets/models/slo/${cap.file}`).catch(() => {}),
+        ),
+      );
+    }
+  })().catch(() => {
+    sloBankPromise = null;
+  });
+  return sloBankPromise;
+}
+
+async function ensureFndrBankLoaded() {
+  if (fndrBankPromise) return fndrBankPromise;
+  if (!workletNode || !ioState.workletReady) return;
+  fndrBankPromise = (async () => {
+    const batchSize = 8;
+    for (let i = 0; i < FNDR_CAPTURES.length; i += batchSize) {
+      const slice = FNDR_CAPTURES.slice(i, i + batchSize);
+      await Promise.all(
+        slice.map((cap) =>
+          ensureVfsFile(`/assets/models/fndr/${cap.file}`, `dsp-assets/models/fndr/${cap.file}`).catch(() => {}),
+        ),
+      );
+    }
+  })().catch(() => {
+    fndrBankPromise = null;
+  });
+  return fndrBankPromise;
+}
+
 export async function wasmRpc(method, args = {}) {
   await initCatalogIfNeeded();
 
@@ -1047,6 +1134,46 @@ export async function wasmRpc(method, args = {}) {
           }
         }
       }
+      if (id.startsWith('slo') && state.effectiveSkin === 'soldano_slo100') {
+        const cap = resolveSloCaptureJs(state.params, lastMirroredSloIdx);
+        if (cap) {
+          lastMirroredSloIdx = cap.index;
+          state.telemetry.ampA = {
+            ...state.telemetry.ampA,
+            loaded: true,
+            path: `/assets/models/slo/${cap.file}`,
+            name: `Soldano SLO-100 · ${cap.tag}`,
+            architecture: 'SlimmableContainer',
+            slimmable: true,
+            a2Full: (state.params.ampAA2Full ?? 1) >= 0.5,
+            skinHint: 'soldano_slo100',
+          };
+          emitTelemetry(state.telemetry);
+          if (workletNode && ioState.workletReady) {
+            ensureVfsFile(`/assets/models/slo/${cap.file}`, `dsp-assets/models/slo/${cap.file}`).catch(() => {});
+          }
+        }
+      }
+      if (id.startsWith('fndr') && state.effectiveSkin === 'fender_supersonic') {
+        const cap = resolveFndrCaptureJs(state.params, lastMirroredFndrIdx);
+        if (cap) {
+          lastMirroredFndrIdx = cap.index;
+          state.telemetry.ampA = {
+            ...state.telemetry.ampA,
+            loaded: true,
+            path: `/assets/models/fndr/${cap.file}`,
+            name: `Fender Super-Sonic 60 · ${cap.tag}`,
+            architecture: 'SlimmableContainer',
+            slimmable: true,
+            a2Full: (state.params.ampAA2Full ?? 1) >= 0.5,
+            skinHint: 'fender_supersonic',
+          };
+          emitTelemetry(state.telemetry);
+          if (workletNode && ioState.workletReady) {
+            ensureVfsFile(`/assets/models/fndr/${cap.file}`, `dsp-assets/models/fndr/${cap.file}`).catch(() => {});
+          }
+        }
+      }
       return { ok: true };
     }
 
@@ -1071,6 +1198,14 @@ export async function wasmRpc(method, args = {}) {
       const initialMtchCap = isMtch ? resolveMtchCaptureJs(state.params, -1) : null;
       if (initialMtchCap) lastMirroredMtchIdx = initialMtchCap.index;
 
+      const isSlo = m.id === 'soldano-slo100' || m.id === 'soldano-slo-100' || m.skin === 'soldano_slo100';
+      const initialSloCap = isSlo ? resolveSloCaptureJs(state.params, -1) : null;
+      if (initialSloCap) lastMirroredSloIdx = initialSloCap.index;
+
+      const isFndr = m.id === 'fender-supersonic' || m.skin === 'fender_supersonic';
+      const initialFndrCap = isFndr ? resolveFndrCaptureJs(state.params, -1) : null;
+      if (initialFndrCap) lastMirroredFndrIdx = initialFndrCap.index;
+
       if (workletInitPromise && !ioState.workletReady) {
         await workletInitPromise.catch(() => {});
       }
@@ -1089,6 +1224,18 @@ export async function wasmRpc(method, args = {}) {
             `dsp-assets/models/mtch/${initialMtchCap.file}`,
           ).catch(() => {});
         }
+        if (initialSloCap) {
+          await ensureVfsFile(
+            `/assets/models/slo/${initialSloCap.file}`,
+            `dsp-assets/models/slo/${initialSloCap.file}`,
+          ).catch(() => {});
+        }
+        if (initialFndrCap) {
+          await ensureVfsFile(
+            `/assets/models/fndr/${initialFndrCap.file}`,
+            `dsp-assets/models/fndr/${initialFndrCap.file}`,
+          ).catch(() => {});
+        }
         if (slot === 'ampA' && m.skin) {
           await sendWorkletCmd('setSkinMode', { mode: m.skin });
         }
@@ -1101,6 +1248,12 @@ export async function wasmRpc(method, args = {}) {
         }
         if (isMtch) {
           ensureMtchBankLoaded().catch(() => {});
+        }
+        if (isSlo) {
+          ensureSloBankLoaded().catch(() => {});
+        }
+        if (isFndr) {
+          ensureFndrBankLoaded().catch(() => {});
         }
         if (matchCab && m.defaultIr) {
           const ir = findIr(m.defaultIr);
@@ -1120,10 +1273,18 @@ export async function wasmRpc(method, args = {}) {
       } else {
         const offlinePath = initialVh4Cap
           ? `/assets/models/vh4/${initialVh4Cap.file}`
-          : (initialMtchCap ? `/assets/models/mtch/${initialMtchCap.file}` : m.fullPath);
+          : (initialMtchCap
+              ? `/assets/models/mtch/${initialMtchCap.file}`
+              : (initialSloCap
+                  ? `/assets/models/slo/${initialSloCap.file}`
+                  : (initialFndrCap ? `/assets/models/fndr/${initialFndrCap.file}` : m.fullPath)));
         const offlineName = initialVh4Cap
           ? `Diezel VH4 · ${initialVh4Cap.tag}`
-          : (initialMtchCap ? `Matchless HC-30 · ${initialMtchCap.tag}` : m.name);
+          : (initialMtchCap
+              ? `Matchless HC-30 · ${initialMtchCap.tag}`
+              : (initialSloCap
+                  ? `Soldano SLO-100 · ${initialSloCap.tag}`
+                  : (initialFndrCap ? `Fender Super-Sonic 60 · ${initialFndrCap.tag}` : m.name)));
         state.telemetry[slot] = {
           ...state.telemetry[slot],
           loaded: true,
@@ -1356,6 +1517,24 @@ export async function wasmRpc(method, args = {}) {
             await ensureVfsFile(`/assets/models/mtch/${cap.file}`, `dsp-assets/models/mtch/${cap.file}`).catch(() => {});
           }
           ensureMtchBankLoaded().catch(() => {});
+        }
+        const usesSlo = aPath.includes('soldano-slo-100') || bPath.includes('soldano-slo-100') || aPath.includes('/slo/') || bPath.includes('/slo/');
+        if (usesSlo) {
+          const cap = resolveSloCaptureJs(state.params, -1);
+          if (cap) {
+            lastMirroredSloIdx = cap.index;
+            await ensureVfsFile(`/assets/models/slo/${cap.file}`, `dsp-assets/models/slo/${cap.file}`).catch(() => {});
+          }
+          ensureSloBankLoaded().catch(() => {});
+        }
+        const usesFndr = aPath.includes('fender-supersonic') || bPath.includes('fender-supersonic') || aPath.includes('/fndr/') || bPath.includes('/fndr/');
+        if (usesFndr) {
+          const cap = resolveFndrCaptureJs(state.params, -1);
+          if (cap) {
+            lastMirroredFndrIdx = cap.index;
+            await ensureVfsFile(`/assets/models/fndr/${cap.file}`, `dsp-assets/models/fndr/${cap.file}`).catch(() => {});
+          }
+          ensureFndrBankLoaded().catch(() => {});
         }
 
         if (aPath) await sendWorkletCmd('loadAmpModel', { slot: 0, path: aPath });
