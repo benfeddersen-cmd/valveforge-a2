@@ -8,19 +8,19 @@ import {
   YORK_MIC_CATALOG,
   findYorkCab,
   resolveMicCodeForCab,
-} from '../cabCatalog.js?v=4c7ab72e63';
+} from '../cabCatalog.js?v=0aca8a286e';
 
 const MIC_TIP_ANCHORS = {
-  'assets/hw/mics/mic_dyn_57.webp?v=4c7ab72e63':  { x: 16.0, y: 12.0, w: 72, h: 90 },
-  'assets/hw/mics/mic_dyn_58.webp?v=4c7ab72e63':  { x: 14.0, y: 16.0, w: 70, h: 80 },
-  'assets/hw/mics/mic_dyn_sm7.webp?v=4c7ab72e63': { x: 12.0, y: 14.0, w: 82, h: 82 },
-  'assets/hw/mics/mic_dyn_421.webp?v=4c7ab72e63': { x: 13.0, y: 14.0, w: 78, h: 78 },
-  'assets/hw/mics/mic_dyn_906.webp?v=4c7ab72e63': { x: 22.0, y: 24.0, w: 68, h: 82 },
-  'assets/hw/mics/mic_rib_121.webp?v=4c7ab72e63': { x: 14.5, y: 11.0, w: 68, h: 96 },
-  'assets/hw/mics/mic_rib_160.webp?v=4c7ab72e63': { x: 12.0, y: 15.0, w: 72, h: 84 },
-  'assets/hw/mics/mic_rib_n22.webp?v=4c7ab72e63': { x: 18.0, y: 20.0, w: 66, h: 80 },
-  'assets/hw/mics/mic_cnd_u47.webp?v=4c7ab72e63': { x: 18.0, y: 16.0, w: 76, h: 90 },
-  'assets/hw/mics/mic_cnd_184.webp?v=4c7ab72e63': { x: 12.0, y: 16.0, w: 70, h: 80 },
+  'assets/hw/mics/mic_dyn_57.webp?v=0aca8a286e':  { x: 16.0, y: 12.0, w: 72, h: 90 },
+  'assets/hw/mics/mic_dyn_58.webp?v=0aca8a286e':  { x: 14.0, y: 16.0, w: 70, h: 80 },
+  'assets/hw/mics/mic_dyn_sm7.webp?v=0aca8a286e': { x: 12.0, y: 14.0, w: 82, h: 82 },
+  'assets/hw/mics/mic_dyn_421.webp?v=0aca8a286e': { x: 13.0, y: 14.0, w: 78, h: 78 },
+  'assets/hw/mics/mic_dyn_906.webp?v=0aca8a286e': { x: 22.0, y: 24.0, w: 68, h: 82 },
+  'assets/hw/mics/mic_rib_121.webp?v=0aca8a286e': { x: 14.5, y: 11.0, w: 68, h: 96 },
+  'assets/hw/mics/mic_rib_160.webp?v=0aca8a286e': { x: 12.0, y: 15.0, w: 72, h: 84 },
+  'assets/hw/mics/mic_rib_n22.webp?v=0aca8a286e': { x: 18.0, y: 20.0, w: 66, h: 80 },
+  'assets/hw/mics/mic_cnd_u47.webp?v=0aca8a286e': { x: 18.0, y: 16.0, w: 76, h: 90 },
+  'assets/hw/mics/mic_cnd_184.webp?v=0aca8a286e': { x: 12.0, y: 16.0, w: 70, h: 80 },
 };
 
 function formatPan(val) {
@@ -138,21 +138,21 @@ export function buildCabsView(root, ctx) {
           <div class="cab-stack-assembly" id="cab-stack-assembly">
             <!-- Active Amp Head perched physically on top of the active Cabinet -->
             <div class="cab-head-mount" id="cab-head-mount">
-              <img id="cab-stage-amp-head" src="assets/amp_heads/morgan_ac20_head.webp?v=4c7ab72e63" alt="Active Amp Head" draggable="false" />
+              <img id="cab-stage-amp-head" src="assets/amp_heads/morgan_ac20_head.webp?v=0aca8a286e" alt="Active Amp Head" draggable="false" />
               <div class="cab-head-contact-shadow" aria-hidden="true"></div>
             </div>
 
             <!-- Swappable Speaker Cabinet + Draggable 3D Microphones -->
             <div class="cab-speaker-mount" id="cab-speaker-mount">
-              <img id="cab-stage-cab-img" src="assets/cabs/ya_vx15_112.webp?v=4c7ab72e63" alt="Speaker Cabinet" draggable="false" />
+              <img id="cab-stage-cab-img" src="assets/cabs/ya_vx15_112.webp?v=0aca8a286e" alt="Speaker Cabinet" draggable="false" />
               <div class="cab-cone-guide" id="cab-cone-guide-0" aria-hidden="true"></div>
               <div class="cab-cone-guide" id="cab-cone-guide-1" aria-hidden="true"></div>
 
               <div class="cab-3d-mic" id="cab-mic-sprite-0" data-mic="0" title="Drag Mic 1: X = Cone Position (CNT to CNE), Y = Distance / Off-Axis">
-                <img id="cab-mic-img-0" src="assets/hw/mics/mic_dyn_57.webp?v=4c7ab72e63" alt="Mic 1" draggable="false" />
+                <img id="cab-mic-img-0" src="assets/hw/mics/mic_dyn_57.webp?v=0aca8a286e" alt="Mic 1" draggable="false" />
               </div>
               <div class="cab-3d-mic flipped" id="cab-mic-sprite-1" data-mic="1" title="Drag Mic 2: X = Cone Position (CNT to CNE), Y = Distance / Off-Axis">
-                <img id="cab-mic-img-1" src="assets/hw/mics/mic_rib_160.webp?v=4c7ab72e63" alt="Mic 2" draggable="false" />
+                <img id="cab-mic-img-1" src="assets/hw/mics/mic_rib_160.webp?v=0aca8a286e" alt="Mic 2" draggable="false" />
               </div>
 
               <div id="cab-drag-readout" class="cab-drag-pill hidden">POS 0.340 · CAP EDGE</div>
@@ -411,7 +411,7 @@ export function buildCabsView(root, ctx) {
   function applyCabVisuals(cab) {
     if (!cab) return;
     activeCab = cab;
-    const expectedSrc = `assets/cabs/${cab.visual}.webp?v=4c7ab72e63`;
+    const expectedSrc = `assets/cabs/${cab.visual}.webp?v=0aca8a286e`;
     if (!cabImg.getAttribute('src')?.endsWith(expectedSrc)) cabImg.src = expectedSrc;
 
     titleEl.textContent = userWavActive
@@ -600,7 +600,7 @@ export function buildCabsView(root, ctx) {
   function updateHeadForSkin(skin) {
     let targetSkin = (skin === 'orange_rockerverb' || skin === 'orange_or30') ? 'orange_or100' : (skin || 'morgan_ac20');
     if (targetSkin === 'marshall_jmp') targetSkin = 'marshall_plexi_purple';
-    const expectedHead = `assets/amp_heads/${targetSkin}_head.webp?v=4c7ab72e63`;
+    const expectedHead = `assets/amp_heads/${targetSkin}_head.webp?v=0aca8a286e`;
     if (!headImg.getAttribute('src')?.endsWith(expectedHead)) headImg.src = expectedHead;
   }
 
