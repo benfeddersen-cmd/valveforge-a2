@@ -1,13 +1,14 @@
-// Authentic Two-Rock Silver Sterling Signature (SSS) Front-Panel Interactive Overlay
-// Exact coordinates locked to scratch/master_tworock_assets.py SPECS['tworock_sss'].
+// Authentic Two-Rock Silver Sterling Signature (SSS) Front-Panel Overlay
+// Exact coordinates locked to scratch/req40_coords.json['tworock_sss'].
+// Zero dead switches: ON/STANDBY mutes cleanly via trStandby, BYPASS defeats B/M/T stack.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=c06bd7dc7a';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=44e9390646';
 
 export const TR_SXS_PLATE = {
-  left: 14.31,
-  top: 21.74,
-  width: 70.95,
-  height: 13.91,
+  left: 18.8,
+  top: 22.4,
+  width: 62.3,
+  height: 11.6,
 };
 
 function toStage(uPct, vPct) {
@@ -37,19 +38,20 @@ export function renderTrSxsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   plateOverlay.style.display = 'block';
   plateOverlay.innerHTML = '';
 
-  const jackPt = toStage(4.6, 58.0);
+  const jackPt = toStage(4.6, 62.0);
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
     <div class="amp-jack-socket active" style="left:${jackPt.leftPct.toFixed(2)}%;top:${jackPt.topPct.toFixed(2)}%;">
-      <img src="assets/hw/jack_socket.webp?v=c06bd7dc7a" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=44e9390646" alt="" draggable="false" />
     </div>
   `;
   const cableImg = cableEl.querySelector('img');
-  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_left.webp?v=c06bd7dc7a')) {
-    cableImg.src = 'assets/hw/cable_plug_left.webp?v=c06bd7dc7a';
+  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_left.webp?v=44e9390646')) {
+    cableImg.src = 'assets/hw/cable_plug_left.webp?v=44e9390646';
   }
   cableEl.style.left = `${jackPt.leftPct.toFixed(2)}%`;
   cableEl.style.top = `${jackPt.topPct.toFixed(2)}%`;
+  cableEl.style.width = '';
   cableEl.classList.remove('flip-x');
   cableEl.style.transform = 'translate(-49.9%, -5.04%)';
 
@@ -62,7 +64,7 @@ export function renderTrSxsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     btn.setAttribute('aria-label', label);
     btn.title = label;
     const img = document.createElement('img');
-    img.src = 'assets/hw/toggle_down.webp?v=c06bd7dc7a';
+    img.src = 'assets/hw/toggle_down.webp?v=44e9390646';
     img.alt = label;
     img.draggable = false;
     btn.appendChild(img);
@@ -76,17 +78,22 @@ export function renderTrSxsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   };
 
   const toggles = [
-    makeToggle('btn-trsxs-fet',    11.4, 19.5, 'trSxsFet',    'FET Input Boost'),
-    makeToggle('btn-trsxs-eq',     17.5, 19.5, 'trSxsEqMode', 'EQ1 (Up) / EQ2 (Down)', true),
-    makeToggle('btn-trsxs-bright', 23.6, 19.5, 'trSxsBright', 'Bright Switch'),
-    makeToggle('btn-trsxs-mid',    29.7, 19.5, 'trSxsMidSw',  'Mid Shift'),
-    makeToggle('btn-trsxs-deep',   35.8, 19.5, 'trSxsDeepSw', 'Deep Shift'),
-    makeToggle('btn-trsxs-bypass', 41.9, 19.5, 'trSxsBypass', 'Tone Stack Bypass'),
+    makeToggle('btn-trsxs-fet',    11.4, 24.0, 'trSxsFet',    'FET Input Boost'),
+    makeToggle('btn-trsxs-eq',     17.5, 24.0, 'trSxsEqMode', 'EQ1 (Up) / EQ2 (Down)', true),
+    makeToggle('btn-trsxs-bright', 23.6, 24.0, 'trSxsBright', 'Bright Switch'),
+    makeToggle('btn-trsxs-mid',    29.7, 24.0, 'trSxsMidSw',  'Mid Shift'),
+    makeToggle('btn-trsxs-deep',   35.8, 24.0, 'trSxsDeepSw', 'Deep Shift'),
+    makeToggle('btn-trsxs-bypass', 41.9, 24.0, 'trSxsBypass', 'Tone Stack Bypass'),
   ];
 
   const knobHosts = [];
   const knobDefs = [
-    { id: 'trSxsFetLevel',  label: 'FET Level',     u: 11.4, def: 6.0 },
+    {
+      id: 'trSxsFetLevel', label: 'FET Level', u: 11.4, def: 6.0,
+      onUserAdjust: () => {
+        if ((ctx.state.params.trSxsFet ?? 0) < 0.5) { ctx.setParam('trSxsFet', 1); syncTrSxsIndicators(); }
+      },
+    },
     { id: 'trSxsGain',      label: 'Gain',          u: 17.5, def: 3.5 },
     { id: 'trSxsTreble',    label: 'Treble',        u: 23.6, def: 6.0 },
     { id: 'trSxsMiddle',    label: 'Middle',        u: 29.7, def: 4.0 },
@@ -94,18 +101,27 @@ export function renderTrSxsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     { id: 'trSxsHighCut',   label: 'Hi Cut',        u: 41.9, def: 0.0 },
     { id: 'trSxsLowCut',    label: 'Lo Cut',        u: 48.0, def: 0.0 },
     { id: 'trSxsRevSend',   label: 'Reverb Send',   u: 54.1, def: 0.0 },
-    { id: 'trSxsRevReturn', label: 'Reverb Return', u: 60.2, def: 4.0 },
+    {
+      id: 'trSxsRevReturn', label: 'Reverb Return', u: 60.2, def: 4.0,
+      onUserAdjust: () => {
+        if ((ctx.state.params.trSxsRevSend ?? 0) <= 0.05) {
+          ctx.setParam('trSxsRevSend', 3.5);
+          k.controls.get('trSxsRevSend')?.setValue(3.5);
+          syncTrSxsIndicators();
+        }
+      },
+    },
     { id: 'trSxsMaster',    label: 'Master',        u: 66.3, def: 8.0 },
     { id: 'trSxsPresence',  label: 'Presence',      u: 72.4, def: 0.0 },
   ];
   for (const kd of knobDefs) {
-    const host = placeAt(plateOverlay, kd.u, 65.0, 'tr-abs-control tr-knob-host');
+    const host = placeAt(plateOverlay, kd.u, 67.0, 'tr-abs-control tr-knob-host');
     host.dataset.pid = kd.id;
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/tworock_silver.webp?v=c06bd7dc7a',
-      sizePx: 33,
+      sprite: 'assets/knobs/tworock_silver.webp?v=44e9390646',
+      sizePx: 42,
       showTicks: false,
       hideLabel: true,
       min: 0,
@@ -113,49 +129,48 @@ export function renderTrSxsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
       defaultVal: ctx.state.params[kd.id] ?? kd.def,
       step: 0.1,
       decimals: 1,
+      onUserAdjust: kd.onUserAdjust,
     });
     knobHosts.push(host);
   }
 
-  const pwrHost = placeAt(plateOverlay, 91.8, 55.0, 'tr-abs-control');
+  const pwrHost = placeAt(plateOverlay, 91.0, 55.0, 'tr-abs-control');
   const pwrBtn = document.createElement('button');
   pwrBtn.type = 'button';
   pwrBtn.id = 'btn-trsxs-power';
   pwrBtn.className = 'tr-power-toggle-btn';
-  pwrBtn.setAttribute('aria-label', 'Toggle NAM A2 Full / Lite');
+  pwrBtn.setAttribute('aria-label', 'ON / STANDBY Mute');
   const pwrImg = document.createElement('img');
-  pwrImg.src = 'assets/hw/toggle_up.webp?v=c06bd7dc7a';
+  pwrImg.src = 'assets/hw/toggle_up.webp?v=44e9390646';
   pwrImg.alt = 'Power';
   pwrImg.draggable = false;
   pwrBtn.appendChild(pwrImg);
   pwrHost.appendChild(pwrBtn);
-  pwrBtn.addEventListener('click', () => {
-    const key = `${prefix}A2Full`;
-    ctx.setParam(key, (ctx.state.params[key] ?? 1) >= 0.5 ? 0 : 1);
+  const toggleStandby = () => {
+    const isStby = (ctx.state.params.trStandby ?? 0) >= 0.5 ? 1 : 0;
+    ctx.setParam('trStandby', isStby ? 0 : 1);
     syncTrSxsIndicators();
-  });
+  };
+  pwrBtn.addEventListener('click', toggleStandby);
 
-  const jewelHost = placeAt(plateOverlay, 96.3, 55.0, 'tr-abs-control');
+  const jewelHost = placeAt(plateOverlay, 95.8, 55.0, 'tr-abs-control');
   const jewelBtn = document.createElement('button');
   jewelBtn.type = 'button';
   jewelBtn.id = 'btn-trsxs-jewel';
   jewelBtn.className = 'tr-jewel-btn';
-  jewelBtn.setAttribute('aria-label', 'Toggle NAM A2 Full / Lite');
-  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-blue" src="assets/hw/jewel_blue.webp?v=c06bd7dc7a" alt="A2 Power" draggable="false" />`;
+  jewelBtn.setAttribute('aria-label', 'Pilot Indicator / Standby Toggle');
+  jewelBtn.innerHTML = `<img class="tr-chrome-led" src="assets/hw/tworock_led_on.webp?v=44e9390646" alt="Power" draggable="false" />`;
   jewelHost.appendChild(jewelBtn);
-  jewelBtn.addEventListener('click', () => {
-    const key = `${prefix}A2Full`;
-    ctx.setParam(key, (ctx.state.params[key] ?? 1) >= 0.5 ? 0 : 1);
-    syncTrSxsIndicators();
-  });
+  jewelBtn.addEventListener('click', toggleStandby);
+  const ledImg = jewelBtn.querySelector('img');
 
   if (isDual) {
-    const panHost = placeAt(plateOverlay, 96.3, 84.0, 'tr-abs-control tr-knob-host');
+    const panHost = placeAt(plateOverlay, 95.8, 84.0, 'tr-abs-control tr-knob-host');
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/tworock_silver.webp?v=c06bd7dc7a',
-      sizePx: 14,
+      sprite: 'assets/knobs/tworock_silver.webp?v=44e9390646',
+      sizePx: 16,
       showTicks: false,
       hideLabel: true,
       min: -1,
@@ -170,28 +185,37 @@ export function renderTrSxsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     if (!plateOverlay.classList.contains('trsxs-custom-plate')) return;
     const p = ctx.state.params;
     const fetOn = (p.trSxsFet ?? 0) >= 0.5;
-    const isFull = (p[`${prefix}A2Full`] ?? 1) >= 0.5;
+    const bypOn = (p.trSxsBypass ?? 0) >= 0.5;
+    const revOn = (p.trSxsRevSend ?? 0) > 0.05;
+    const isStby = (p.trStandby ?? 0) >= 0.5;
 
     toggles.forEach((t) => {
       const on = (p[t.paramId] ?? 0) >= 0.5;
       const up = t.invertVisual ? !on : on;
-      t.img.src = up ? 'assets/hw/toggle_up.webp?v=c06bd7dc7a' : 'assets/hw/toggle_down.webp?v=c06bd7dc7a';
+      t.img.src = up ? 'assets/hw/toggle_up.webp?v=44e9390646' : 'assets/hw/toggle_down.webp?v=44e9390646';
       t.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
-    pwrImg.src = isFull ? 'assets/hw/toggle_up.webp?v=c06bd7dc7a' : 'assets/hw/toggle_down.webp?v=c06bd7dc7a';
-    jewelBtn.classList.toggle('is-lite', !isFull);
-    jewelBtn.title = isFull ? 'NAM A2 Mode: FULL (click for LITE)' : 'NAM A2 Mode: LITE (click for FULL)';
+    pwrImg.src = isStby ? 'assets/hw/toggle_down.webp?v=44e9390646' : 'assets/hw/toggle_up.webp?v=44e9390646';
+    pwrBtn.title = isStby ? 'STANDBY (Muted — click for ON)' : 'ON (Active — click for STANDBY mute)';
+    ledImg.src = isStby ? 'assets/hw/tworock_led_off.webp?v=44e9390646' : 'assets/hw/tworock_led_on.webp?v=44e9390646';
+    jewelBtn.classList.toggle('is-lite', isStby);
+    jewelBtn.title = pwrBtn.title;
 
     knobHosts.forEach((host) => {
-      if (host.dataset.pid === 'trSxsFetLevel') {
+      const pid = host.dataset.pid;
+      if (pid === 'trSxsFetLevel') {
         host.classList.toggle('tr-knob-muted', !fetOn);
         host.classList.toggle('tr-knob-accent', fetOn);
+      } else if (pid === 'trSxsTreble' || pid === 'trSxsMiddle' || pid === 'trSxsBass') {
+        host.classList.toggle('tr-knob-muted', bypOn);
+      } else if (pid === 'trSxsRevReturn') {
+        host.classList.toggle('tr-knob-muted', !revOn);
       }
     });
   }
 
-  ['trSxsFet', 'trSxsEqMode', 'trSxsBright', 'trSxsMidSw', 'trSxsDeepSw', 'trSxsBypass', `${prefix}A2Full`].forEach((id) => {
+  ['trSxsFet', 'trSxsEqMode', 'trSxsBright', 'trSxsMidSw', 'trSxsDeepSw', 'trSxsBypass', 'trSxsRevSend', 'trStandby', `${prefix}A2Full`].forEach((id) => {
     k.registerCustom(id, () => syncTrSxsIndicators());
   });
 

@@ -467,6 +467,7 @@ export const TR_CRS_CAPTURES = [
 export function resolveTrCrsCaptureJs(params, currentIndex = -1) {
   const boost = Math.max(0, Math.min(3, Math.round(params?.trCrsBoost ?? 0)));
   const fet = boost === 0 && (params?.trCrsFet ?? 0) >= 0.5 ? 1 : 0;
+  const bypass = (params?.trCrsBypass ?? 0) >= 0.5;
   const uG = Number(params?.trCrsGain ?? 4.0);
   const uT = Number(params?.trCrsTreble ?? 6.5);
   const uM = Number(params?.trCrsMiddle ?? 6.0);
@@ -480,9 +481,14 @@ export function resolveTrCrsCaptureJs(params, currentIndex = -1) {
   for (const k of TR_CRS_CAPTURES) {
     if (k.boost !== boost) continue;
     if (boost === 0 && k.fet !== fet) continue;
-    const d = 2.60*(uG-k.gain)**2 + 1.15*(uT-k.treble)**2 + 1.35*(uM-k.middle)**2 + 1.15*(uB-k.bass)**2
-            + 0.70*(uCt-k.contour)**2 + 0.30*(uMst-k.master)**2 + 2.40*(uMidSw-k.midSw)**2
-            + 1.60*(uDeepSw-k.deepSw)**2 + 1.80*(uGs-k.gainStruct)**2;
+    const dt = bypass ? 0 : (uT - k.treble);
+    const dm = bypass ? 0 : (uM - k.middle);
+    const db = bypass ? 0 : (uB - k.bass);
+    const dMidSw = bypass ? 0 : (uMidSw - k.midSw);
+    const dDeepSw = bypass ? 0 : (uDeepSw - k.deepSw);
+    const d = 2.60*(uG-k.gain)**2 + 1.15*dt*dt + 1.35*dm*dm + 1.15*db*db
+            + 0.70*(uCt-k.contour)**2 + 0.30*(uMst-k.master)**2 + 2.40*dMidSw*dMidSw
+            + 1.60*dDeepSw*dDeepSw + 1.80*(uGs-k.gainStruct)**2;
     if (k.index === currentIndex) curDist = d;
     if (d < bestDist) { bestDist = d; best = k; }
   }

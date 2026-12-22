@@ -1,21 +1,21 @@
-// Authentic 1966 Marshall JTM 45/100 "Super 100" Front-Panel Interactive Overlay
-// Glossy mirror-gold plexiglass panel, 2 chrome bat toggle switches (MAINS / STANDBY),
-// vintage amber indicator lamp, 6 spun-silver Marshall fluted knobs, 2x2 quad 1/4" input jacks,
-// physical Switchcraft guitar plug, and dynamic jumper patch loop (I Low -> II High) in Jumpered mode.
+// Authentic Marshall JTM 45/100 "Super 100" Front-Panel Overlay
+// Solid black Levant vinyl front, gold piping & middle pinstripe, extra-wide recessed gold window,
+// 2 chrome bat toggles, square red INDICATOR lamp, shared reference-derived Marshall gold knobs,
+// 2x2 quad input jacks with physical Switchcraft plug and dynamic jumper patch loop.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=c06bd7dc7a';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=44e9390646';
 
 export const JTM_PLATE = {
-  left: 10.65,
-  top: 61.10,
-  width: 78.60,
-  height: 14.20,
+  left: 18.8,
+  top: 58.2,
+  width: 62.5,
+  height: 9.4,
 };
 
-function stageToPlate(sxPct, syPct) {
+function toStage(uPct, vPct) {
   return {
-    u: ((sxPct - JTM_PLATE.left) / JTM_PLATE.width) * 100.0,
-    v: ((syPct - JTM_PLATE.top) / JTM_PLATE.height) * 100.0,
+    sx: JTM_PLATE.left + (uPct / 100.0) * JTM_PLATE.width,
+    sy: JTM_PLATE.top + (vPct / 100.0) * JTM_PLATE.height,
   };
 }
 
@@ -29,10 +29,10 @@ function placeAt(parent, uPct, vPct, className = 'mrsh-abs-control') {
 }
 
 const JACKS = [
-  { id: 'btn-jtm-i-hi',  stage: [80.6, 65.2], mode: 0, title: 'Channel I High Treble · High Sensitivity Input' },
-  { id: 'btn-jtm-i-lo',  stage: [80.6, 71.1], mode: 1, title: 'Channel I Low Input (click to Jumper I Low → II High)' },
-  { id: 'btn-jtm-ii-hi', stage: [85.2, 65.2], mode: 1, title: 'Channel II Normal High Input (click to Jumper I+II)' },
-  { id: 'btn-jtm-ii-lo', stage: [85.2, 71.1], mode: 0, title: 'Channel II Low Input' },
+  { id: 'btn-jtm-i-hi',  u: 77.0, v: 30.0, mode: 0, title: 'Channel I High Treble · High Sensitivity Input' },
+  { id: 'btn-jtm-i-lo',  u: 77.0, v: 72.0, mode: 1, title: 'Channel I Low Input (click to Jumper I Low → II High)' },
+  { id: 'btn-jtm-ii-hi', u: 86.0, v: 30.0, mode: 1, title: 'Channel II Normal High Input (click to Jumper I+II)' },
+  { id: 'btn-jtm-ii-lo', u: 86.0, v: 72.0, mode: 0, title: 'Channel II Low Input' },
 ];
 
 export function renderJtm100Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual }) {
@@ -46,18 +46,25 @@ export function renderJtm100Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
   plateOverlay.style.display = 'block';
   plateOverlay.innerHTML = '';
 
-  // 2x2 Quad 1/4" Hex Jacks + Jumper patch cord layer
+  const iHi = toStage(77.0, 30.0);
+  const iLo = toStage(77.0, 72.0);
+  const iiHi = toStage(86.0, 30.0);
+  const dxJumper = iiHi.sx - iHi.sx;
+
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
-    ${JACKS.map((j) => `
-      <button type="button" class="amp-jack-socket mrsh-jack-btn" id="${j.id}"
-        style="left:${j.stage[0]}%;top:${j.stage[1]}%;pointer-events:auto;"
-        title="${j.title}" aria-label="${j.title}">
-        <img src="assets/hw/jack_socket.webp?v=c06bd7dc7a" alt="" draggable="false" />
-      </button>
-    `).join('')}
+    ${JACKS.map((j) => {
+      const p = toStage(j.u, j.v);
+      return `
+        <button type="button" class="amp-jack-socket mrsh-jack-btn jcm-jack-sm" id="${j.id}"
+          style="left:${p.sx.toFixed(2)}%;top:${p.sy.toFixed(2)}%;pointer-events:auto;"
+          title="${j.title}" aria-label="${j.title}">
+          <img src="assets/hw/jack_socket.webp?v=44e9390646" alt="" draggable="false" />
+        </button>
+      `;
+    }).join('')}
     <div id="jtm-jumper-bridge" class="mrsh-jumper-bridge" hidden aria-hidden="true">
-      <img src="assets/hw/jumper_patch_loop.webp?v=c06bd7dc7a" alt="" draggable="false" />
+      <img src="assets/hw/jumper_patch_loop.webp?v=44e9390646" alt="" draggable="false" />
     </div>
   `;
 
@@ -68,27 +75,25 @@ export function renderJtm100Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     });
   }
 
-  // Cable always plugs into I High on JTM 45/100 (channel I or jumpered I+II)
   const cableImg = cableEl.querySelector('img');
-  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_right.webp?v=c06bd7dc7a')) {
-    cableImg.src = 'assets/hw/cable_plug_right.webp?v=c06bd7dc7a';
+  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_right.webp?v=44e9390646')) {
+    cableImg.src = 'assets/hw/cable_plug_right.webp?v=44e9390646';
   }
-  cableEl.style.left = '80.6%';
-  cableEl.style.top = '65.2%';
-  cableEl.style.width = 'calc(30px * var(--amp-scale))';
+  cableEl.style.left = `${iHi.sx.toFixed(2)}%`;
+  cableEl.style.top = `${iHi.sy.toFixed(2)}%`;
+  cableEl.style.width = 'calc(28px * var(--amp-scale))';
   cableEl.classList.remove('flip-x');
   cableEl.style.transform = 'translate(-49.9%, -5.04%)';
 
-  const makeToggle = (sx, sy, aria, onClick) => {
-    const pt = stageToPlate(sx, sy);
-    const host = placeAt(plateOverlay, pt.u, pt.v);
+  const makeToggle = (u, v, aria, onClick) => {
+    const host = placeAt(plateOverlay, u, v);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'mrsh-toggle-btn';
     btn.title = aria;
     btn.setAttribute('aria-label', aria);
     const img = document.createElement('img');
-    img.src = 'assets/hw/toggle_up.webp?v=c06bd7dc7a';
+    img.src = 'assets/hw/toggle_up.webp?v=44e9390646';
     img.alt = '';
     img.draggable = false;
     btn.appendChild(img);
@@ -97,39 +102,37 @@ export function renderJtm100Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     return { btn, img };
   };
 
-  const mainsTog = makeToggle(18.2, 68.1, 'Toggle Mains (A2 Full / Lite)', () => {
+  const mainsTog = makeToggle(8.2, 51.0, 'Toggle Mains (A2 Full / Lite)', () => {
     const key = `${prefix}A2Full`;
     ctx.setParam(key, (ctx.state.params[key] ?? 1) >= 0.5 ? 0 : 1);
     syncJtmIndicators();
   });
-  const standbyTog = makeToggle(22.6, 68.1, 'Toggle CH I / Jumpered I+II Patch', () => {
+  const standbyTog = makeToggle(13.2, 51.0, 'Toggle CH I / Jumpered I+II Patch', () => {
     ctx.setParam('jtmChannel', Math.round(ctx.state.params.jtmChannel ?? 0) === 1 ? 0 : 1);
     syncJtmIndicators();
   });
 
-  const lampPt = stageToPlate(26.8, 68.1);
-  const lampHost = placeAt(plateOverlay, lampPt.u, lampPt.v);
-  lampHost.innerHTML = `<img class="pilot-jewel-sprite jewel-amber mrsh-jewel" src="assets/hw/jewel_amber.webp?v=c06bd7dc7a" alt="Power" draggable="false" />`;
+  const lampHost = placeAt(plateOverlay, 18.0, 51.0);
+  lampHost.innerHTML = `<img class="mrsh-sq-ind" src="assets/hw/marshall_ind_red_on.webp?v=44e9390646" alt="Indicator" draggable="false" />`;
   const lampImg = lampHost.querySelector('img');
 
   const knobDefs = [
-    { id: 'jtmPresence',  label: 'Presence',            sx: 33.2, def: 6.0 },
-    { id: 'jtmBass',      label: 'Bass',                sx: 41.2, def: 2.0 },
-    { id: 'jtmMiddle',    label: 'Middle',              sx: 49.2, def: 8.0 },
-    { id: 'jtmTreble',    label: 'Treble',              sx: 57.2, def: 7.0 },
-    { id: 'jtmLoudness1', label: 'High Treble (Vol I)', sx: 65.2, def: 6.0 },
-    { id: 'jtmLoudness2', label: 'Normal (Vol II)',     sx: 73.2, def: 6.0 },
+    { id: 'jtmPresence',  label: 'Presence',            u: 25.8, def: 6.0 },
+    { id: 'jtmBass',      label: 'Bass',                u: 34.2, def: 2.0 },
+    { id: 'jtmMiddle',    label: 'Middle',              u: 42.6, def: 8.0 },
+    { id: 'jtmTreble',    label: 'Treble',              u: 51.0, def: 7.0 },
+    { id: 'jtmLoudness1', label: 'High Treble (Vol I)', u: 59.4, def: 6.0 },
+    { id: 'jtmLoudness2', label: 'Normal (Vol II)',     u: 67.8, def: 6.0 },
   ];
 
   const vol2Hosts = [];
   for (const kd of knobDefs) {
-    const pt = stageToPlate(kd.sx, 67.6);
-    const host = placeAt(plateOverlay, pt.u, pt.v, 'mrsh-abs-control mrsh-knob-host');
+    const host = placeAt(plateOverlay, kd.u, 51.0, 'mrsh-abs-control mrsh-knob-host');
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/marshall_silver.webp?v=c06bd7dc7a',
-      sizePx: 62,
+      sprite: 'assets/knobs/marshall_gold.webp?v=44e9390646',
+      sizePx: 45,
       showTicks: false,
       hideLabel: true,
       min: 0,
@@ -142,13 +145,12 @@ export function renderJtm100Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
   }
 
   if (isDual) {
-    const panPt = stageToPlate(13.2, 68.1);
-    const panHost = placeAt(plateOverlay, panPt.u, panPt.v, 'mrsh-abs-control mrsh-knob-host');
+    const panHost = placeAt(plateOverlay, 3.2, 82.0, 'mrsh-abs-control mrsh-knob-host');
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/marshall_silver.webp?v=c06bd7dc7a',
-      sizePx: 22,
+      sprite: 'assets/knobs/marshall_gold.webp?v=44e9390646',
+      sizePx: 18,
       showTicks: false,
       hideLabel: true,
       min: -1,
@@ -168,17 +170,17 @@ export function renderJtm100Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     const isJump = Math.round(p.jtmChannel ?? 0) === 1;
     const boost = Math.round(p.jtmBoost ?? 0);
 
-    mainsTog.img.src = isFull ? 'assets/hw/toggle_up.webp?v=c06bd7dc7a' : 'assets/hw/toggle_down.webp?v=c06bd7dc7a';
-    standbyTog.img.src = isJump ? 'assets/hw/toggle_down.webp?v=c06bd7dc7a' : 'assets/hw/toggle_up.webp?v=c06bd7dc7a';
+    mainsTog.img.src = isFull ? 'assets/hw/toggle_up.webp?v=44e9390646' : 'assets/hw/toggle_down.webp?v=44e9390646';
+    standbyTog.img.src = isJump ? 'assets/hw/toggle_down.webp?v=44e9390646' : 'assets/hw/toggle_up.webp?v=44e9390646';
     standbyTog.btn.title = isJump ? 'Jumpered I+II (Patch Active)' : 'Channel I High Treble';
-    lampImg.src = boost > 0 ? 'assets/hw/jewel_red.webp?v=c06bd7dc7a' : 'assets/hw/jewel_amber.webp?v=c06bd7dc7a';
+    lampImg.src = isFull ? 'assets/hw/marshall_ind_red_on.webp?v=44e9390646' : 'assets/hw/marshall_ind_red_off.webp?v=44e9390646';
     lampImg.classList.toggle('is-lite', !isFull);
 
     if (jumperEl) {
       jumperEl.hidden = !isJump;
-      jumperEl.style.left = '80.6%';
-      jumperEl.style.top = '71.1%';
-      jumperEl.style.width = '8.21%';
+      jumperEl.style.left = `${iLo.sx.toFixed(2)}%`;
+      jumperEl.style.top = `${iLo.sy.toFixed(2)}%`;
+      jumperEl.style.width = `${(dxJumper * 1.78).toFixed(2)}%`;
       jumperEl.style.transform = 'translate(-22%, -56%)';
     }
     vol2Hosts.forEach((h) => h.classList.toggle('mrsh-knob-muted', !isJump && boost === 0));

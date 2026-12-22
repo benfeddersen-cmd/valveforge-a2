@@ -479,6 +479,7 @@ export const TR_OD50_CAPTURES = [
 
 export function resolveTrOd50CaptureJs(params, currentIndex = -1) {
   const ch = Math.max(0, Math.min(1, Math.round(params?.trTs1Channel ?? 1)));
+  const bypass = (params?.trTs1Bypass ?? 0) >= 0.5;
   const uG = ch === 0 ? Number(params?.trTs1Gain ?? 6.0) : Number(params?.trTs1LeadGain ?? 6.2);
   const uLm = Number(params?.trTs1LeadMaster ?? 7.0);
   const uT = Number(params?.trTs1Treble ?? 8.0);
@@ -492,8 +493,12 @@ export function resolveTrOd50CaptureJs(params, currentIndex = -1) {
     if (k.channel !== ch) continue;
     const kg = ch === 0 ? k.gain : k.leadGain;
     const dlm = ch === 1 ? (uLm - k.leadMaster) : 0;
-    const d = 2.80*(uG-kg)**2 + 0.45*dlm*dlm + 1.10*(uT-k.treble)**2 + 1.35*(uM-k.middle)**2
-            + 1.10*(uB-k.bass)**2 + 0.25*(uMst-k.master)**2 + 0.70*(uP-k.presence)**2 + 1.60*(uBri-k.bright)**2;
+    const dt = bypass ? 0 : (uT - k.treble);
+    const dm = bypass ? 0 : (uM - k.middle);
+    const db = bypass ? 0 : (uB - k.bass);
+    const dBri = bypass ? 0 : (uBri - k.bright);
+    const d = 2.80*(uG-kg)**2 + 0.45*dlm*dlm + 1.10*dt*dt + 1.35*dm*dm
+            + 1.10*db*db + 0.25*(uMst-k.master)**2 + 0.70*(uP-k.presence)**2 + 1.60*dBri*dBri;
     if (k.index === currentIndex) curDist = d;
     if (d < bestDist) { bestDist = d; best = k; }
   }

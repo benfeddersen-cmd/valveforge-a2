@@ -9,14 +9,14 @@ import {
   rpc,
   setLatestTelemetry,
   subscribeTelemetry,
-} from './bridge.js?v=c06bd7dc7a';
-import { KnobRegistry, VerticalLedMeter } from './controls.js?v=c06bd7dc7a';
-import { buildAmpView } from './views/ampView.js?v=c06bd7dc7a';
-import { buildPedalsView } from './views/pedalsView.js?v=c06bd7dc7a';
-import { buildCabsView } from './views/cabsView.js?v=c06bd7dc7a';
-import { buildEqView } from './views/eqView.js?v=c06bd7dc7a';
-import { buildFxView } from './views/fxView.js?v=c06bd7dc7a';
-import { setupVaultModal } from './views/vaultModal.js?v=c06bd7dc7a';
+} from './bridge.js?v=44e9390646';
+import { KnobRegistry, VerticalLedMeter } from './controls.js?v=44e9390646';
+import { buildAmpView } from './views/ampView.js?v=44e9390646';
+import { buildPedalsView } from './views/pedalsView.js?v=44e9390646';
+import { buildCabsView } from './views/cabsView.js?v=44e9390646';
+import { buildEqView } from './views/eqView.js?v=44e9390646';
+import { buildFxView } from './views/fxView.js?v=44e9390646';
+import { setupVaultModal } from './views/vaultModal.js?v=44e9390646';
 
 const RES_PRESETS = {
   auto: null,
@@ -63,9 +63,9 @@ function activeIdleStatusText() {
 }
 
 function updateFluidUiScale() {
-  const w = Math.max(640, window.innerWidth || 1280);
-  const h = Math.max(480, window.innerHeight || 800);
-  const s = Math.max(0.74, Math.min(3.0, Math.min(w / 1280, h / 800)));
+  const w = Math.max(640, document.documentElement.clientWidth || window.innerWidth || 1280);
+  const h = Math.max(480, document.documentElement.clientHeight || window.innerHeight || 800);
+  const s = Math.max(0.88, Math.min(3.2, Math.min(w / 1180, h / 700)));
   document.documentElement.style.setProperty('--s', s.toFixed(4));
   return { w, h, s };
 }
@@ -92,6 +92,7 @@ function applyResolutionSelection(key, notifyNative = true) {
 
   ampViewApi?.refreshLayout();
   pedalsViewApi?.refreshLayout();
+  cabsViewApi?.refreshLayout?.();
   eqViewApi?.refreshLayout();
   fxViewApi?.refreshLayout();
   const statusEl = document.getElementById('chip-audition-status');
@@ -496,9 +497,19 @@ function buildTopUtilityControls() {
     try { saved = localStorage.getItem('vf_ui_res') || 'auto'; } catch {}
     applyResolutionSelection(saved, false);
   }
-  window.addEventListener('resize', () => {
-    applyResolutionSelection(state.uiResolutionKey, false);
-  });
+  let resizeRaf = 0;
+  const scheduleResizeLayout = () => {
+    if (resizeRaf) return;
+    resizeRaf = requestAnimationFrame(() => {
+      resizeRaf = 0;
+      applyResolutionSelection(state.uiResolutionKey, false);
+    });
+  };
+  window.addEventListener('resize', scheduleResizeLayout);
+  if (typeof ResizeObserver === 'function') {
+    const ro = new ResizeObserver(scheduleResizeLayout);
+    ro.observe(document.documentElement);
+  }
 
   const presetSel = document.getElementById('preset-select');
   presetSel.addEventListener('change', (e) => applyPresetById(e.target.value));

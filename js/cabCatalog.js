@@ -6,7 +6,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 57",
     "fullName": "Shure SM57",
-    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=44e9390646"
   },
   {
     "index": 1,
@@ -14,7 +14,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 57m",
     "fullName": "Shure SM57 (Modern)",
-    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=44e9390646"
   },
   {
     "index": 2,
@@ -22,7 +22,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 57v",
     "fullName": "Shure SM57 (Vintage)",
-    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=44e9390646"
   },
   {
     "index": 3,
@@ -30,7 +30,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 58",
     "fullName": "Shure SM58",
-    "sprite": "assets/hw/mics/mic_dyn_58.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_dyn_58.webp?v=44e9390646"
   },
   {
     "index": 4,
@@ -38,7 +38,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn SM7",
     "fullName": "Shure SM7B",
-    "sprite": "assets/hw/mics/mic_dyn_sm7.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_dyn_sm7.webp?v=44e9390646"
   },
   {
     "index": 5,
@@ -46,7 +46,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 421",
     "fullName": "Sennheiser MD421",
-    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=44e9390646"
   },
   {
     "index": 6,
@@ -54,7 +54,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 421m",
     "fullName": "Sennheiser MD421 (M)",
-    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=44e9390646"
   },
   {
     "index": 7,
@@ -62,7 +62,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 421v",
     "fullName": "Sennheiser MD421 (V)",
-    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=44e9390646"
   },
   {
     "index": 8,
@@ -70,7 +70,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 906",
     "fullName": "Sennheiser e906",
-    "sprite": "assets/hw/mics/mic_dyn_906.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_dyn_906.webp?v=44e9390646"
   },
   {
     "index": 9,
@@ -78,7 +78,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn i5",
     "fullName": "Audix i5",
-    "sprite": "assets/hw/mics/mic_dyn_58.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_dyn_58.webp?v=44e9390646"
   },
   {
     "index": 10,
@@ -86,7 +86,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Rib",
     "label": "Rib 121",
     "fullName": "Royer R-121",
-    "sprite": "assets/hw/mics/mic_rib_121.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_rib_121.webp?v=44e9390646"
   },
   {
     "index": 11,
@@ -94,7 +94,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Rib",
     "label": "Rib 160",
     "fullName": "Beyerdynamic M160",
-    "sprite": "assets/hw/mics/mic_rib_160.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_rib_160.webp?v=44e9390646"
   },
   {
     "index": 12,
@@ -102,7 +102,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Rib",
     "label": "Rib 313",
     "fullName": "Shure KSM313",
-    "sprite": "assets/hw/mics/mic_rib_121.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_rib_121.webp?v=44e9390646"
   },
   {
     "index": 13,
@@ -110,7 +110,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Rib",
     "label": "Rib N22",
     "fullName": "AEA Nuvo N22",
-    "sprite": "assets/hw/mics/mic_rib_n22.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_rib_n22.webp?v=44e9390646"
   },
   {
     "index": 14,
@@ -118,7 +118,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Rib",
     "label": "Rib 4119",
     "fullName": "Coles 4119",
-    "sprite": "assets/hw/mics/mic_rib_n22.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_rib_n22.webp?v=44e9390646"
   },
   {
     "index": 15,
@@ -126,7 +126,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd U47",
     "fullName": "Telefunken U47",
-    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=44e9390646"
   },
   {
     "index": 16,
@@ -134,7 +134,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd F47",
     "fullName": "Neumann FET47",
-    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=44e9390646"
   },
   {
     "index": 17,
@@ -142,7 +142,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd T49",
     "fullName": "Neumann TLM49",
-    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=44e9390646"
   },
   {
     "index": 18,
@@ -150,7 +150,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd 414",
     "fullName": "AKG C414",
-    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=44e9390646"
   },
   {
     "index": 19,
@@ -158,7 +158,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd 184",
     "fullName": "Neumann KM184",
-    "sprite": "assets/hw/mics/mic_cnd_184.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_cnd_184.webp?v=44e9390646"
   },
   {
     "index": 20,
@@ -166,7 +166,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd E22",
     "fullName": "Josephson e22S",
-    "sprite": "assets/hw/mics/mic_cnd_184.webp?v=c06bd7dc7a"
+    "sprite": "assets/hw/mics/mic_cnd_184.webp?v=44e9390646"
   }
 ];
 
@@ -176,6 +176,10 @@ export const YORK_MIC_BY_INDEX = Object.fromEntries(YORK_MIC_CATALOG.map((m) => 
 export const YORK_CABS = [
   {
     "id": "ya-ftwn-212-d120",
+    "maker": "FENDER",
+    "speakerCount": "212",
+    "modelTitle": "'71 Twin Reverb Open-Back",
+    "speakerSpecs": "JBL D120F \u00b7 Vintage Orange-Frame Aluminum",
     "file": "ya-ftwn-212-d120.vfcab",
     "name": "1971 Fender Twin 2x12 (JBL D120F)",
     "shortTag": "FTWN 212",
@@ -237,6 +241,10 @@ export const YORK_CABS = [
   },
   {
     "id": "ya-vx15-112-blue",
+    "maker": "VOX",
+    "speakerCount": "112",
+    "modelTitle": "AC15 Handwired",
+    "speakerSpecs": "Celestion T1088 \u00b7 Alnico Blue",
     "file": "ya-vx15-112-blue.vfcab",
     "name": "Vox AC15 Handwired 1x12 (Alnico Blue)",
     "shortTag": "VX15 112",
@@ -337,6 +345,10 @@ export const YORK_CABS = [
   },
   {
     "id": "ya-mtch-212-esd",
+    "maker": "MATCHLESS",
+    "speakerCount": "212",
+    "modelTitle": "ESD Vertical",
+    "speakerSpecs": "Celestion G12H-30 (Anniversary) + G12M-25 (Greenback)",
     "file": "ya-mtch-212-esd.vfcab",
     "name": "Matchless ESD 2x12 (G12H-30 + G12M-25)",
     "shortTag": "MTCH 212",
@@ -402,6 +414,10 @@ export const YORK_CABS = [
   },
   {
     "id": "ya-york-212-m65",
+    "maker": "YORK / TWO-ROCK",
+    "speakerCount": "212",
+    "modelTitle": "Custom Oval-Back",
+    "speakerSpecs": "Celestion G12M-65 \u00b7 Creamback",
     "file": "ya-york-212-m65.vfcab",
     "name": "York Custom 2x12 (G12M-65 Creamback)",
     "shortTag": "YORK 212",
@@ -458,6 +474,10 @@ export const YORK_CABS = [
   },
   {
     "id": "ya-mes-212-v30",
+    "maker": "MESA/BOOGIE",
+    "speakerCount": "212",
+    "modelTitle": "Rectifier Horizontal",
+    "speakerSpecs": "Celestion G12 Vintage 30 \u00b7 UK 70W V30",
     "file": "ya-mes-212-v30.vfcab",
     "name": "Mesa Rectifier 2x12 (70W English V30)",
     "shortTag": "MES 212",
@@ -496,6 +516,10 @@ export const YORK_CABS = [
   },
   {
     "id": "ya-mrsh-412-mv30",
+    "maker": "MARSHALL",
+    "speakerCount": "412",
+    "modelTitle": "'99 1960BV Straight",
+    "speakerSpecs": "Celestion G12V-70 \u00b7 Marshall Vintage 30 (MV30)",
     "file": "ya-mrsh-412-mv30.vfcab",
     "name": "1999 Marshall 1960BV 4x12 (Dual MV30)",
     "shortTag": "MRSH MV30",
@@ -618,6 +642,10 @@ export const YORK_CABS = [
   },
   {
     "id": "ya-fdmn-412-m25-v30",
+    "maker": "FRIEDMAN",
+    "speakerCount": "412",
+    "modelTitle": "BE Vintage",
+    "speakerSpecs": "Celestion G12M-25 (Greenback) + Vintage 30",
     "file": "ya-fdmn-412-m25-v30.vfcab",
     "name": "Friedman Vintage 4x12 (M25 + V30)",
     "shortTag": "FDMN 412",
@@ -680,6 +708,10 @@ export const YORK_CABS = [
   },
   {
     "id": "ya-5153-412-vh20",
+    "maker": "EVH",
+    "speakerCount": "412",
+    "modelTitle": "5150 III Straight",
+    "speakerSpecs": "Celestion G12EVH \u00b7 20W Heritage Greenback",
     "file": "ya-5153-412-vh20.vfcab",
     "name": "EVH 5150 III 4x12 (Celestion G12EVH)",
     "shortTag": "5153 412",
@@ -740,6 +772,10 @@ export const YORK_CABS = [
   },
   {
     "id": "ya-vh-412-p50e",
+    "maker": "VHT",
+    "speakerCount": "412",
+    "modelTitle": "Deliverance FatBottom",
+    "speakerSpecs": "Eminence P50E \u00b7 50W FatBottom",
     "file": "ya-vh-412-p50e.vfcab",
     "name": "VHT Fatbottom 4x12 (Eminence P50E)",
     "shortTag": "VH+ 412",
@@ -860,6 +896,33 @@ export const YORK_CABS = [
   }
 ];
 
+
+export const EXTRA_STUDIO_CABS = [
+  {
+    "id": "ir-orng-412-v30",
+    "maker": "ORANGE",
+    "speakerCount": "412",
+    "modelTitle": "PPC412 Closed-Back",
+    "speakerSpecs": "Celestion G12 Vintage 30 · V30 (Curated Studio IR)",
+    "file": "orng-4x12-v30.wav",
+    "name": "Orange PPC412 4x12 (Celestion Vintage 30)",
+    "shortTag": "ORNG 412",
+    "config": "4x12",
+    "speakerDesc": "4x12 Celestion Vintage 30 (V30)",
+    "resonanceHz": 90.0,
+    "visual": "ya_orng_412",
+    "isFixedIr": true,
+    "speakers": ["V30"],
+    "mics": [],
+    "mixes": [],
+    "ambients": [],
+    "cones": [{"x": 0.30, "y": 0.34, "r": 0.19}, {"x": 0.70, "y": 0.34, "r": 0.19}],
+    "defaultAmp": "orange_or100"
+  }
+];
+
+export const ALL_STUDIO_CABS = [...YORK_CABS, ...EXTRA_STUDIO_CABS];
+
 export const AMP_TO_DEFAULT_YORK_CAB = {
   "fender_deluxe": "ya-ftwn-212-d120.vfcab",
   "fender_supersonic": "ya-ftwn-212-d120.vfcab",
@@ -885,7 +948,7 @@ export const AMP_TO_DEFAULT_YORK_CAB = {
 export function findYorkCab(idOrFileOrPath) {
   if (!idOrFileOrPath) return null;
   const q = String(idOrFileOrPath).toLowerCase();
-  return YORK_CABS.find((c) => q === c.id || q === c.file || q.endsWith('/' + c.file)) || null;
+  return ALL_STUDIO_CABS.find((c) => q === c.id || q === c.file || q.endsWith('/' + c.file)) || null;
 }
 
 const MIC_FALLBACK_ORDER = {

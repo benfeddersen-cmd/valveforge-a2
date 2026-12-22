@@ -885,6 +885,7 @@ export const TR_SXS_CAPTURES = [
 export function resolveTrSxsCaptureJs(params, currentIndex = -1) {
   const boost = Math.max(0, Math.min(5, Math.round(params?.trSxsBoost ?? 0)));
   const fet = boost === 0 && (params?.trSxsFet ?? 0) >= 0.5 ? 1 : 0;
+  const bypass = (params?.trSxsBypass ?? 0) >= 0.5;
   const uG = Number(params?.trSxsGain ?? 3.5);
   const uFl = Number(params?.trSxsFetLevel ?? 6.0);
   const uT = Number(params?.trSxsTreble ?? 6.0);
@@ -901,9 +902,15 @@ export function resolveTrSxsCaptureJs(params, currentIndex = -1) {
     if (k.boost !== boost) continue;
     if (boost === 0 && k.fet !== fet) continue;
     const dfl = fet ? (uFl - k.fetLevel) : 0;
-    const d = 2.60*(uG-k.gain)**2 + 1.85*dfl*dfl + 1.05*(uT-k.treble)**2 + 1.25*(uM-k.middle)**2
-            + 1.05*(uB-k.bass)**2 + 0.30*(uMst-k.master)**2 + 0.65*(uP-k.presence)**2
-            + 2.20*(uEq-k.eqMode)**2 + 2.00*(uBri-k.bright)**2 + 1.60*(uMid-k.midSw)**2 + 1.40*(uDeep-k.deepSw)**2;
+    const dt = bypass ? 0 : (uT - k.treble);
+    const dm = bypass ? 0 : (uM - k.middle);
+    const db = bypass ? 0 : (uB - k.bass);
+    const dBri = bypass ? 0 : (uBri - k.bright);
+    const dMid = bypass ? 0 : (uMid - k.midSw);
+    const dDeep = bypass ? 0 : (uDeep - k.deepSw);
+    const d = 2.60*(uG-k.gain)**2 + 1.85*dfl*dfl + 1.05*dt*dt + 1.25*dm*dm
+            + 1.05*db*db + 0.30*(uMst-k.master)**2 + 0.65*(uP-k.presence)**2
+            + 2.20*(uEq-k.eqMode)**2 + 2.00*dBri*dBri + 1.60*dMid*dMid + 1.40*dDeep*dDeep;
     if (k.index === currentIndex) curDist = d;
     if (d < bestDist) { bestDist = d; best = k; }
   }
