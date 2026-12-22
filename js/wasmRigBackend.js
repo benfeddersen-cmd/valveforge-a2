@@ -1,23 +1,24 @@
 // WebAssembly AudioWorklet DSP Backend + Windows/WebAudio Live Guitar I/O Manager
 // Used automatically when served as the static WebAssembly build (index.html meta tag).
 
-import { VH4_CAPTURES, resolveVh4CaptureJs } from './vh4Matrix.js?v=6468d887a7';
-import { MTCH_CAPTURES, resolveMtchCaptureJs } from './mtchMatrix.js?v=6468d887a7';
-import { SLO_CAPTURES, resolveSloCaptureJs } from './sloMatrix.js?v=6468d887a7';
-import { FNDR_CAPTURES, resolveFndrCaptureJs } from './fndrMatrix.js?v=6468d887a7';
-import { MORG_CAPTURES, resolveMorgCaptureJs } from './morgMatrix.js?v=6468d887a7';
-import { PRS_CAPTURES, resolvePrsCaptureJs } from './prsMatrix.js?v=6468d887a7';
-import { PV5150_CAPTURES, resolvePv5150CaptureJs } from './pv5150Matrix.js?v=6468d887a7';
-import { EV5153_CAPTURES, resolveEv5153CaptureJs } from './ev5153Matrix.js?v=6468d887a7';
-import { TR_CRS_CAPTURES, resolveTrCrsCaptureJs } from './trCrsMatrix.js?v=6468d887a7';
-import { TR_SXS_CAPTURES, resolveTrSxsCaptureJs } from './trSxsMatrix.js?v=6468d887a7';
-import { TR_OD50_CAPTURES, resolveTrOd50CaptureJs } from './trOd50Matrix.js?v=6468d887a7';
-import { TR_TCL_CAPTURES, resolveTrTclCaptureJs } from './trTclMatrix.js?v=6468d887a7';
-import { MESA_CAPTURES, resolveMesaCaptureJs } from './mesaMatrix.js?v=6468d887a7';
-import { ORNG_CAPTURES, resolveOrngCaptureJs } from './orngMatrix.js?v=6468d887a7';
-import { MRSH_JT100_CAPTURES, resolveMrshJt100CaptureJs } from './mrshJt100Matrix.js?v=6468d887a7';
-import { MRSH_PLEXI_CAPTURES, resolveMrshPlexiCaptureJs } from './mrshPlexiMatrix.js?v=6468d887a7';
-import { MRSH_JC800_CAPTURES, resolveMrshJc800CaptureJs } from './mrshJc800Matrix.js?v=6468d887a7';
+import { VH4_CAPTURES, resolveVh4CaptureJs } from './vh4Matrix.js?v=4c7ab72e63';
+import { MTCH_CAPTURES, resolveMtchCaptureJs } from './mtchMatrix.js?v=4c7ab72e63';
+import { SLO_CAPTURES, resolveSloCaptureJs } from './sloMatrix.js?v=4c7ab72e63';
+import { FNDR_CAPTURES, resolveFndrCaptureJs } from './fndrMatrix.js?v=4c7ab72e63';
+import { MORG_CAPTURES, resolveMorgCaptureJs } from './morgMatrix.js?v=4c7ab72e63';
+import { PRS_CAPTURES, resolvePrsCaptureJs } from './prsMatrix.js?v=4c7ab72e63';
+import { PV5150_CAPTURES, resolvePv5150CaptureJs } from './pv5150Matrix.js?v=4c7ab72e63';
+import { EV5153_CAPTURES, resolveEv5153CaptureJs } from './ev5153Matrix.js?v=4c7ab72e63';
+import { TR_CRS_CAPTURES, resolveTrCrsCaptureJs } from './trCrsMatrix.js?v=4c7ab72e63';
+import { TR_SXS_CAPTURES, resolveTrSxsCaptureJs } from './trSxsMatrix.js?v=4c7ab72e63';
+import { TR_OD50_CAPTURES, resolveTrOd50CaptureJs } from './trOd50Matrix.js?v=4c7ab72e63';
+import { TR_TCL_CAPTURES, resolveTrTclCaptureJs } from './trTclMatrix.js?v=4c7ab72e63';
+import { MESA_CAPTURES, resolveMesaCaptureJs } from './mesaMatrix.js?v=4c7ab72e63';
+import { ORNG_CAPTURES, resolveOrngCaptureJs } from './orngMatrix.js?v=4c7ab72e63';
+import { MRSH_JT100_CAPTURES, resolveMrshJt100CaptureJs } from './mrshJt100Matrix.js?v=4c7ab72e63';
+import { MRSH_PLEXI_CAPTURES, resolveMrshPlexiCaptureJs } from './mrshPlexiMatrix.js?v=4c7ab72e63';
+import { MRSH_JC800_CAPTURES, resolveMrshJc800CaptureJs } from './mrshJc800Matrix.js?v=4c7ab72e63';
+import { findMatrixCaptureByPath } from './ampCaptureCatalog.js?v=4c7ab72e63';
 
 const DEFAULT_PARAMS = {
   inputGainDb: 0.0,
@@ -457,92 +458,116 @@ let mrshPlexiBankPromise = null;
 let lastMirroredMrshPlexiIdx = -1;
 let mrshJc800BankPromise = null;
 let lastMirroredMrshJc800Idx = -1;
+
+function setMirroredIdxForSkin(skin, idx) {
+  switch (skin) {
+    case 'diezel_vh4': lastMirroredVh4Idx = idx; break;
+    case 'matchless_ac30': lastMirroredMtchIdx = idx; break;
+    case 'soldano_slo100': lastMirroredSloIdx = idx; break;
+    case 'fender_supersonic': lastMirroredFndrIdx = idx; break;
+    case 'morgan_ac20': lastMirroredMorgIdx = idx; break;
+    case 'prs_mt15': lastMirroredPrsIdx = idx; break;
+    case 'peavey_5150': lastMirroredPv5150Idx = idx; break;
+    case 'evh_5150iii_stealth': lastMirroredEv5153Idx = idx; break;
+    case 'tworock_classic': lastMirroredTrCrsIdx = idx; break;
+    case 'tworock_sss': lastMirroredTrSxsIdx = idx; break;
+    case 'tworock_ts1': lastMirroredTrOd50Idx = idx; break;
+    case 'tworock_trad_clean': lastMirroredTrTclIdx = idx; break;
+    case 'mesa_rectifier_revc': lastMirroredMesaIdx = idx; break;
+    case 'orange_or100': lastMirroredOrngIdx = idx; break;
+    case 'marshall_jtm100': lastMirroredMrshJt100Idx = idx; break;
+    case 'marshall_plexi_purple': lastMirroredMrshPlexiIdx = idx; break;
+    case 'marshall_jcm800': lastMirroredMrshJc800Idx = idx; break;
+    default: break;
+  }
+}
+
 let wasmBinaryPromise = null;
 let workletScriptPromise = null;
 const preloadedSprites = [];
 
 const PRELOAD_SPRITE_URLS = [
-  'assets/amps/diezel_vh4.webp?v=6468d887a7',
-  'assets/amps/evh_5150iii_stealth.webp?v=6468d887a7',
-  'assets/amps/fender_deluxe.webp?v=6468d887a7',
-  'assets/amps/fender_supersonic.webp?v=6468d887a7',
-  'assets/amps/marshall_jcm800.webp?v=6468d887a7',
-  'assets/amps/marshall_jmp.webp?v=6468d887a7',
-  'assets/amps/marshall_jtm100.webp?v=6468d887a7',
-  'assets/amps/marshall_plexi_purple.webp?v=6468d887a7',
-  'assets/amps/matchless_ac30.webp?v=6468d887a7',
-  'assets/amps/mesa_rectifier_revc.webp?v=6468d887a7',
-  'assets/amps/morgan_ac20.webp?v=6468d887a7',
-  'assets/amps/orange_or100.webp?v=6468d887a7',
-  'assets/amps/peavey_5150.webp?v=6468d887a7',
-  'assets/amps/prs_mt15.webp?v=6468d887a7',
-  'assets/amps/soldano_slo100.webp?v=6468d887a7',
-  'assets/amps/tworock_classic.webp?v=6468d887a7',
-  'assets/amps/tworock_sss.webp?v=6468d887a7',
-  'assets/amps/tworock_ts1.webp?v=6468d887a7',
-  'assets/amps/tworock_trad_clean.webp?v=6468d887a7',
-  'assets/amp_heads/marshall_jcm800_head.webp?v=6468d887a7',
-  'assets/amp_heads/marshall_jtm100_head.webp?v=6468d887a7',
-  'assets/amp_heads/marshall_plexi_purple_head.webp?v=6468d887a7',
-  'assets/amp_heads/mesa_rectifier_revc_head.webp?v=6468d887a7',
-  'assets/amp_heads/orange_or100_head.webp?v=6468d887a7',
-  'assets/amp_heads/tworock_classic_head.webp?v=6468d887a7',
-  'assets/amp_heads/tworock_sss_head.webp?v=6468d887a7',
-  'assets/amp_heads/tworock_ts1_head.webp?v=6468d887a7',
-  'assets/amp_heads/tworock_trad_clean_head.webp?v=6468d887a7',
-  'assets/cabs/cab_boutique_weave.webp?v=6468d887a7',
-  'assets/cabs/cab_fender_silver.webp?v=6468d887a7',
-  'assets/cabs/cab_highgain_4x12.webp?v=6468d887a7',
-  'assets/cabs/cab_marshall_4x12.webp?v=6468d887a7',
-  'assets/cabs/cab_orange_ppc412.webp?v=6468d887a7',
-  'assets/hw/cable_plug_left.webp?v=6468d887a7',
-  'assets/hw/cable_plug_right.webp?v=6468d887a7',
-  'assets/hw/fader_cap.webp?v=6468d887a7',
-  'assets/hw/footswitch_3pdt.webp?v=6468d887a7',
-  'assets/hw/jack_socket.webp?v=6468d887a7',
-  'assets/hw/jewel_amber.webp?v=6468d887a7',
-  'assets/hw/jewel_blue.webp?v=6468d887a7',
-  'assets/hw/jewel_red.webp?v=6468d887a7',
-  'assets/hw/jumper_patch_loop.webp?v=6468d887a7',
-  'assets/hw/led_amber_off.webp?v=6468d887a7',
-  'assets/hw/led_amber_on.webp?v=6468d887a7',
-  'assets/hw/led_green_off.webp?v=6468d887a7',
-  'assets/hw/led_green_on.webp?v=6468d887a7',
-  'assets/hw/led_red_off.webp?v=6468d887a7',
-  'assets/hw/led_red_on.webp?v=6468d887a7',
-  'assets/hw/mics/mic_dyn_57.webp?v=6468d887a7',
-  'assets/hw/mics/mic_rib_160.webp?v=6468d887a7',
-  'assets/hw/rocker_amber_off.webp?v=6468d887a7',
-  'assets/hw/rocker_amber_on.webp?v=6468d887a7',
-  'assets/hw/rocker_black_off.webp?v=6468d887a7',
-  'assets/hw/rocker_black_on.webp?v=6468d887a7',
-  'assets/hw/rocker_red_off.webp?v=6468d887a7',
-  'assets/hw/rocker_red_on.webp?v=6468d887a7',
-  'assets/hw/toggle_down.webp?v=6468d887a7',
-  'assets/hw/toggle_up.webp?v=6468d887a7',
-  'assets/hw/vh4_btn_amber.webp?v=6468d887a7',
-  'assets/hw/vh4_btn_blue.webp?v=6468d887a7',
-  'assets/hw/vh4_btn_green.webp?v=6468d887a7',
-  'assets/hw/vh4_btn_off.webp?v=6468d887a7',
-  'assets/hw/vh4_btn_red.webp?v=6468d887a7',
-  'assets/knobs/chicken_black.webp?v=6468d887a7',
-  'assets/knobs/chicken_cream.webp?v=6468d887a7',
-  'assets/knobs/diezel_pointer.webp?v=6468d887a7',
-  'assets/knobs/fender_black_radio.webp?v=6468d887a7',
-  'assets/knobs/fender_skirted.webp?v=6468d887a7',
-  'assets/knobs/fender_ss22_ivory.webp?v=6468d887a7',
-  'assets/knobs/ivory_radio.webp?v=6468d887a7',
-  'assets/knobs/knurled_chrome.webp?v=6468d887a7',
-  'assets/knobs/marshall_gold.webp?v=6468d887a7',
-  'assets/knobs/marshall_silver.webp?v=6468d887a7',
-  'assets/knobs/matchless_cream.webp?v=6468d887a7',
-  'assets/knobs/mesa_chrome_dome.webp?v=6468d887a7',
-  'assets/knobs/orange_rv_black.webp?v=6468d887a7',
-  'assets/knobs/soldano_fluted.webp?v=6468d887a7',
-  'assets/knobs/tworock_silver.webp?v=6468d887a7',
-  'assets/stages/eq_rack_scene.webp?v=6468d887a7',
-  'assets/stages/fx_rack_bay_scene.webp?v=6468d887a7',
-  'assets/stages/pedalboard_wired_scene.webp?v=6468d887a7',
+  'assets/amps/diezel_vh4.webp?v=4c7ab72e63',
+  'assets/amps/evh_5150iii_stealth.webp?v=4c7ab72e63',
+  'assets/amps/fender_deluxe.webp?v=4c7ab72e63',
+  'assets/amps/fender_supersonic.webp?v=4c7ab72e63',
+  'assets/amps/marshall_jcm800.webp?v=4c7ab72e63',
+  'assets/amps/marshall_jmp.webp?v=4c7ab72e63',
+  'assets/amps/marshall_jtm100.webp?v=4c7ab72e63',
+  'assets/amps/marshall_plexi_purple.webp?v=4c7ab72e63',
+  'assets/amps/matchless_ac30.webp?v=4c7ab72e63',
+  'assets/amps/mesa_rectifier_revc.webp?v=4c7ab72e63',
+  'assets/amps/morgan_ac20.webp?v=4c7ab72e63',
+  'assets/amps/orange_or100.webp?v=4c7ab72e63',
+  'assets/amps/peavey_5150.webp?v=4c7ab72e63',
+  'assets/amps/prs_mt15.webp?v=4c7ab72e63',
+  'assets/amps/soldano_slo100.webp?v=4c7ab72e63',
+  'assets/amps/tworock_classic.webp?v=4c7ab72e63',
+  'assets/amps/tworock_sss.webp?v=4c7ab72e63',
+  'assets/amps/tworock_ts1.webp?v=4c7ab72e63',
+  'assets/amps/tworock_trad_clean.webp?v=4c7ab72e63',
+  'assets/amp_heads/marshall_jcm800_head.webp?v=4c7ab72e63',
+  'assets/amp_heads/marshall_jtm100_head.webp?v=4c7ab72e63',
+  'assets/amp_heads/marshall_plexi_purple_head.webp?v=4c7ab72e63',
+  'assets/amp_heads/mesa_rectifier_revc_head.webp?v=4c7ab72e63',
+  'assets/amp_heads/orange_or100_head.webp?v=4c7ab72e63',
+  'assets/amp_heads/tworock_classic_head.webp?v=4c7ab72e63',
+  'assets/amp_heads/tworock_sss_head.webp?v=4c7ab72e63',
+  'assets/amp_heads/tworock_ts1_head.webp?v=4c7ab72e63',
+  'assets/amp_heads/tworock_trad_clean_head.webp?v=4c7ab72e63',
+  'assets/cabs/cab_boutique_weave.webp?v=4c7ab72e63',
+  'assets/cabs/cab_fender_silver.webp?v=4c7ab72e63',
+  'assets/cabs/cab_highgain_4x12.webp?v=4c7ab72e63',
+  'assets/cabs/cab_marshall_4x12.webp?v=4c7ab72e63',
+  'assets/cabs/cab_orange_ppc412.webp?v=4c7ab72e63',
+  'assets/hw/cable_plug_left.webp?v=4c7ab72e63',
+  'assets/hw/cable_plug_right.webp?v=4c7ab72e63',
+  'assets/hw/fader_cap.webp?v=4c7ab72e63',
+  'assets/hw/footswitch_3pdt.webp?v=4c7ab72e63',
+  'assets/hw/jack_socket.webp?v=4c7ab72e63',
+  'assets/hw/jewel_amber.webp?v=4c7ab72e63',
+  'assets/hw/jewel_blue.webp?v=4c7ab72e63',
+  'assets/hw/jewel_red.webp?v=4c7ab72e63',
+  'assets/hw/jumper_patch_loop.webp?v=4c7ab72e63',
+  'assets/hw/led_amber_off.webp?v=4c7ab72e63',
+  'assets/hw/led_amber_on.webp?v=4c7ab72e63',
+  'assets/hw/led_green_off.webp?v=4c7ab72e63',
+  'assets/hw/led_green_on.webp?v=4c7ab72e63',
+  'assets/hw/led_red_off.webp?v=4c7ab72e63',
+  'assets/hw/led_red_on.webp?v=4c7ab72e63',
+  'assets/hw/mics/mic_dyn_57.webp?v=4c7ab72e63',
+  'assets/hw/mics/mic_rib_160.webp?v=4c7ab72e63',
+  'assets/hw/rocker_amber_off.webp?v=4c7ab72e63',
+  'assets/hw/rocker_amber_on.webp?v=4c7ab72e63',
+  'assets/hw/rocker_black_off.webp?v=4c7ab72e63',
+  'assets/hw/rocker_black_on.webp?v=4c7ab72e63',
+  'assets/hw/rocker_red_off.webp?v=4c7ab72e63',
+  'assets/hw/rocker_red_on.webp?v=4c7ab72e63',
+  'assets/hw/toggle_down.webp?v=4c7ab72e63',
+  'assets/hw/toggle_up.webp?v=4c7ab72e63',
+  'assets/hw/vh4_btn_amber.webp?v=4c7ab72e63',
+  'assets/hw/vh4_btn_blue.webp?v=4c7ab72e63',
+  'assets/hw/vh4_btn_green.webp?v=4c7ab72e63',
+  'assets/hw/vh4_btn_off.webp?v=4c7ab72e63',
+  'assets/hw/vh4_btn_red.webp?v=4c7ab72e63',
+  'assets/knobs/chicken_black.webp?v=4c7ab72e63',
+  'assets/knobs/chicken_cream.webp?v=4c7ab72e63',
+  'assets/knobs/diezel_pointer.webp?v=4c7ab72e63',
+  'assets/knobs/fender_black_radio.webp?v=4c7ab72e63',
+  'assets/knobs/fender_skirted.webp?v=4c7ab72e63',
+  'assets/knobs/fender_ss22_ivory.webp?v=4c7ab72e63',
+  'assets/knobs/ivory_radio.webp?v=4c7ab72e63',
+  'assets/knobs/knurled_chrome.webp?v=4c7ab72e63',
+  'assets/knobs/marshall_gold.webp?v=4c7ab72e63',
+  'assets/knobs/marshall_silver.webp?v=4c7ab72e63',
+  'assets/knobs/matchless_cream.webp?v=4c7ab72e63',
+  'assets/knobs/mesa_chrome_dome.webp?v=4c7ab72e63',
+  'assets/knobs/orange_rv_black.webp?v=4c7ab72e63',
+  'assets/knobs/soldano_fluted.webp?v=4c7ab72e63',
+  'assets/knobs/tworock_silver.webp?v=4c7ab72e63',
+  'assets/stages/eq_rack_scene.webp?v=4c7ab72e63',
+  'assets/stages/fx_rack_bay_scene.webp?v=4c7ab72e63',
+  'assets/stages/pedalboard_wired_scene.webp?v=4c7ab72e63',
 ];
 
 let audioCtx = null;
@@ -690,7 +715,7 @@ async function fetchBinaryCached(fetchUrl) {
   if (fetchedBytesCache.has(fetchUrl)) {
     return fetchedBytesCache.get(fetchUrl);
   }
-  const res = await fetch(fetchUrl + (fetchUrl.includes('?') ? '&' : '?') + 'v=6468d887a7');
+  const res = await fetch(fetchUrl + (fetchUrl.includes('?') ? '&' : '?') + 'v=4c7ab72e63');
   if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${fetchUrl}`);
   const bytes = new Uint8Array(await res.arrayBuffer());
   fetchedBytesCache.set(fetchUrl, bytes);
@@ -699,7 +724,7 @@ async function fetchBinaryCached(fetchUrl) {
 
 function getWasmBinaryPromise() {
   if (!wasmBinaryPromise) {
-    wasmBinaryPromise = fetch('wasm/valveforge_dsp.wasm?v=6468d887a7').then(async (res) => {
+    wasmBinaryPromise = fetch('wasm/valveforge_dsp.wasm?v=4c7ab72e63').then(async (res) => {
       if (!res.ok) throw new Error(`Failed to fetch wasm/valveforge_dsp.wasm (${res.status})`);
       return res.arrayBuffer();
     });
@@ -709,7 +734,7 @@ function getWasmBinaryPromise() {
 
 function getWorkletScriptPromise() {
   if (!workletScriptPromise) {
-    workletScriptPromise = fetch('wasm/valveforge-worklet.js?v=6468d887a7').then(async (res) => {
+    workletScriptPromise = fetch('wasm/valveforge-worklet.js?v=4c7ab72e63').then(async (res) => {
       if (!res.ok) throw new Error(`Failed to fetch wasm/valveforge-worklet.js (${res.status})`);
       return res.text();
     });
@@ -924,8 +949,8 @@ function applyMirrorPreset(presetId) {
 async function initCatalogIfNeeded() {
   if (state.initialized) return;
   const [manifestRes, presetsRes] = await Promise.all([
-    fetch('dsp-assets/models/manifest.json?v=6468d887a7'),
-    fetch('dsp-assets/presets/factory_presets.json?v=6468d887a7'),
+    fetch('dsp-assets/models/manifest.json?v=4c7ab72e63'),
+    fetch('dsp-assets/presets/factory_presets.json?v=4c7ab72e63'),
   ]);
   const manifest = manifestRes.ok ? await manifestRes.json() : { models: [], irs: [] };
   const presetsJson = presetsRes.ok ? await presetsRes.json() : { presets: [] };
@@ -1005,6 +1030,7 @@ async function ensureVfsFile(vfsPath, fetchUrl) {
     if (m?.fetchUrl) bytes = await fetchBinaryCached(m.fetchUrl);
     else if (ir?.fetchUrl) bytes = await fetchBinaryCached(ir.fetchUrl);
     else if (vfsPath === '/assets/audio/di-guitar.wav') bytes = await fetchBinaryCached('dsp-assets/audio/di-guitar.wav');
+    else if (vfsPath.startsWith('/assets/')) bytes = await fetchBinaryCached('dsp-assets' + vfsPath.slice('/assets'.length));
   }
   if (!bytes) throw new Error(`Missing binary data for VFS path: ${vfsPath}`);
   await sendWorkletCmd('writeFile', { path: vfsPath, data: bytes });
@@ -1683,6 +1709,17 @@ export async function wasmRpc(method, args = {}) {
       return { ok: true };
     }
 
+    case 'setParamsBatch': {
+      const patch = (args && typeof args.params === 'object' && args.params) ? args.params : {};
+      for (const [k, v] of Object.entries(patch)) {
+        state.params[k] = Number(v);
+      }
+      if (workletNode && ioState.workletReady) {
+        workletNode.port.postMessage({ type: 'setParamsBatch', params: patch });
+      }
+      return { ok: true, telemetry: { ...state.telemetry } };
+    }
+
     case 'setParam': {
       const id = String(args.id || '');
       const val = Number(args.value);
@@ -1690,7 +1727,7 @@ export async function wasmRpc(method, args = {}) {
       if (workletNode && ioState.workletReady) {
         workletNode.port.postMessage({ type: 'setParam', paramId: id, value: val });
       }
-      if (id.startsWith('vh4') && state.effectiveSkin === 'diezel_vh4') {
+      if (id.startsWith('vh4') && state.effectiveSkin === 'diezel_vh4' && lastMirroredVh4Idx !== -2) {
         const cap = resolveVh4CaptureJs(state.params, lastMirroredVh4Idx);
         if (cap) {
           lastMirroredVh4Idx = cap.index;
@@ -1710,7 +1747,7 @@ export async function wasmRpc(method, args = {}) {
           }
         }
       }
-      if (id.startsWith('mtch') && state.effectiveSkin === 'matchless_ac30') {
+      if (id.startsWith('mtch') && state.effectiveSkin === 'matchless_ac30' && lastMirroredMtchIdx !== -2) {
         const cap = resolveMtchCaptureJs(state.params, lastMirroredMtchIdx);
         if (cap) {
           lastMirroredMtchIdx = cap.index;
@@ -1730,7 +1767,7 @@ export async function wasmRpc(method, args = {}) {
           }
         }
       }
-      if (id.startsWith('slo') && state.effectiveSkin === 'soldano_slo100') {
+      if (id.startsWith('slo') && state.effectiveSkin === 'soldano_slo100' && lastMirroredSloIdx !== -2) {
         const cap = resolveSloCaptureJs(state.params, lastMirroredSloIdx);
         if (cap) {
           lastMirroredSloIdx = cap.index;
@@ -1750,7 +1787,7 @@ export async function wasmRpc(method, args = {}) {
           }
         }
       }
-      if (id.startsWith('fndr') && state.effectiveSkin === 'fender_supersonic') {
+      if (id.startsWith('fndr') && state.effectiveSkin === 'fender_supersonic' && lastMirroredFndrIdx !== -2) {
         const cap = resolveFndrCaptureJs(state.params, lastMirroredFndrIdx);
         if (cap) {
           lastMirroredFndrIdx = cap.index;
@@ -1770,7 +1807,7 @@ export async function wasmRpc(method, args = {}) {
           }
         }
       }
-      if (id.startsWith('morg') && state.effectiveSkin === 'morgan_ac20') {
+      if (id.startsWith('morg') && state.effectiveSkin === 'morgan_ac20' && lastMirroredMorgIdx !== -2) {
         const cap = resolveMorgCaptureJs(state.params, lastMirroredMorgIdx);
         if (cap) {
           lastMirroredMorgIdx = cap.index;
@@ -1790,7 +1827,7 @@ export async function wasmRpc(method, args = {}) {
           }
         }
       }
-      if (id.startsWith('prs') && state.effectiveSkin === 'prs_mt15') {
+      if (id.startsWith('prs') && state.effectiveSkin === 'prs_mt15' && lastMirroredPrsIdx !== -2) {
         const cap = resolvePrsCaptureJs(state.params, lastMirroredPrsIdx);
         if (cap) {
           lastMirroredPrsIdx = cap.index;
@@ -1810,7 +1847,7 @@ export async function wasmRpc(method, args = {}) {
           }
         }
       }
-      if (id.startsWith('pv') && state.effectiveSkin === 'peavey_5150') {
+      if (id.startsWith('pv') && state.effectiveSkin === 'peavey_5150' && lastMirroredPv5150Idx !== -2) {
         const cap = resolvePv5150CaptureJs(state.params, lastMirroredPv5150Idx);
         if (cap) {
           lastMirroredPv5150Idx = cap.index;
@@ -1830,7 +1867,7 @@ export async function wasmRpc(method, args = {}) {
           }
         }
       }
-      if (id.startsWith('evh') && state.effectiveSkin === 'evh_5150iii_stealth') {
+      if (id.startsWith('evh') && state.effectiveSkin === 'evh_5150iii_stealth' && lastMirroredEv5153Idx !== -2) {
         const cap = resolveEv5153CaptureJs(state.params, lastMirroredEv5153Idx);
         if (cap) {
           lastMirroredEv5153Idx = cap.index;
@@ -1850,7 +1887,7 @@ export async function wasmRpc(method, args = {}) {
           }
         }
       }
-      if (id.startsWith('trCrs') && state.effectiveSkin === 'tworock_classic') {
+      if (id.startsWith('trCrs') && state.effectiveSkin === 'tworock_classic' && lastMirroredTrCrsIdx !== -2) {
         const cap = resolveTrCrsCaptureJs(state.params, lastMirroredTrCrsIdx);
         if (cap) {
           lastMirroredTrCrsIdx = cap.index;
@@ -1859,7 +1896,7 @@ export async function wasmRpc(method, args = {}) {
           if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/trcrs/${cap.file}`, `dsp-assets/models/trcrs/${cap.file}`).catch(() => {});
         }
       }
-      if (id.startsWith('trSxs') && state.effectiveSkin === 'tworock_sss') {
+      if (id.startsWith('trSxs') && state.effectiveSkin === 'tworock_sss' && lastMirroredTrSxsIdx !== -2) {
         const cap = resolveTrSxsCaptureJs(state.params, lastMirroredTrSxsIdx);
         if (cap) {
           lastMirroredTrSxsIdx = cap.index;
@@ -1868,7 +1905,7 @@ export async function wasmRpc(method, args = {}) {
           if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/trsxs/${cap.file}`, `dsp-assets/models/trsxs/${cap.file}`).catch(() => {});
         }
       }
-      if (id.startsWith('trTs1') && state.effectiveSkin === 'tworock_ts1') {
+      if (id.startsWith('trTs1') && state.effectiveSkin === 'tworock_ts1' && lastMirroredTrOd50Idx !== -2) {
         const cap = resolveTrOd50CaptureJs(state.params, lastMirroredTrOd50Idx);
         if (cap) {
           lastMirroredTrOd50Idx = cap.index;
@@ -1877,7 +1914,7 @@ export async function wasmRpc(method, args = {}) {
           if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/trod50/${cap.file}`, `dsp-assets/models/trod50/${cap.file}`).catch(() => {});
         }
       }
-      if (id.startsWith('trTcl') && state.effectiveSkin === 'tworock_trad_clean') {
+      if (id.startsWith('trTcl') && state.effectiveSkin === 'tworock_trad_clean' && lastMirroredTrTclIdx !== -2) {
         const cap = resolveTrTclCaptureJs(state.params, lastMirroredTrTclIdx);
         if (cap) {
           lastMirroredTrTclIdx = cap.index;
@@ -1886,7 +1923,7 @@ export async function wasmRpc(method, args = {}) {
           if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/trtcl/${cap.file}`, `dsp-assets/models/trtcl/${cap.file}`).catch(() => {});
         }
       }
-      if (id.startsWith('mesa') && state.effectiveSkin === 'mesa_rectifier_revc') {
+      if (id.startsWith('mesa') && state.effectiveSkin === 'mesa_rectifier_revc' && lastMirroredMesaIdx !== -2) {
         const cap = resolveMesaCaptureJs(state.params, lastMirroredMesaIdx);
         if (cap) {
           lastMirroredMesaIdx = cap.index;
@@ -1895,7 +1932,7 @@ export async function wasmRpc(method, args = {}) {
           if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/mesdrec/${cap.file}`, `dsp-assets/models/mesdrec/${cap.file}`).catch(() => {});
         }
       }
-      if (id.startsWith('orng') && state.effectiveSkin === 'orange_or100') {
+      if (id.startsWith('orng') && state.effectiveSkin === 'orange_or100' && lastMirroredOrngIdx !== -2) {
         const cap = resolveOrngCaptureJs(state.params, lastMirroredOrngIdx);
         if (cap) {
           lastMirroredOrngIdx = cap.index;
@@ -1904,7 +1941,7 @@ export async function wasmRpc(method, args = {}) {
           if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/orngrv/${cap.file}`, `dsp-assets/models/orngrv/${cap.file}`).catch(() => {});
         }
       }
-      if (id.startsWith('jtm') && state.effectiveSkin === 'marshall_jtm100') {
+      if (id.startsWith('jtm') && state.effectiveSkin === 'marshall_jtm100' && lastMirroredMrshJt100Idx !== -2) {
         const cap = resolveMrshJt100CaptureJs(state.params, lastMirroredMrshJt100Idx);
         if (cap) {
           lastMirroredMrshJt100Idx = cap.index;
@@ -1913,7 +1950,7 @@ export async function wasmRpc(method, args = {}) {
           if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/mrshjt100/${cap.file}`, `dsp-assets/models/mrshjt100/${cap.file}`).catch(() => {});
         }
       }
-      if (id.startsWith('plexi') && state.effectiveSkin === 'marshall_plexi_purple') {
+      if (id.startsWith('plexi') && state.effectiveSkin === 'marshall_plexi_purple' && lastMirroredMrshPlexiIdx !== -2) {
         const cap = resolveMrshPlexiCaptureJs(state.params, lastMirroredMrshPlexiIdx);
         if (cap) {
           lastMirroredMrshPlexiIdx = cap.index;
@@ -1922,7 +1959,7 @@ export async function wasmRpc(method, args = {}) {
           if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/mrshplexi/${cap.file}`, `dsp-assets/models/mrshplexi/${cap.file}`).catch(() => {});
         }
       }
-      if (id.startsWith('jcm') && state.effectiveSkin === 'marshall_jcm800') {
+      if (id.startsWith('jcm') && state.effectiveSkin === 'marshall_jcm800' && lastMirroredMrshJc800Idx !== -2) {
         const cap = resolveMrshJc800CaptureJs(state.params, lastMirroredMrshJc800Idx);
         if (cap) {
           lastMirroredMrshJc800Idx = cap.index;
@@ -2196,15 +2233,25 @@ export async function wasmRpc(method, args = {}) {
     case 'loadModel': {
       const slot = args.slot || 'ampA';
       const rawPath = String(args.path || '');
-      const m = findModel(rawPath);
-      const targetPath = m ? m.fullPath : rawPath;
+      const matHit = findMatrixCaptureByPath(rawPath);
+      const m = matHit ? null : findModel(rawPath);
+      const targetPath = matHit ? matHit.fullPath : (m ? m.fullPath : rawPath);
+      const fetchUrl = matHit ? ('dsp-assets' + matHit.fullPath.slice('/assets'.length)) : m?.fetchUrl;
+
+      if (slot === 'ampA') {
+        if (matHit) {
+          setMirroredIdxForSkin(matHit.skin, matHit.capture.index);
+        } else if (m) {
+          setMirroredIdxForSkin(state.effectiveSkin, -2);
+        }
+      }
 
       if (workletInitPromise && !ioState.workletReady) {
         await workletInitPromise.catch(() => {});
       }
 
       if (workletNode && ioState.workletReady) {
-        if (targetPath) await ensureVfsFile(targetPath, m?.fetchUrl);
+        if (targetPath) await ensureVfsFile(targetPath, fetchUrl);
         if (slot === 'pedal') {
           const res = await sendWorkletCmd('loadPedalModel', { path: targetPath });
           if (res.telemetry) emitTelemetry(res.telemetry);
@@ -2214,11 +2261,48 @@ export async function wasmRpc(method, args = {}) {
           slot: slot === 'ampB' ? 1 : 0,
           path: targetPath,
         });
-        if (res.telemetry) emitTelemetry(res.telemetry);
+        if (res.telemetry) {
+          const merged = { ...res.telemetry };
+          const key = slot === 'ampB' ? 'ampB' : 'ampA';
+          if (matHit && merged[key]) {
+            merged[key] = {
+              ...merged[key],
+              loaded: true,
+              path: targetPath,
+              name: matHit.displayName,
+              architecture: matHit.bank.architecture,
+              slimmable: matHit.bank.slimmable,
+              a2Full: (state.params.ampAA2Full ?? 1) >= 0.5,
+              skinHint: matHit.skin,
+            };
+          } else if (m && merged[key]) {
+            merged[key] = {
+              ...merged[key],
+              loaded: true,
+              path: targetPath,
+              name: m.name,
+              architecture: m.architecture,
+            };
+          }
+          emitTelemetry(merged);
+        }
         return { ok: res.ok, error: res.error || '', telemetry: { ...state.telemetry } };
       }
 
-      if (m) {
+      if (matHit) {
+        const key = slot === 'pedal' ? 'pedal' : (slot === 'ampB' ? 'ampB' : 'ampA');
+        state.telemetry[key] = {
+          ...state.telemetry[key],
+          loaded: true,
+          path: targetPath,
+          name: matHit.displayName,
+          architecture: matHit.bank.architecture,
+          slimmable: matHit.bank.slimmable,
+          a2Full: (state.params.ampAA2Full ?? 1) >= 0.5,
+          skinHint: matHit.skin,
+        };
+        emitTelemetry(state.telemetry);
+      } else if (m) {
         const key = slot === 'pedal' ? 'pedal' : (slot === 'ampB' ? 'ampB' : 'ampA');
         state.telemetry[key] = { ...state.telemetry[key], loaded: true, path: targetPath, name: m.name, architecture: m.architecture };
         emitTelemetry(state.telemetry);

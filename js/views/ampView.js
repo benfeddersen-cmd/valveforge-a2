@@ -2,27 +2,27 @@
 // opposite-side switches/jewel matching 12/12 real reference photos, Orange bay grid alignment,
 // custom zoomed dynamic faceplates, mounted hex jack sockets, flush Switchcraft plug, and 11-column bar.
 
-import { ARCHETYPE_ORDER, SKIN_CONFIGS, ALL_CUSTOM_PLATE_CLASSES, getOrangeGlyph } from './ampSkinLayouts.js?v=6468d887a7';
-import { renderVh4Faceplate } from './vh4Faceplate.js?v=6468d887a7';
-import { renderMtchFaceplate } from './mtchFaceplate.js?v=6468d887a7';
-import { renderSloFaceplate } from './sloFaceplate.js?v=6468d887a7';
-import { renderFndrFaceplate } from './fndrFaceplate.js?v=6468d887a7';
-import { renderMorgFaceplate } from './morgFaceplate.js?v=6468d887a7';
-import { renderPrsFaceplate } from './prsFaceplate.js?v=6468d887a7';
-import { renderPv5150Faceplate } from './pv5150Faceplate.js?v=6468d887a7';
-import { renderEvhFaceplate } from './evhFaceplate.js?v=6468d887a7';
-import { renderTrCrsFaceplate } from './trCrsFaceplate.js?v=6468d887a7';
-import { renderTrSxsFaceplate } from './trSxsFaceplate.js?v=6468d887a7';
-import { renderTrTs1Faceplate } from './trTs1Faceplate.js?v=6468d887a7';
-import { renderTrTclFaceplate } from './trTclFaceplate.js?v=6468d887a7';
-import { renderMesaFaceplate } from './mesaFaceplate.js?v=6468d887a7';
-import { renderOrngFaceplate } from './orngFaceplate.js?v=6468d887a7';
-import { renderJtm100Faceplate } from './jtm100Faceplate.js?v=6468d887a7';
-import { renderPlexiPurpleFaceplate } from './plexiPurpleFaceplate.js?v=6468d887a7';
-import { renderJcm800Faceplate } from './jcm800Faceplate.js?v=6468d887a7';
+import { ARCHETYPE_ORDER, SKIN_CONFIGS, ALL_CUSTOM_PLATE_CLASSES, getOrangeGlyph } from './ampSkinLayouts.js?v=4c7ab72e63';
+import { renderVh4Faceplate } from './vh4Faceplate.js?v=4c7ab72e63';
+import { renderMtchFaceplate } from './mtchFaceplate.js?v=4c7ab72e63';
+import { renderSloFaceplate } from './sloFaceplate.js?v=4c7ab72e63';
+import { renderFndrFaceplate } from './fndrFaceplate.js?v=4c7ab72e63';
+import { renderMorgFaceplate } from './morgFaceplate.js?v=4c7ab72e63';
+import { renderPrsFaceplate } from './prsFaceplate.js?v=4c7ab72e63';
+import { renderPv5150Faceplate } from './pv5150Faceplate.js?v=4c7ab72e63';
+import { renderEvhFaceplate } from './evhFaceplate.js?v=4c7ab72e63';
+import { renderTrCrsFaceplate } from './trCrsFaceplate.js?v=4c7ab72e63';
+import { renderTrSxsFaceplate } from './trSxsFaceplate.js?v=4c7ab72e63';
+import { renderTrTs1Faceplate } from './trTs1Faceplate.js?v=4c7ab72e63';
+import { renderTrTclFaceplate } from './trTclFaceplate.js?v=4c7ab72e63';
+import { renderMesaFaceplate } from './mesaFaceplate.js?v=4c7ab72e63';
+import { renderOrngFaceplate } from './orngFaceplate.js?v=4c7ab72e63';
+import { renderJtm100Faceplate } from './jtm100Faceplate.js?v=4c7ab72e63';
+import { renderPlexiPurpleFaceplate } from './plexiPurpleFaceplate.js?v=4c7ab72e63';
+import { renderJcm800Faceplate } from './jcm800Faceplate.js?v=4c7ab72e63';
+import { SKIN_CAPTURE_BANKS, findMatrixCaptureByPath, getCaptureDropdownGroups } from '../ampCaptureCatalog.js?v=4c7ab72e63';
 
 export function buildAmpView(root, ctx) {
-  let editingSlot = 'A'; // 'A' or 'B'
   let activeRenderedSkin = '';
   let last5150ModelId = 'peavey-5150';
   let lastTwoRockModelId = 'tworock-classic-reverb';
@@ -47,17 +47,15 @@ export function buildAmpView(root, ctx) {
 
   root.innerHTML = `
     <div class="amp-stage-canvas" id="amp-stage-canvas">
-      <img id="amp-hero-img" class="amp-hero-img" src="assets/amps/morgan_ac20.webp?v=6468d887a7" alt="Studio Amplifier Head" />
+      <img id="amp-hero-img" class="amp-hero-img" src="assets/amps/morgan_ac20.webp?v=4c7ab72e63" alt="Studio Amplifier Head" />
 
-      <!-- Calm Borderless Top HUD (Dual Chain A/B, Optional Variant Switchers, OS & Output Calibration) -->
+      <!-- Calm Borderless Top HUD (Direct NAM Capture Dropdown, Optional Variant Switchers, OS & Output Calibration) -->
       <div class="amp-stage-hud">
-        <div class="amp-hud-pill">
-          <button id="btn-edit-amp-a" class="hud-slot-btn active" type="button">AMP A</button>
-          <button id="btn-edit-amp-b" class="hud-slot-btn" type="button">AMP B</button>
-          <button id="btn-amp-capture-plate" class="hud-capture-btn" type="button" title="Browse or load .NAM capture">
-            <span id="amp-capture-name">Morgan AC20 Deluxe</span>
-            <span id="amp-capture-meta" class="hud-capture-sub">A2-FULL</span>
-          </button>
+        <div class="amp-hud-pill amp-capture-dropdown-pill">
+          <div class="hud-nam-select-wrap">
+            <select id="sel-amp-nam-capture" class="hud-nam-select" aria-label="Select NAM Capture Model"></select>
+          </div>
+          <span id="amp-capture-meta" class="hud-capture-sub">NAM A2 · FULL</span>
         </div>
 
         <div class="amp-hud-pill amp-hud-variant-pill" id="marshall-variant-pill" hidden role="group" aria-label="Marshall Amplifier Model Selector">
@@ -246,7 +244,7 @@ export function buildAmpView(root, ctx) {
 
       <!-- Plugged-In 1/4" Guitar Input Cable (Seated dead-center onto active jack socket) -->
       <div class="amp-cable-overlay" id="amp-cable-overlay" aria-hidden="true">
-        <img src="assets/hw/cable_plug_right.webp?v=6468d887a7" alt="" draggable="false" />
+        <img src="assets/hw/cable_plug_right.webp?v=4c7ab72e63" alt="" draggable="false" />
       </div>
 
       <!-- Bottom 11-Column Symmetrical Architectural Selector Bar (Orange OR 100/30 & 5150/III consolidated) -->
@@ -354,8 +352,12 @@ export function buildAmpView(root, ctx) {
   const btnFndrVoicing = root.querySelector('#btn-fndr-hud-voicing');
   const selOs = root.querySelector('#sel-amp-oversampling');
   const selOut = root.querySelector('#sel-amp-outmode');
-  const btnA = root.querySelector('#btn-edit-amp-a');
-  const btnB = root.querySelector('#btn-edit-amp-b');
+  const selCapture = root.querySelector('#sel-amp-nam-capture');
+  const captureMetaEl = root.querySelector('#amp-capture-meta');
+
+  let lastDropdownSignature = '';
+  let lastSelectedCaptureValue = '';
+  let captureOptionByValue = new Map();
 
   // Keep all faceplate hardware, typography, jacks, and selector tiles strictly locked to 16:9 stage pixel width
   const updateStageScale = () => {
@@ -374,25 +376,19 @@ export function buildAmpView(root, ctx) {
   selOut.innerHTML = '<option value="0">Norm (-18)</option><option value="1">Cal (dBu)</option><option value="2">Raw</option>';
 
   const syncSelectsFromState = () => {
-    const osKey = editingSlot === 'B' ? 'ampBOversampling' : 'ampAOversampling';
-    const outKey = editingSlot === 'B' ? 'ampBOutputMode' : 'ampAOutputMode';
-    selOs.value = String(Math.round(ctx.state.params[osKey] || 0));
-    selOut.value = String(Math.round(ctx.state.params[outKey] || 0));
+    selOs.value = String(Math.round(ctx.state.params.ampAOversampling || 0));
+    selOut.value = String(Math.round(ctx.state.params.ampAOutputMode || 0));
   };
 
   selOs.addEventListener('change', () => {
-    const osKey = editingSlot === 'B' ? 'ampBOversampling' : 'ampAOversampling';
-    ctx.setParam(osKey, Number(selOs.value));
+    ctx.setParam('ampAOversampling', Number(selOs.value));
   });
   selOut.addEventListener('change', () => {
-    const outKey = editingSlot === 'B' ? 'ampBOutputMode' : 'ampAOutputMode';
-    ctx.setParam(outKey, Number(selOut.value));
+    ctx.setParam('ampAOutputMode', Number(selOut.value));
   });
 
   k.registerCustom('ampAOversampling', () => syncSelectsFromState());
-  k.registerCustom('ampBOversampling', () => syncSelectsFromState());
   k.registerCustom('ampAOutputMode', () => syncSelectsFromState());
-  k.registerCustom('ampBOutputMode', () => syncSelectsFromState());
 
   function syncMatchlessHud() {
     const p = ctx.state.params;
@@ -601,8 +597,6 @@ export function buildAmpView(root, ctx) {
 
   function resolveActiveSkin(tel) {
     if (!tel) return 'morgan_ac20';
-    const slotTel = editingSlot === 'B' ? tel.ampB : tel.ampA;
-    if (editingSlot === 'B' && slotTel?.skinHint) return slotTel.skinHint;
     const raw = tel.effectiveSkin || 'morgan_ac20';
     if (raw === 'orange_rockerverb' || raw === 'orange_or30') return 'orange_or100';
     if (raw === 'marshall_jmp') return 'marshall_plexi_purple';
@@ -632,7 +626,7 @@ export function buildAmpView(root, ctx) {
     ].includes(normalizedSkin));
     updateStageScale();
 
-    const prefix = editingSlot === 'B' ? 'ampB' : 'ampA';
+    const prefix = 'ampA';
     const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
     clearCustomHandles();
     plateOverlay.classList.remove(...ALL_CUSTOM_PLATE_CLASSES);
@@ -751,13 +745,13 @@ export function buildAmpView(root, ctx) {
 
     // Render mounted hex 1/4" jack socket at active input and optional secondary dual-input jack
     const jacksHtml = [
-      `<div class="amp-jack-socket" style="left:${cfg.cable.leftPct}%;top:${cfg.cable.topPct}%;"><img src="assets/hw/jack_socket.webp?v=6468d887a7" alt="" draggable="false" /></div>`,
+      `<div class="amp-jack-socket" style="left:${cfg.cable.leftPct}%;top:${cfg.cable.topPct}%;"><img src="assets/hw/jack_socket.webp?v=4c7ab72e63" alt="" draggable="false" /></div>`,
     ];
     if (cfg.cable.secondaryJackOffset) {
       const sx = (cfg.cable.leftPct + cfg.cable.secondaryJackOffset.dxPct).toFixed(2);
       const sy = (cfg.cable.topPct + cfg.cable.secondaryJackOffset.dyPct).toFixed(2);
       jacksHtml.push(
-        `<div class="amp-jack-socket" style="left:${sx}%;top:${sy}%;"><img src="assets/hw/jack_socket.webp?v=6468d887a7" alt="" draggable="false" /></div>`,
+        `<div class="amp-jack-socket" style="left:${sx}%;top:${sy}%;"><img src="assets/hw/jack_socket.webp?v=4c7ab72e63" alt="" draggable="false" /></div>`,
       );
     }
     jacksLayer.innerHTML = jacksHtml.join('');
@@ -765,7 +759,7 @@ export function buildAmpView(root, ctx) {
     // Lock unbranded Switchcraft circular cap dead-center onto active jack with full-length side-appropriate cable drape
     const cableImg = cableEl.querySelector('img');
     const cableSide = cfg.cable.side === 'left' ? 'left' : 'right';
-    const expectedCableSrc = `assets/hw/cable_plug_${cableSide}.webp?v=6468d887a7`;
+    const expectedCableSrc = `assets/hw/cable_plug_${cableSide}.webp?v=4c7ab72e63`;
     if (cableImg && !cableImg.getAttribute('src')?.endsWith(expectedCableSrc)) {
       cableImg.src = expectedCableSrc;
     }
@@ -878,14 +872,14 @@ export function buildAmpView(root, ctx) {
       if (panHost) {
         k.createSpriteKnob(panHost, {
           id: `${prefix}Pan`,
-          label: `PAN ${editingSlot}`,
+          label: 'PAN A',
           sprite: cfg.knobSprite,
           sizePx: Math.max(24, cfg.knobSizePx - 8),
           showTicks,
           tickColor: cfg.tickColor,
           min: -1,
           max: 1,
-          defaultVal: editingSlot === 'B' ? 0.75 : -0.75,
+          defaultVal: -0.75,
           step: 0.01,
           decimals: 2,
           labelColor: swInk,
@@ -897,21 +891,115 @@ export function buildAmpView(root, ctx) {
     k.applyAll(ctx.state.params);
   }
 
-  const switchSlot = (slot) => {
-    editingSlot = slot;
-    btnA.classList.toggle('active', slot === 'A');
-    btnB.classList.toggle('active', slot === 'B');
-    const nextSkin = ctx.state.telemetry ? resolveActiveSkin(ctx.state.telemetry) : (activeRenderedSkin || 'morgan_ac20');
-    renderFaceplateControls(nextSkin);
-    syncSelectsFromState();
-    if (ctx.state.telemetry) updateTelemetry(ctx.state.telemetry);
-  };
+  function syncAllActiveIndicatorsAndHud(skin) {
+    if (vh4Handle) vh4Handle.syncVh4Indicators();
+    else if (mtchHandle) { mtchHandle.syncMtchIndicators(); syncMatchlessHud(); }
+    else if (sloHandle) { sloHandle.syncSloIndicators(); syncSoldanoHud(); }
+    else if (fndrHandle) { fndrHandle.syncFndrIndicators(); syncSupersonicHud(); }
+    else if (morgHandle) { morgHandle.syncMorgIndicators(); syncMorganHud(); }
+    else if (prsHandle) { prsHandle.syncPrsIndicators(); syncPrsHud(); }
+    else if (pv5150Handle) { pv5150Handle.syncPv5150Indicators(); sync5150Hud(skin); }
+    else if (evhHandle) { evhHandle.syncEvhIndicators(); sync5150Hud(skin); }
+    else if (trCrsHandle) { trCrsHandle.syncTrCrsIndicators(); syncTwoRockHud(skin); }
+    else if (trSxsHandle) { trSxsHandle.syncTrSxsIndicators(); syncTwoRockHud(skin); }
+    else if (trTs1Handle) { trTs1Handle.syncTrTs1Indicators(); syncTwoRockHud(skin); }
+    else if (trTclHandle) { trTclHandle.syncTrTclIndicators(); syncTwoRockHud(skin); }
+    else if (mesaHandle) { mesaHandle.syncMesaIndicators(); syncMesaHud(); }
+    else if (orngHandle) { orngHandle.syncOrngIndicators(); syncOrngHud(); }
+    else if (jtm100Handle) { jtm100Handle.syncJtmIndicators(); syncMarshallHud(skin); }
+    else if (plexiHandle) { plexiHandle.syncPlexiIndicators(); syncMarshallHud(skin); }
+    else if (jcm800Handle) { jcm800Handle.syncJcmIndicators(); syncMarshallHud(skin); }
+  }
 
-  btnA.addEventListener('click', () => switchSlot('A'));
-  btnB.addEventListener('click', () => switchSlot('B'));
+  function syncCaptureDropdown(skin, tel) {
+    const model = tel?.ampA || null;
+    const models = ctx.state.models || [];
+    const curPath = String(model?.path || '').replace(/\\/g, '/');
+    const curBase = curPath.split('/').pop()?.toLowerCase() || '';
+    const groups = getCaptureDropdownGroups(skin, models, model);
+    const hasCustom = groups.some((g) => g.label === 'Custom Capture');
+    const sig = `${skin}|${models.length}|${hasCustom ? curPath : ''}`;
 
-  root.querySelector('#btn-amp-capture-plate').addEventListener('click', () => {
-    ctx.openVault(editingSlot === 'B' ? 'ampB' : 'ampA', 'local');
+    if (sig !== lastDropdownSignature) {
+      lastDropdownSignature = sig;
+      captureOptionByValue = new Map();
+      selCapture.innerHTML = '';
+      for (const grp of groups) {
+        const og = document.createElement('optgroup');
+        og.label = grp.label;
+        for (const opt of grp.options) {
+          const el = document.createElement('option');
+          el.value = opt.value;
+          el.textContent = opt.label;
+          og.appendChild(el);
+          captureOptionByValue.set(opt.value, opt);
+        }
+        selCapture.appendChild(og);
+      }
+    }
+
+    let matchedVal = '';
+    if (curPath) {
+      const matHit = findMatrixCaptureByPath(curPath);
+      if (matHit && captureOptionByValue.has(matHit.fullPath)) {
+        matchedVal = matHit.fullPath;
+      } else {
+        for (const [val, opt] of captureOptionByValue.entries()) {
+          if (opt.kind === 'action') continue;
+          if (val.toLowerCase() === curPath.toLowerCase() || (curBase && opt.file && opt.file.toLowerCase() === curBase)) {
+            matchedVal = val;
+            break;
+          }
+        }
+      }
+    }
+    if (!matchedVal) {
+      const bank = SKIN_CAPTURE_BANKS[skin];
+      if (bank) {
+        const resolved = bank.resolve(ctx.state.params, -1);
+        if (resolved) {
+          const cand = `/assets/models/${bank.subdir}/${resolved.file}`;
+          if (captureOptionByValue.has(cand)) matchedVal = cand;
+        }
+      }
+    }
+    if (!matchedVal) {
+      for (const [val, opt] of captureOptionByValue.entries()) {
+        if (opt.kind !== 'action') { matchedVal = val; break; }
+      }
+    }
+    if (matchedVal && selCapture.value !== matchedVal) {
+      selCapture.value = matchedVal;
+    }
+    if (matchedVal) lastSelectedCaptureValue = matchedVal;
+
+    if (model && model.loaded) {
+      captureMetaEl.textContent = model.slimmable
+        ? (model.a2Full ? 'NAM A2 · FULL' : 'NAM A2 · LITE')
+        : (model.architecture || 'WAVENET');
+    } else {
+      captureMetaEl.textContent = 'Select .NAM';
+    }
+  }
+
+  selCapture.addEventListener('change', async () => {
+    const val = selCapture.value;
+    if (val === '__open_vault__') {
+      if (lastSelectedCaptureValue) selCapture.value = lastSelectedCaptureValue;
+      ctx.openVault('ampA', 'local');
+      return;
+    }
+    const opt = captureOptionByValue.get(val);
+    if (!opt) return;
+    lastSelectedCaptureValue = val;
+    if (opt.kind === 'matrix' && opt.paramsPatch) {
+      await ctx.setParamsBatch(opt.paramsPatch);
+      k.applyAll(ctx.state.params);
+      syncAllActiveIndicatorsAndHud(activeRenderedSkin);
+      await ctx.loadModel('ampA', opt.path);
+    } else if (opt.kind === 'standalone') {
+      await ctx.loadModel('ampA', opt.path);
+    }
   });
 
   btnOrngClean.addEventListener('click', () => {
@@ -1099,7 +1187,7 @@ export function buildAmpView(root, ctx) {
   const select5150Variant = async (modelId) => {
     last5150ModelId = modelId;
     const matchCab = document.getElementById('btn-match-cab')?.classList.contains('active') ?? true;
-    await ctx.selectArchetype(editingSlot === 'B' ? 'ampB' : 'ampA', modelId, matchCab);
+    await ctx.selectArchetype('ampA', modelId, matchCab);
   };
   btn5150Peavey.addEventListener('click', () => select5150Variant('peavey-5150'));
   btn5150Evh.addEventListener('click', () => select5150Variant('evh-5150iii-stealth'));
@@ -1159,7 +1247,7 @@ export function buildAmpView(root, ctx) {
   const selectTwoRockVariant = async (modelId) => {
     lastTwoRockModelId = modelId;
     const matchCab = document.getElementById('btn-match-cab')?.classList.contains('active') ?? true;
-    await ctx.selectArchetype(editingSlot === 'B' ? 'ampB' : 'ampA', modelId, matchCab);
+    await ctx.selectArchetype('ampA', modelId, matchCab);
   };
   btnTrCrs.addEventListener('click', () => selectTwoRockVariant('tworock-classic-reverb'));
   btnTrSss.addEventListener('click', () => selectTwoRockVariant('tworock-sss'));
@@ -1194,7 +1282,7 @@ export function buildAmpView(root, ctx) {
   const selectMarshallVariant = async (modelId) => {
     lastMarshallModelId = modelId;
     const matchCab = document.getElementById('btn-match-cab')?.classList.contains('active') ?? true;
-    await ctx.selectArchetype(editingSlot === 'B' ? 'ampB' : 'ampA', modelId, matchCab);
+    await ctx.selectArchetype('ampA', modelId, matchCab);
   };
   btnMrshJtm.addEventListener('click', () => selectMarshallVariant('marshall-jtm100'));
   btnMrshPlexi.addEventListener('click', () => selectMarshallVariant('marshall-plexi-purple'));
@@ -1266,7 +1354,7 @@ export function buildAmpView(root, ctx) {
             ? lastTwoRockModelId
             : (btn.dataset.skin === 'marshall_jcm800' ? lastMarshallModelId : btn.dataset.modelId));
       const matchCab = document.getElementById('btn-match-cab')?.classList.contains('active') ?? true;
-      await ctx.selectArchetype(editingSlot === 'B' ? 'ampB' : 'ampA', modelId, matchCab);
+      await ctx.selectArchetype('ampA', modelId, matchCab);
     });
   });
 
@@ -1387,19 +1475,7 @@ export function buildAmpView(root, ctx) {
     supersonicVariantPill.hidden = !isFndr;
     if (isFndr) syncSupersonicHud();
 
-    const model = editingSlot === 'B' ? tel.ampB : tel.ampA;
-    const nameEl = root.querySelector('#amp-capture-name');
-    const metaEl = root.querySelector('#amp-capture-meta');
-
-    if (model && model.loaded) {
-      nameEl.textContent = model.name;
-      metaEl.textContent = model.slimmable
-        ? (model.a2Full ? 'NAM A2 · FULL' : 'NAM A2 · LITE')
-        : (model.architecture || 'WAVENET');
-    } else {
-      nameEl.textContent = `No Model (${editingSlot})`;
-      metaEl.textContent = 'Select .NAM';
-    }
+    syncCaptureDropdown(skin, tel);
 
     root.querySelectorAll('.arch-badge-btn').forEach((b) => {
       const skinList = b.dataset.skins ? b.dataset.skins.split(',') : [b.dataset.skin];

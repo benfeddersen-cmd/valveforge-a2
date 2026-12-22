@@ -9,14 +9,14 @@ import {
   rpc,
   setLatestTelemetry,
   subscribeTelemetry,
-} from './bridge.js?v=6468d887a7';
-import { KnobRegistry, VerticalLedMeter } from './controls.js?v=6468d887a7';
-import { buildAmpView } from './views/ampView.js?v=6468d887a7';
-import { buildPedalsView } from './views/pedalsView.js?v=6468d887a7';
-import { buildCabsView } from './views/cabsView.js?v=6468d887a7';
-import { buildEqView } from './views/eqView.js?v=6468d887a7';
-import { buildFxView } from './views/fxView.js?v=6468d887a7';
-import { setupVaultModal } from './views/vaultModal.js?v=6468d887a7';
+} from './bridge.js?v=4c7ab72e63';
+import { KnobRegistry, VerticalLedMeter } from './controls.js?v=4c7ab72e63';
+import { buildAmpView } from './views/ampView.js?v=4c7ab72e63';
+import { buildPedalsView } from './views/pedalsView.js?v=4c7ab72e63';
+import { buildCabsView } from './views/cabsView.js?v=4c7ab72e63';
+import { buildEqView } from './views/eqView.js?v=4c7ab72e63';
+import { buildFxView } from './views/fxView.js?v=4c7ab72e63';
+import { setupVaultModal } from './views/vaultModal.js?v=4c7ab72e63';
 
 const RES_PRESETS = {
   auto: null,
@@ -235,6 +235,30 @@ const ctx = {
   state,
   knobs,
   setParam,
+  async setParamsBatch(paramsObj) {
+    if (!paramsObj || typeof paramsObj !== 'object') return;
+    Object.assign(state.params, paramsObj);
+    for (const [id, val] of Object.entries(paramsObj)) {
+      if ((id === 'chorusEnabled' || id === 'delayEnabled' || id === 'reverbEnabled') && val >= 0.5 && (state.params.fxEnabled ?? 1) < 0.5) {
+        knobs.controls.get('fxEnabled')?.setValue(1);
+        state.params.fxEnabled = 1;
+        syncFxTabDot();
+      }
+      if (id === 'fxEnabled' || id === 'chorusEnabled' || id === 'delayEnabled' || id === 'reverbEnabled') {
+        syncFxTabDot();
+      }
+      if (id === 'geqEnabled') eqViewApi?.drawEqCurve();
+      if (pendingParamTimers.has(id)) {
+        clearTimeout(pendingParamTimers.get(id));
+        pendingParamTimers.delete(id);
+      }
+      pendingParamValues.delete(id);
+    }
+    try {
+      const res = await rpc('setParamsBatch', { params: paramsObj });
+      if (res && res.telemetry) onTelemetry(res.telemetry);
+    } catch {}
+  },
   openVault(slot, tab) {
     vaultApi.open(slot, tab);
   },

@@ -2,7 +2,7 @@
 // Red POWER rocker (A2 Full/Lite), black STANDBY rocker (front boost cycle),
 // 6 shared reference-derived Marshall gold-cap knobs, vertical HIGH / LOW sensitivity 1/4" jacks.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=6468d887a7';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=4c7ab72e63';
 
 export const JCM_PLATE = {
   left: 12.9,
@@ -46,12 +46,12 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     <button type="button" class="amp-jack-socket mrsh-jack-btn jcm-jack-sm" id="btn-jcm-hi"
       style="left:${hiPt.sx.toFixed(2)}%;top:${hiPt.sy.toFixed(2)}%;pointer-events:auto;"
       title="HIGH Sensitivity Input (Full Gain Stage · 32 Captures)" aria-label="HIGH Sensitivity Input">
-      <img src="assets/hw/jack_socket.webp?v=6468d887a7" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=4c7ab72e63" alt="" draggable="false" />
     </button>
     <button type="button" class="amp-jack-socket mrsh-jack-btn jcm-jack-sm" id="btn-jcm-lo"
       style="left:${loPt.sx.toFixed(2)}%;top:${loPt.sy.toFixed(2)}%;pointer-events:auto;"
       title="LOW Sensitivity Input (Clean/Crunch Headroom · 9 Captures)" aria-label="LOW Sensitivity Input">
-      <img src="assets/hw/jack_socket.webp?v=6468d887a7" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=4c7ab72e63" alt="" draggable="false" />
     </button>
   `;
 
@@ -65,8 +65,8 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
   });
 
   const cableImg = cableEl.querySelector('img');
-  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_right.webp?v=6468d887a7')) {
-    cableImg.src = 'assets/hw/cable_plug_right.webp?v=6468d887a7';
+  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_right.webp?v=4c7ab72e63')) {
+    cableImg.src = 'assets/hw/cable_plug_right.webp?v=4c7ab72e63';
   }
   cableEl.style.width = 'calc(28px * var(--amp-scale))';
   cableEl.classList.remove('flip-x');
@@ -80,7 +80,7 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     btn.title = aria;
     btn.setAttribute('aria-label', aria);
     const img = document.createElement('img');
-    img.src = 'assets/hw/rocker_red_on.webp?v=6468d887a7';
+    img.src = 'assets/hw/rocker_red_on.webp?v=4c7ab72e63';
     img.alt = '';
     img.draggable = false;
     btn.appendChild(img);
@@ -114,7 +114,7 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/marshall_gold.webp?v=6468d887a7',
+      sprite: 'assets/knobs/marshall_gold.webp?v=4c7ab72e63',
       sizePx: 46,
       showTicks: false,
       hideLabel: true,
@@ -131,7 +131,7 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/marshall_gold.webp?v=6468d887a7',
+      sprite: 'assets/knobs/marshall_gold.webp?v=4c7ab72e63',
       sizePx: 18,
       showTicks: false,
       hideLabel: true,
@@ -150,8 +150,8 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     const hi = Math.round(p.jcmInput ?? 1) !== 0;
     const boost = Math.round(p.jcmBoost ?? 0);
 
-    pwrRock.img.src = isFull ? 'assets/hw/rocker_red_on.webp?v=6468d887a7' : 'assets/hw/rocker_red_off.webp?v=6468d887a7';
-    boostRock.img.src = (hi && boost > 0) ? 'assets/hw/rocker_black_on.webp?v=6468d887a7' : 'assets/hw/rocker_black_off.webp?v=6468d887a7';
+    pwrRock.img.src = isFull ? 'assets/hw/rocker_red_on.webp?v=4c7ab72e63' : 'assets/hw/rocker_red_off.webp?v=4c7ab72e63';
+    boostRock.img.src = (hi && boost > 0) ? 'assets/hw/rocker_black_on.webp?v=4c7ab72e63' : 'assets/hw/rocker_black_off.webp?v=4c7ab72e63';
     const bNames = ['OFF', '+8dB BOOST', 'TIMMY'];
     boostRock.btn.title = `Standby / Boost: ${bNames[boost] || 'OFF'} (click to cycle)`;
 
