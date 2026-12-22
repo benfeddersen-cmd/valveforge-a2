@@ -2,8 +2,8 @@
 // Static ON chrome toggle, A2 Full/Lite Standby toggle, POWER / CUT / VOL (cream) chicken-head knobs,
 // stacked BRT/NRM and EF86/12AX7 mini toggles, and right-side 1/4" input jack + Switchcraft cable.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=e87b779c82';
-import { placeAmpCable } from './ampCableRenderer.js?v=e87b779c82';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=103e916841';
+import { placeAmpCable } from './ampCableRenderer.js?v=103e916841';
 
 export const MORG_PLATE = {
   left: 24.44,
@@ -44,14 +44,14 @@ export function renderMorgFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
     <div class="amp-jack-socket active" style="left:${jackPt.leftPct.toFixed(2)}%;top:${jackPt.topPct.toFixed(2)}%;">
-      <img src="assets/hw/jack_socket.webp?v=e87b779c82" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=103e916841" alt="" draggable="false" />
     </div>
   `;
   placeAmpCable(cableEl, { skin: 'morgan_ac20', leftPct: jackPt.leftPct, topPct: jackPt.topPct, side: 'right' });
 
   // Static ON chrome power toggle
   const pwrHost = placeAt(plateOverlay, 10.0, 50.0, 'morg-abs-control morg-toggle-host');
-  pwrHost.innerHTML = `<span class="hw-sprite-switch toggle morg-power-static" title="Mains Power: ON"><img src="assets/hw/toggle_up.webp?v=e87b779c82" alt="Power ON" draggable="false" /></span>`;
+  pwrHost.innerHTML = `<span class="hw-sprite-switch toggle morg-power-static" title="Mains Power: ON"><img src="assets/hw/toggle_up.webp?v=103e916841" alt="Power ON" draggable="false" /></span>`;
 
   // Standby / ON toggle (controls A2 FULL / LITE)
   const a2Host = placeAt(plateOverlay, 19.5, 50.0, 'morg-abs-control morg-toggle-host');
@@ -65,9 +65,9 @@ export function renderMorgFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
 
   // 3 chicken-head knobs (POWER, CUT black; VOL vintage cream)
   const knobDefs = [
-    { id: 'morgPower',  label: 'Power Scale', u: 44.0, sprite: 'assets/knobs/pv_evh_chicken.webp?v=e87b779c82',   def: 8.0 },
-    { id: 'morgCut',    label: 'Cut',         u: 56.0, sprite: 'assets/knobs/pv_evh_chicken.webp?v=e87b779c82',   def: 2.0 },
-    { id: 'morgVolume', label: 'Volume',      u: 68.0, sprite: 'assets/knobs/morgan_chicken_white.webp?v=e87b779c82', def: 5.0 },
+    { id: 'morgPower',  label: 'Power Scale', u: 44.0, sprite: 'assets/knobs/pv_evh_chicken.webp?v=103e916841',   def: 8.0 },
+    { id: 'morgCut',    label: 'Cut',         u: 56.0, sprite: 'assets/knobs/pv_evh_chicken.webp?v=103e916841',   def: 2.0 },
+    { id: 'morgVolume', label: 'Volume',      u: 68.0, sprite: 'assets/knobs/morgan_chicken_white.webp?v=103e916841', def: 5.0 },
   ];
   for (const kd of knobDefs) {
     const host = placeAt(plateOverlay, kd.u, 46.0, 'morg-abs-control morg-knob-host');
@@ -95,7 +95,7 @@ export function renderMorgFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     btn.className = 'hw-sprite-switch toggle morg-mini-toggle-btn';
     btn.setAttribute('aria-label', aria);
     const img = document.createElement('img');
-    img.src = 'assets/hw/toggle_down.webp?v=e87b779c82';
+    img.src = 'assets/hw/toggle_down.webp?v=103e916841';
     img.alt = aria;
     img.draggable = false;
     btn.appendChild(img);
@@ -121,7 +121,7 @@ export function renderMorgFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/pv_evh_chicken.webp?v=e87b779c82',
+      sprite: 'assets/knobs/pv_evh_chicken.webp?v=103e916841',
       sizePx: 14,
       showTicks: false,
       hideLabel: true,
@@ -138,11 +138,11 @@ export function renderMorgFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     const isBrt = (ctx.state.params.morgBright ?? 0) >= 0.5;
     const isEf86 = Math.round(ctx.state.params.morgTube ?? 0) === 1;
 
-    brtToggle.img.src = isBrt ? 'assets/hw/toggle_up.webp?v=e87b779c82' : 'assets/hw/toggle_down.webp?v=e87b779c82';
+    brtToggle.img.src = isBrt ? 'assets/hw/toggle_up.webp?v=103e916841' : 'assets/hw/toggle_down.webp?v=103e916841';
     brtToggle.btn.setAttribute('aria-pressed', isBrt ? 'true' : 'false');
     brtToggle.btn.title = isBrt ? 'Bright: BRT (Up)' : 'Bright: NRM (Down)';
 
-    tubeToggle.img.src = isEf86 ? 'assets/hw/toggle_up.webp?v=e87b779c82' : 'assets/hw/toggle_down.webp?v=e87b779c82';
+    tubeToggle.img.src = isEf86 ? 'assets/hw/toggle_up.webp?v=103e916841' : 'assets/hw/toggle_down.webp?v=103e916841';
     tubeToggle.btn.setAttribute('aria-pressed', isEf86 ? 'true' : 'false');
     tubeToggle.btn.title = isEf86 ? 'Preamp Tube: EF86 Pentode (Up)' : 'Preamp Tube: 12AX7 Triode (Down)';
   }

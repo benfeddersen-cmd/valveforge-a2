@@ -4,8 +4,8 @@
 // Dirty bay: Volume (large), Treble/Mid/Bass (small), Gain (large).
 // Clean bay: Treble/Bass (small), Volume (large) + Right black INPUT hex jack + Switchcraft cable.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=e87b779c82';
-import { placeAmpCable } from './ampCableRenderer.js?v=e87b779c82';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=103e916841';
+import { placeAmpCable } from './ampCableRenderer.js?v=103e916841';
 
 export const ORNG_PLATE = {
   left: 17.20,
@@ -46,7 +46,7 @@ export function renderOrngFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
     <div class="amp-jack-socket active" style="left:${jackPt.leftPct.toFixed(2)}%;top:${jackPt.topPct.toFixed(2)}%;">
-      <img src="assets/hw/jack_socket.webp?v=e87b779c82" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=103e916841" alt="" draggable="false" />
     </div>
   `;
   placeAmpCable(cableEl, { skin: 'orange_or100', leftPct: jackPt.leftPct, topPct: jackPt.topPct, side: 'right' });
@@ -59,7 +59,7 @@ export function renderOrngFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     btn.setAttribute('aria-label', aria);
     btn.title = aria;
     const img = document.createElement('img');
-    img.src = 'assets/hw/toggle_up.webp?v=e87b779c82';
+    img.src = 'assets/hw/toggle_up.webp?v=103e916841';
     img.alt = '';
     img.draggable = false;
     btn.appendChild(img);
@@ -90,7 +90,7 @@ export function renderOrngFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
   jewelBtn.type = 'button';
   jewelBtn.className = 'orng-jewel-btn';
   jewelBtn.title = 'Orange Rockerverb 100 MKIII Power';
-  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-amber" src="assets/hw/jewel_amber.webp?v=e87b779c82" alt="Power" draggable="false" />`;
+  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-amber" src="assets/hw/jewel_amber.webp?v=103e916841" alt="Power" draggable="false" />`;
   jewelHost.appendChild(jewelBtn);
   jewelBtn.addEventListener('click', () => {
     const next = (ctx.state.params.orngHalfPower ?? 0) >= 0.5 ? 0 : 1;
@@ -120,7 +120,7 @@ export function renderOrngFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/orange_rv_black.webp?v=e87b779c82',
+      sprite: 'assets/knobs/orange_rv_black.webp?v=103e916841',
       sizePx: kd.size,
       showTicks: false,
       hideLabel: true,
@@ -139,7 +139,7 @@ export function renderOrngFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/orange_rv_black.webp?v=e87b779c82',
+      sprite: 'assets/knobs/orange_rv_black.webp?v=103e916841',
       sizePx: 20,
       showTicks: false,
       hideLabel: true,
@@ -158,10 +158,10 @@ export function renderOrngFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     const isHalf = (p.orngHalfPower ?? 0) >= 0.5;
     const isFull = (p[`${prefix}A2Full`] ?? 1) >= 0.5;
 
-    pwrTog.img.src = isFull ? 'assets/hw/toggle_up.webp?v=e87b779c82' : 'assets/hw/toggle_down.webp?v=e87b779c82';
-    halfTog.img.src = isHalf ? 'assets/hw/toggle_down.webp?v=e87b779c82' : 'assets/hw/toggle_up.webp?v=e87b779c82';
+    pwrTog.img.src = isFull ? 'assets/hw/toggle_up.webp?v=103e916841' : 'assets/hw/toggle_down.webp?v=103e916841';
+    halfTog.img.src = isHalf ? 'assets/hw/toggle_down.webp?v=103e916841' : 'assets/hw/toggle_up.webp?v=103e916841';
     halfTog.btn.title = isHalf ? 'Half Power (50W)' : 'Full Power (100W)';
-    chTog.img.src = ch === 1 ? 'assets/hw/toggle_up.webp?v=e87b779c82' : 'assets/hw/toggle_down.webp?v=e87b779c82';
+    chTog.img.src = ch === 1 ? 'assets/hw/toggle_up.webp?v=103e916841' : 'assets/hw/toggle_down.webp?v=103e916841';
     chTog.btn.title = ch === 1 ? 'Dirty Channel' : 'Clean Channel';
     jewelBtn.classList.toggle('is-lite', isHalf);
 

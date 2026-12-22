@@ -3,8 +3,8 @@
 // Uses glossy black Dumble/Two-Rock pointer knobs matching reference photo,
 // real ON/STANDBY mute, BYPASS dimming, cascading Clean Gain active in Lead mode.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=e87b779c82';
-import { placeAmpCable } from './ampCableRenderer.js?v=e87b779c82';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=103e916841';
+import { placeAmpCable } from './ampCableRenderer.js?v=103e916841';
 
 export const TR_TS1_PLATE = {
   left: 21.7,
@@ -44,7 +44,7 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
     <div class="amp-jack-socket active" style="left:${jackPt.leftPct.toFixed(2)}%;top:${jackPt.topPct.toFixed(2)}%;">
-      <img src="assets/hw/jack_socket.webp?v=e87b779c82" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=103e916841" alt="" draggable="false" />
     </div>
   `;
   placeAmpCable(cableEl, { skin: 'tworock_ts1', leftPct: jackPt.leftPct, topPct: jackPt.topPct, side: 'left' });
@@ -58,7 +58,7 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     btn.setAttribute('aria-label', label);
     btn.title = label;
     const img = document.createElement('img');
-    img.src = 'assets/hw/toggle_down.webp?v=e87b779c82';
+    img.src = 'assets/hw/toggle_down.webp?v=103e916841';
     img.alt = label;
     img.draggable = false;
     btn.appendChild(img);
@@ -111,7 +111,7 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/tworock_ts1_black.webp?v=e87b779c82',
+      sprite: 'assets/knobs/tworock_ts1_black.webp?v=103e916841',
       sizePx: 33,
       showTicks: false,
       hideLabel: true,
@@ -132,7 +132,7 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   pwrBtn.className = 'tr-power-toggle-btn';
   pwrBtn.setAttribute('aria-label', 'ON / STANDBY Mute');
   const pwrImg = document.createElement('img');
-  pwrImg.src = 'assets/hw/toggle_up.webp?v=e87b779c82';
+  pwrImg.src = 'assets/hw/toggle_up.webp?v=103e916841';
   pwrImg.alt = 'Power';
   pwrImg.draggable = false;
   pwrBtn.appendChild(pwrImg);
@@ -150,7 +150,7 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   jewelBtn.id = 'btn-trts1-jewel';
   jewelBtn.className = 'tr-jewel-btn';
   jewelBtn.setAttribute('aria-label', 'Pilot Indicator / Standby Toggle');
-  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-red" src="assets/hw/jewel_red.webp?v=e87b779c82" alt="Power" draggable="false" />`;
+  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-red" src="assets/hw/jewel_red.webp?v=103e916841" alt="Power" draggable="false" />`;
   jewelHost.appendChild(jewelBtn);
   jewelBtn.addEventListener('click', toggleStandby);
 
@@ -159,7 +159,7 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/tworock_ts1_black.webp?v=e87b779c82',
+      sprite: 'assets/knobs/tworock_ts1_black.webp?v=103e916841',
       sizePx: 18,
       showTicks: false,
       hideLabel: true,
@@ -182,11 +182,11 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     toggles.forEach((t) => {
       const on = (p[t.paramId] ?? 0) >= 0.5;
       const up = t.invertVisual ? !on : on;
-      t.img.src = up ? 'assets/hw/toggle_up.webp?v=e87b779c82' : 'assets/hw/toggle_down.webp?v=e87b779c82';
+      t.img.src = up ? 'assets/hw/toggle_up.webp?v=103e916841' : 'assets/hw/toggle_down.webp?v=103e916841';
       t.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
-    pwrImg.src = isStby ? 'assets/hw/toggle_down.webp?v=e87b779c82' : 'assets/hw/toggle_up.webp?v=e87b779c82';
+    pwrImg.src = isStby ? 'assets/hw/toggle_down.webp?v=103e916841' : 'assets/hw/toggle_up.webp?v=103e916841';
     pwrBtn.title = isStby ? 'STANDBY (Muted — click for ON)' : 'ON (Active — click for STANDBY mute)';
     jewelBtn.classList.toggle('is-lite', isStby);
     jewelBtn.title = pwrBtn.title;
