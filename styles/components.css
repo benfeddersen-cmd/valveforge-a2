@@ -3785,3 +3785,121 @@ button.amp-jack-socket.mtch-jack-btn:hover {
   filter: saturate(0.6) brightness(0.76);
 }
 
+/* ==========================================================================
+   MARSHALL CONSOLIDATED FAMILY FACEPLATES (JTM 45/100, PURPLE PLEXI, JCM 800)
+   ========================================================================== */
+.amp-faceplate-overlay.jtm100-custom-plate,
+.amp-faceplate-overlay.plexi-custom-plate,
+.amp-faceplate-overlay.jcm800-custom-plate {
+  display: block;
+  padding: 0;
+}
+
+.mrsh-abs-control {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.mrsh-knob-host:hover,
+.mrsh-knob-host:focus-within {
+  z-index: 25;
+}
+
+.mrsh-knob-host .sprite-knob-unit {
+  gap: 0;
+}
+
+.mrsh-knob-host .sprite-knob-dial {
+  filter: drop-shadow(0 calc(2.6px * var(--amp-scale)) calc(4px * var(--amp-scale)) rgba(0, 0, 0, 0.72));
+}
+
+.mrsh-knob-host .sprite-knob-tooltip {
+  top: calc(-20px * var(--amp-scale));
+  font-size: calc(8px * var(--amp-scale));
+}
+
+.mrsh-knob-host.mrsh-knob-muted {
+  opacity: 0.52;
+  transition: opacity 0.14s ease;
+}
+
+.mrsh-toggle-btn {
+  width: calc(22px * var(--amp-scale));
+  height: calc(36px * var(--amp-scale));
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mrsh-toggle-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 calc(1.5px * var(--amp-scale)) calc(2.2px * var(--amp-scale)) rgba(0, 0, 0, 0.72));
+}
+
+.mrsh-rocker-btn {
+  width: calc(20px * var(--amp-scale));
+  height: calc(28px * var(--amp-scale));
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mrsh-rocker-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 calc(1.4px * var(--amp-scale)) calc(2px * var(--amp-scale)) rgba(0, 0, 0, 0.72));
+}
+
+.mrsh-jewel {
+  width: calc(26px * var(--amp-scale));
+  height: calc(26px * var(--amp-scale));
+  display: block;
+  transition: filter 0.14s ease, opacity 0.14s ease;
+}
+
+.mrsh-jewel.is-lite {
+  opacity: 0.52;
+  filter: saturate(0.55) brightness(0.72);
+}
+
+.amp-jack-socket.mrsh-jack-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.amp-jack-socket.mrsh-jack-btn.jcm-jack-sm {
+  width: calc(20px * var(--amp-scale));
+  height: calc(20px * var(--amp-scale));
+}
+
+.mrsh-jumper-bridge {
+  position: absolute;
+  pointer-events: none;
+  z-index: 12;
+  filter: drop-shadow(0 calc(3px * var(--amp-scale)) calc(4px * var(--amp-scale)) rgba(0, 0, 0, 0.65));
+}
+
+.mrsh-jumper-bridge img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+

@@ -1,20 +1,23 @@
 // WebAssembly AudioWorklet DSP Backend + Windows/WebAudio Live Guitar I/O Manager
 // Used automatically when served as the static WebAssembly build (index.html meta tag).
 
-import { VH4_CAPTURES, resolveVh4CaptureJs } from './vh4Matrix.js?v=f066e370ce';
-import { MTCH_CAPTURES, resolveMtchCaptureJs } from './mtchMatrix.js?v=f066e370ce';
-import { SLO_CAPTURES, resolveSloCaptureJs } from './sloMatrix.js?v=f066e370ce';
-import { FNDR_CAPTURES, resolveFndrCaptureJs } from './fndrMatrix.js?v=f066e370ce';
-import { MORG_CAPTURES, resolveMorgCaptureJs } from './morgMatrix.js?v=f066e370ce';
-import { PRS_CAPTURES, resolvePrsCaptureJs } from './prsMatrix.js?v=f066e370ce';
-import { PV5150_CAPTURES, resolvePv5150CaptureJs } from './pv5150Matrix.js?v=f066e370ce';
-import { EV5153_CAPTURES, resolveEv5153CaptureJs } from './ev5153Matrix.js?v=f066e370ce';
-import { TR_CRS_CAPTURES, resolveTrCrsCaptureJs } from './trCrsMatrix.js?v=f066e370ce';
-import { TR_SXS_CAPTURES, resolveTrSxsCaptureJs } from './trSxsMatrix.js?v=f066e370ce';
-import { TR_OD50_CAPTURES, resolveTrOd50CaptureJs } from './trOd50Matrix.js?v=f066e370ce';
-import { TR_TCL_CAPTURES, resolveTrTclCaptureJs } from './trTclMatrix.js?v=f066e370ce';
-import { MESA_CAPTURES, resolveMesaCaptureJs } from './mesaMatrix.js?v=f066e370ce';
-import { ORNG_CAPTURES, resolveOrngCaptureJs } from './orngMatrix.js?v=f066e370ce';
+import { VH4_CAPTURES, resolveVh4CaptureJs } from './vh4Matrix.js?v=b21510a3b9';
+import { MTCH_CAPTURES, resolveMtchCaptureJs } from './mtchMatrix.js?v=b21510a3b9';
+import { SLO_CAPTURES, resolveSloCaptureJs } from './sloMatrix.js?v=b21510a3b9';
+import { FNDR_CAPTURES, resolveFndrCaptureJs } from './fndrMatrix.js?v=b21510a3b9';
+import { MORG_CAPTURES, resolveMorgCaptureJs } from './morgMatrix.js?v=b21510a3b9';
+import { PRS_CAPTURES, resolvePrsCaptureJs } from './prsMatrix.js?v=b21510a3b9';
+import { PV5150_CAPTURES, resolvePv5150CaptureJs } from './pv5150Matrix.js?v=b21510a3b9';
+import { EV5153_CAPTURES, resolveEv5153CaptureJs } from './ev5153Matrix.js?v=b21510a3b9';
+import { TR_CRS_CAPTURES, resolveTrCrsCaptureJs } from './trCrsMatrix.js?v=b21510a3b9';
+import { TR_SXS_CAPTURES, resolveTrSxsCaptureJs } from './trSxsMatrix.js?v=b21510a3b9';
+import { TR_OD50_CAPTURES, resolveTrOd50CaptureJs } from './trOd50Matrix.js?v=b21510a3b9';
+import { TR_TCL_CAPTURES, resolveTrTclCaptureJs } from './trTclMatrix.js?v=b21510a3b9';
+import { MESA_CAPTURES, resolveMesaCaptureJs } from './mesaMatrix.js?v=b21510a3b9';
+import { ORNG_CAPTURES, resolveOrngCaptureJs } from './orngMatrix.js?v=b21510a3b9';
+import { MRSH_JT100_CAPTURES, resolveMrshJt100CaptureJs } from './mrshJt100Matrix.js?v=b21510a3b9';
+import { MRSH_PLEXI_CAPTURES, resolveMrshPlexiCaptureJs } from './mrshPlexiMatrix.js?v=b21510a3b9';
+import { MRSH_JC800_CAPTURES, resolveMrshJc800CaptureJs } from './mrshJc800Matrix.js?v=b21510a3b9';
 
 const DEFAULT_PARAMS = {
   inputGainDb: 0.0,
@@ -344,6 +347,30 @@ const DEFAULT_PARAMS = {
   orngDirtyVol: 8.0,
   orngReverb: 0.0,
   orngAttenuator: 0.0,
+  jtmChannel: 0.0,
+  jtmBoost: 0.0,
+  jtmPresence: 6.0,
+  jtmBass: 2.0,
+  jtmMiddle: 8.0,
+  jtmTreble: 7.0,
+  jtmLoudness1: 6.0,
+  jtmLoudness2: 6.0,
+  plexiEra: 0.0,
+  plexiChannel: 2.0,
+  plexiPresence: 5.5,
+  plexiBass: 5.0,
+  plexiMiddle: 6.5,
+  plexiTreble: 6.5,
+  plexiVol1: 6.0,
+  plexiVol2: 5.5,
+  jcmInput: 1.0,
+  jcmBoost: 0.0,
+  jcmPresence: 4.0,
+  jcmBass: 4.0,
+  jcmMiddle: 6.0,
+  jcmTreble: 6.0,
+  jcmMaster: 6.0,
+  jcmPreamp: 6.5,
 };
 
 const USER_PRESETS_KEY = 'valveforge_a2_user_presets_v1';
@@ -423,83 +450,98 @@ let mesaBankPromise = null;
 let lastMirroredMesaIdx = -1;
 let orngBankPromise = null;
 let lastMirroredOrngIdx = -1;
+let mrshJt100BankPromise = null;
+let lastMirroredMrshJt100Idx = -1;
+let mrshPlexiBankPromise = null;
+let lastMirroredMrshPlexiIdx = -1;
+let mrshJc800BankPromise = null;
+let lastMirroredMrshJc800Idx = -1;
 let wasmBinaryPromise = null;
 let workletScriptPromise = null;
 const preloadedSprites = [];
 
 const PRELOAD_SPRITE_URLS = [
-  'assets/amps/diezel_vh4.webp?v=f066e370ce',
-  'assets/amps/evh_5150iii_stealth.webp?v=f066e370ce',
-  'assets/amps/fender_deluxe.webp?v=f066e370ce',
-  'assets/amps/fender_supersonic.webp?v=f066e370ce',
-  'assets/amps/marshall_jcm800.webp?v=f066e370ce',
-  'assets/amps/marshall_jmp.webp?v=f066e370ce',
-  'assets/amps/matchless_ac30.webp?v=f066e370ce',
-  'assets/amps/mesa_rectifier_revc.webp?v=f066e370ce',
-  'assets/amps/morgan_ac20.webp?v=f066e370ce',
-  'assets/amps/orange_or100.webp?v=f066e370ce',
-  'assets/amps/peavey_5150.webp?v=f066e370ce',
-  'assets/amps/prs_mt15.webp?v=f066e370ce',
-  'assets/amps/soldano_slo100.webp?v=f066e370ce',
-  'assets/amps/tworock_classic.webp?v=f066e370ce',
-  'assets/amps/tworock_sss.webp?v=f066e370ce',
-  'assets/amps/tworock_ts1.webp?v=f066e370ce',
-  'assets/amps/tworock_trad_clean.webp?v=f066e370ce',
-  'assets/amp_heads/mesa_rectifier_revc_head.webp?v=f066e370ce',
-  'assets/amp_heads/orange_or100_head.webp?v=f066e370ce',
-  'assets/amp_heads/tworock_classic_head.webp?v=f066e370ce',
-  'assets/amp_heads/tworock_sss_head.webp?v=f066e370ce',
-  'assets/amp_heads/tworock_ts1_head.webp?v=f066e370ce',
-  'assets/amp_heads/tworock_trad_clean_head.webp?v=f066e370ce',
-  'assets/cabs/cab_boutique_weave.webp?v=f066e370ce',
-  'assets/cabs/cab_fender_silver.webp?v=f066e370ce',
-  'assets/cabs/cab_highgain_4x12.webp?v=f066e370ce',
-  'assets/cabs/cab_marshall_4x12.webp?v=f066e370ce',
-  'assets/cabs/cab_orange_ppc412.webp?v=f066e370ce',
-  'assets/hw/cable_plug_left.webp?v=f066e370ce',
-  'assets/hw/cable_plug_right.webp?v=f066e370ce',
-  'assets/hw/fader_cap.webp?v=f066e370ce',
-  'assets/hw/footswitch_3pdt.webp?v=f066e370ce',
-  'assets/hw/jack_socket.webp?v=f066e370ce',
-  'assets/hw/jewel_amber.webp?v=f066e370ce',
-  'assets/hw/jewel_blue.webp?v=f066e370ce',
-  'assets/hw/jewel_red.webp?v=f066e370ce',
-  'assets/hw/led_amber_off.webp?v=f066e370ce',
-  'assets/hw/led_amber_on.webp?v=f066e370ce',
-  'assets/hw/led_green_off.webp?v=f066e370ce',
-  'assets/hw/led_green_on.webp?v=f066e370ce',
-  'assets/hw/led_red_off.webp?v=f066e370ce',
-  'assets/hw/led_red_on.webp?v=f066e370ce',
-  'assets/hw/mics/mic_dyn_57.webp?v=f066e370ce',
-  'assets/hw/mics/mic_rib_160.webp?v=f066e370ce',
-  'assets/hw/rocker_amber_off.webp?v=f066e370ce',
-  'assets/hw/rocker_amber_on.webp?v=f066e370ce',
-  'assets/hw/rocker_red_off.webp?v=f066e370ce',
-  'assets/hw/rocker_red_on.webp?v=f066e370ce',
-  'assets/hw/toggle_down.webp?v=f066e370ce',
-  'assets/hw/toggle_up.webp?v=f066e370ce',
-  'assets/hw/vh4_btn_amber.webp?v=f066e370ce',
-  'assets/hw/vh4_btn_blue.webp?v=f066e370ce',
-  'assets/hw/vh4_btn_green.webp?v=f066e370ce',
-  'assets/hw/vh4_btn_off.webp?v=f066e370ce',
-  'assets/hw/vh4_btn_red.webp?v=f066e370ce',
-  'assets/knobs/chicken_black.webp?v=f066e370ce',
-  'assets/knobs/chicken_cream.webp?v=f066e370ce',
-  'assets/knobs/diezel_pointer.webp?v=f066e370ce',
-  'assets/knobs/fender_black_radio.webp?v=f066e370ce',
-  'assets/knobs/fender_skirted.webp?v=f066e370ce',
-  'assets/knobs/fender_ss22_ivory.webp?v=f066e370ce',
-  'assets/knobs/ivory_radio.webp?v=f066e370ce',
-  'assets/knobs/knurled_chrome.webp?v=f066e370ce',
-  'assets/knobs/marshall_gold.webp?v=f066e370ce',
-  'assets/knobs/matchless_cream.webp?v=f066e370ce',
-  'assets/knobs/mesa_chrome_dome.webp?v=f066e370ce',
-  'assets/knobs/orange_rv_black.webp?v=f066e370ce',
-  'assets/knobs/soldano_fluted.webp?v=f066e370ce',
-  'assets/knobs/tworock_silver.webp?v=f066e370ce',
-  'assets/stages/eq_rack_scene.webp?v=f066e370ce',
-  'assets/stages/fx_rack_bay_scene.webp?v=f066e370ce',
-  'assets/stages/pedalboard_wired_scene.webp?v=f066e370ce',
+  'assets/amps/diezel_vh4.webp?v=b21510a3b9',
+  'assets/amps/evh_5150iii_stealth.webp?v=b21510a3b9',
+  'assets/amps/fender_deluxe.webp?v=b21510a3b9',
+  'assets/amps/fender_supersonic.webp?v=b21510a3b9',
+  'assets/amps/marshall_jcm800.webp?v=b21510a3b9',
+  'assets/amps/marshall_jmp.webp?v=b21510a3b9',
+  'assets/amps/marshall_jtm100.webp?v=b21510a3b9',
+  'assets/amps/marshall_plexi_purple.webp?v=b21510a3b9',
+  'assets/amps/matchless_ac30.webp?v=b21510a3b9',
+  'assets/amps/mesa_rectifier_revc.webp?v=b21510a3b9',
+  'assets/amps/morgan_ac20.webp?v=b21510a3b9',
+  'assets/amps/orange_or100.webp?v=b21510a3b9',
+  'assets/amps/peavey_5150.webp?v=b21510a3b9',
+  'assets/amps/prs_mt15.webp?v=b21510a3b9',
+  'assets/amps/soldano_slo100.webp?v=b21510a3b9',
+  'assets/amps/tworock_classic.webp?v=b21510a3b9',
+  'assets/amps/tworock_sss.webp?v=b21510a3b9',
+  'assets/amps/tworock_ts1.webp?v=b21510a3b9',
+  'assets/amps/tworock_trad_clean.webp?v=b21510a3b9',
+  'assets/amp_heads/marshall_jcm800_head.webp?v=b21510a3b9',
+  'assets/amp_heads/marshall_jtm100_head.webp?v=b21510a3b9',
+  'assets/amp_heads/marshall_plexi_purple_head.webp?v=b21510a3b9',
+  'assets/amp_heads/mesa_rectifier_revc_head.webp?v=b21510a3b9',
+  'assets/amp_heads/orange_or100_head.webp?v=b21510a3b9',
+  'assets/amp_heads/tworock_classic_head.webp?v=b21510a3b9',
+  'assets/amp_heads/tworock_sss_head.webp?v=b21510a3b9',
+  'assets/amp_heads/tworock_ts1_head.webp?v=b21510a3b9',
+  'assets/amp_heads/tworock_trad_clean_head.webp?v=b21510a3b9',
+  'assets/cabs/cab_boutique_weave.webp?v=b21510a3b9',
+  'assets/cabs/cab_fender_silver.webp?v=b21510a3b9',
+  'assets/cabs/cab_highgain_4x12.webp?v=b21510a3b9',
+  'assets/cabs/cab_marshall_4x12.webp?v=b21510a3b9',
+  'assets/cabs/cab_orange_ppc412.webp?v=b21510a3b9',
+  'assets/hw/cable_plug_left.webp?v=b21510a3b9',
+  'assets/hw/cable_plug_right.webp?v=b21510a3b9',
+  'assets/hw/fader_cap.webp?v=b21510a3b9',
+  'assets/hw/footswitch_3pdt.webp?v=b21510a3b9',
+  'assets/hw/jack_socket.webp?v=b21510a3b9',
+  'assets/hw/jewel_amber.webp?v=b21510a3b9',
+  'assets/hw/jewel_blue.webp?v=b21510a3b9',
+  'assets/hw/jewel_red.webp?v=b21510a3b9',
+  'assets/hw/jumper_patch_loop.webp?v=b21510a3b9',
+  'assets/hw/led_amber_off.webp?v=b21510a3b9',
+  'assets/hw/led_amber_on.webp?v=b21510a3b9',
+  'assets/hw/led_green_off.webp?v=b21510a3b9',
+  'assets/hw/led_green_on.webp?v=b21510a3b9',
+  'assets/hw/led_red_off.webp?v=b21510a3b9',
+  'assets/hw/led_red_on.webp?v=b21510a3b9',
+  'assets/hw/mics/mic_dyn_57.webp?v=b21510a3b9',
+  'assets/hw/mics/mic_rib_160.webp?v=b21510a3b9',
+  'assets/hw/rocker_amber_off.webp?v=b21510a3b9',
+  'assets/hw/rocker_amber_on.webp?v=b21510a3b9',
+  'assets/hw/rocker_black_off.webp?v=b21510a3b9',
+  'assets/hw/rocker_black_on.webp?v=b21510a3b9',
+  'assets/hw/rocker_red_off.webp?v=b21510a3b9',
+  'assets/hw/rocker_red_on.webp?v=b21510a3b9',
+  'assets/hw/toggle_down.webp?v=b21510a3b9',
+  'assets/hw/toggle_up.webp?v=b21510a3b9',
+  'assets/hw/vh4_btn_amber.webp?v=b21510a3b9',
+  'assets/hw/vh4_btn_blue.webp?v=b21510a3b9',
+  'assets/hw/vh4_btn_green.webp?v=b21510a3b9',
+  'assets/hw/vh4_btn_off.webp?v=b21510a3b9',
+  'assets/hw/vh4_btn_red.webp?v=b21510a3b9',
+  'assets/knobs/chicken_black.webp?v=b21510a3b9',
+  'assets/knobs/chicken_cream.webp?v=b21510a3b9',
+  'assets/knobs/diezel_pointer.webp?v=b21510a3b9',
+  'assets/knobs/fender_black_radio.webp?v=b21510a3b9',
+  'assets/knobs/fender_skirted.webp?v=b21510a3b9',
+  'assets/knobs/fender_ss22_ivory.webp?v=b21510a3b9',
+  'assets/knobs/ivory_radio.webp?v=b21510a3b9',
+  'assets/knobs/knurled_chrome.webp?v=b21510a3b9',
+  'assets/knobs/marshall_gold.webp?v=b21510a3b9',
+  'assets/knobs/marshall_silver.webp?v=b21510a3b9',
+  'assets/knobs/matchless_cream.webp?v=b21510a3b9',
+  'assets/knobs/mesa_chrome_dome.webp?v=b21510a3b9',
+  'assets/knobs/orange_rv_black.webp?v=b21510a3b9',
+  'assets/knobs/soldano_fluted.webp?v=b21510a3b9',
+  'assets/knobs/tworock_silver.webp?v=b21510a3b9',
+  'assets/stages/eq_rack_scene.webp?v=b21510a3b9',
+  'assets/stages/fx_rack_bay_scene.webp?v=b21510a3b9',
+  'assets/stages/pedalboard_wired_scene.webp?v=b21510a3b9',
 ];
 
 let audioCtx = null;
@@ -600,6 +642,7 @@ function findModel(idOrFileOrPath) {
   if (!idOrFileOrPath) return null;
   let q = String(idOrFileOrPath);
   if (q === 'orange-rockerverb' || q === 'orange_rockerverb' || q === 'orange-or30' || q === 'orange_or30' || q === 'orange-or30.nam') q = 'orange-or100';
+  if (q === 'marshall-jmp' || q === 'marshall_jmp' || q === 'marshall-jmp.nam') q = 'marshall-plexi-purple';
   return state.models.find(
     (m) => m.fullPath === q || m.file === q || m.id === q || m.skin === q || (m.fullPath && q.endsWith('/' + m.file)),
   ) || null;
@@ -646,7 +689,7 @@ async function fetchBinaryCached(fetchUrl) {
   if (fetchedBytesCache.has(fetchUrl)) {
     return fetchedBytesCache.get(fetchUrl);
   }
-  const res = await fetch(fetchUrl + (fetchUrl.includes('?') ? '&' : '?') + 'v=f066e370ce');
+  const res = await fetch(fetchUrl + (fetchUrl.includes('?') ? '&' : '?') + 'v=b21510a3b9');
   if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${fetchUrl}`);
   const bytes = new Uint8Array(await res.arrayBuffer());
   fetchedBytesCache.set(fetchUrl, bytes);
@@ -655,7 +698,7 @@ async function fetchBinaryCached(fetchUrl) {
 
 function getWasmBinaryPromise() {
   if (!wasmBinaryPromise) {
-    wasmBinaryPromise = fetch('wasm/valveforge_dsp.wasm?v=f066e370ce').then(async (res) => {
+    wasmBinaryPromise = fetch('wasm/valveforge_dsp.wasm?v=b21510a3b9').then(async (res) => {
       if (!res.ok) throw new Error(`Failed to fetch wasm/valveforge_dsp.wasm (${res.status})`);
       return res.arrayBuffer();
     });
@@ -665,7 +708,7 @@ function getWasmBinaryPromise() {
 
 function getWorkletScriptPromise() {
   if (!workletScriptPromise) {
-    workletScriptPromise = fetch('wasm/valveforge-worklet.js?v=f066e370ce').then(async (res) => {
+    workletScriptPromise = fetch('wasm/valveforge-worklet.js?v=b21510a3b9').then(async (res) => {
       if (!res.ok) throw new Error(`Failed to fetch wasm/valveforge-worklet.js (${res.status})`);
       return res.text();
     });
@@ -794,6 +837,27 @@ function applyMirrorPreset(presetId) {
         ampAPath = `/assets/models/orngrv/${cap.file}`;
         ampAName = `Orange Rockerverb 100 · ${cap.tag}`;
       }
+    } else if (ampA.id === 'marshall-jtm100' || ampA.skin === 'marshall_jtm100' || ampAPath.includes('/mrshjt100/')) {
+      const cap = resolveMrshJt100CaptureJs(state.params, -1);
+      if (cap) {
+        lastMirroredMrshJt100Idx = cap.index;
+        ampAPath = `/assets/models/mrshjt100/${cap.file}`;
+        ampAName = `Marshall JTM 45/100 · ${cap.tag}`;
+      }
+    } else if (ampA.id === 'marshall-plexi-purple' || ampA.skin === 'marshall_plexi_purple' || ampAPath.includes('/mrshplexi/')) {
+      const cap = resolveMrshPlexiCaptureJs(state.params, -1);
+      if (cap) {
+        lastMirroredMrshPlexiIdx = cap.index;
+        ampAPath = `/assets/models/mrshplexi/${cap.file}`;
+        ampAName = `Marshall Purple Plexi · ${cap.tag}`;
+      }
+    } else if (ampA.id === 'marshall-jcm800' || ampA.skin === 'marshall_jcm800' || ampAPath.includes('/mrshjc800/')) {
+      const cap = resolveMrshJc800CaptureJs(state.params, -1);
+      if (cap) {
+        lastMirroredMrshJc800Idx = cap.index;
+        ampAPath = `/assets/models/mrshjc800/${cap.file}`;
+        ampAName = `Marshall JCM 800 · ${cap.tag}`;
+      }
     }
     const isNonSlim = ampA.skin === 'tworock_classic' || ampA.skin === 'tworock_ts1' || ampA.skin === 'tworock_trad_clean' || ampA.skin === 'orange_or100';
     state.telemetry.ampA = {
@@ -859,8 +923,8 @@ function applyMirrorPreset(presetId) {
 async function initCatalogIfNeeded() {
   if (state.initialized) return;
   const [manifestRes, presetsRes] = await Promise.all([
-    fetch('dsp-assets/models/manifest.json?v=f066e370ce'),
-    fetch('dsp-assets/presets/factory_presets.json?v=f066e370ce'),
+    fetch('dsp-assets/models/manifest.json?v=b21510a3b9'),
+    fetch('dsp-assets/presets/factory_presets.json?v=b21510a3b9'),
   ]);
   const manifest = manifestRes.ok ? await manifestRes.json() : { models: [], irs: [] };
   const presetsJson = presetsRes.ok ? await presetsRes.json() : { presets: [] };
@@ -1025,6 +1089,9 @@ async function ensureAudioEngineReady() {
       if (p.startsWith('/assets/models/trtcl/')) return 'dsp-assets' + p.slice('/assets'.length);
       if (p.startsWith('/assets/models/mesdrec/')) return 'dsp-assets' + p.slice('/assets'.length);
       if (p.startsWith('/assets/models/orngrv/')) return 'dsp-assets' + p.slice('/assets'.length);
+      if (p.startsWith('/assets/models/mrshjt100/')) return 'dsp-assets' + p.slice('/assets'.length);
+      if (p.startsWith('/assets/models/mrshplexi/')) return 'dsp-assets' + p.slice('/assets'.length);
+      if (p.startsWith('/assets/models/mrshjc800/')) return 'dsp-assets' + p.slice('/assets'.length);
       return null;
     };
     for (const c of candidates) {
@@ -1099,6 +1166,9 @@ async function ensureAudioEngineReady() {
           if (state.effectiveSkin === 'tworock_trad_clean') ensureTrTclBankLoaded().catch(() => {});
           if (state.effectiveSkin === 'mesa_rectifier_revc') ensureMesaBankLoaded().catch(() => {});
           if (state.effectiveSkin === 'orange_or100') ensureOrngBankLoaded().catch(() => {});
+          if (state.effectiveSkin === 'marshall_jtm100') ensureMrshJt100BankLoaded().catch(() => {});
+          if (state.effectiveSkin === 'marshall_plexi_purple') ensureMrshPlexiBankLoaded().catch(() => {});
+          if (state.effectiveSkin === 'marshall_jcm800') ensureMrshJc800BankLoaded().catch(() => {});
           emitIoChange();
           resolve();
           return;
@@ -1543,6 +1613,51 @@ async function ensureOrngBankLoaded() {
   return orngBankPromise;
 }
 
+async function ensureMrshJt100BankLoaded() {
+  if (mrshJt100BankPromise) return mrshJt100BankPromise;
+  if (!workletNode || !ioState.workletReady) return;
+  mrshJt100BankPromise = (async () => {
+    for (let i = 0; i < MRSH_JT100_CAPTURES.length; i += 8) {
+      await Promise.all(
+        MRSH_JT100_CAPTURES.slice(i, i + 8).map((cap) =>
+          ensureVfsFile(`/assets/models/mrshjt100/${cap.file}`, `dsp-assets/models/mrshjt100/${cap.file}`).catch(() => {}),
+        ),
+      );
+    }
+  })().catch(() => { mrshJt100BankPromise = null; });
+  return mrshJt100BankPromise;
+}
+
+async function ensureMrshPlexiBankLoaded() {
+  if (mrshPlexiBankPromise) return mrshPlexiBankPromise;
+  if (!workletNode || !ioState.workletReady) return;
+  mrshPlexiBankPromise = (async () => {
+    for (let i = 0; i < MRSH_PLEXI_CAPTURES.length; i += 8) {
+      await Promise.all(
+        MRSH_PLEXI_CAPTURES.slice(i, i + 8).map((cap) =>
+          ensureVfsFile(`/assets/models/mrshplexi/${cap.file}`, `dsp-assets/models/mrshplexi/${cap.file}`).catch(() => {}),
+        ),
+      );
+    }
+  })().catch(() => { mrshPlexiBankPromise = null; });
+  return mrshPlexiBankPromise;
+}
+
+async function ensureMrshJc800BankLoaded() {
+  if (mrshJc800BankPromise) return mrshJc800BankPromise;
+  if (!workletNode || !ioState.workletReady) return;
+  mrshJc800BankPromise = (async () => {
+    for (let i = 0; i < MRSH_JC800_CAPTURES.length; i += 8) {
+      await Promise.all(
+        MRSH_JC800_CAPTURES.slice(i, i + 8).map((cap) =>
+          ensureVfsFile(`/assets/models/mrshjc800/${cap.file}`, `dsp-assets/models/mrshjc800/${cap.file}`).catch(() => {}),
+        ),
+      );
+    }
+  })().catch(() => { mrshJc800BankPromise = null; });
+  return mrshJc800BankPromise;
+}
+
 export async function wasmRpc(method, args = {}) {
   await initCatalogIfNeeded();
 
@@ -1788,6 +1903,33 @@ export async function wasmRpc(method, args = {}) {
           if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/orngrv/${cap.file}`, `dsp-assets/models/orngrv/${cap.file}`).catch(() => {});
         }
       }
+      if (id.startsWith('jtm') && state.effectiveSkin === 'marshall_jtm100') {
+        const cap = resolveMrshJt100CaptureJs(state.params, lastMirroredMrshJt100Idx);
+        if (cap) {
+          lastMirroredMrshJt100Idx = cap.index;
+          state.telemetry.ampA = { ...state.telemetry.ampA, loaded: true, path: `/assets/models/mrshjt100/${cap.file}`, name: `Marshall JTM 45/100 · ${cap.tag}`, architecture: 'SlimmableContainer', slimmable: true, a2Full: (state.params.ampAA2Full ?? 1) >= 0.5, skinHint: 'marshall_jtm100' };
+          emitTelemetry(state.telemetry);
+          if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/mrshjt100/${cap.file}`, `dsp-assets/models/mrshjt100/${cap.file}`).catch(() => {});
+        }
+      }
+      if (id.startsWith('plexi') && state.effectiveSkin === 'marshall_plexi_purple') {
+        const cap = resolveMrshPlexiCaptureJs(state.params, lastMirroredMrshPlexiIdx);
+        if (cap) {
+          lastMirroredMrshPlexiIdx = cap.index;
+          state.telemetry.ampA = { ...state.telemetry.ampA, loaded: true, path: `/assets/models/mrshplexi/${cap.file}`, name: `Marshall Purple Plexi · ${cap.tag}`, architecture: 'SlimmableContainer', slimmable: true, a2Full: (state.params.ampAA2Full ?? 1) >= 0.5, skinHint: 'marshall_plexi_purple' };
+          emitTelemetry(state.telemetry);
+          if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/mrshplexi/${cap.file}`, `dsp-assets/models/mrshplexi/${cap.file}`).catch(() => {});
+        }
+      }
+      if (id.startsWith('jcm') && state.effectiveSkin === 'marshall_jcm800') {
+        const cap = resolveMrshJc800CaptureJs(state.params, lastMirroredMrshJc800Idx);
+        if (cap) {
+          lastMirroredMrshJc800Idx = cap.index;
+          state.telemetry.ampA = { ...state.telemetry.ampA, loaded: true, path: `/assets/models/mrshjc800/${cap.file}`, name: `Marshall JCM 800 · ${cap.tag}`, architecture: 'SlimmableContainer', slimmable: true, a2Full: (state.params.ampAA2Full ?? 1) >= 0.5, skinHint: 'marshall_jcm800' };
+          emitTelemetry(state.telemetry);
+          if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/mrshjc800/${cap.file}`, `dsp-assets/models/mrshjc800/${cap.file}`).catch(() => {});
+        }
+      }
       return { ok: true };
     }
 
@@ -1864,6 +2006,18 @@ export async function wasmRpc(method, args = {}) {
       const initialOrngCap = isOrng ? resolveOrngCaptureJs(state.params, -1) : null;
       if (initialOrngCap) lastMirroredOrngIdx = initialOrngCap.index;
 
+      const isMrshJt100 = m.id === 'marshall-jtm100' || m.skin === 'marshall_jtm100';
+      const initialMrshJt100Cap = isMrshJt100 ? resolveMrshJt100CaptureJs(state.params, -1) : null;
+      if (initialMrshJt100Cap) lastMirroredMrshJt100Idx = initialMrshJt100Cap.index;
+
+      const isMrshPlexi = m.id === 'marshall-plexi-purple' || m.skin === 'marshall_plexi_purple';
+      const initialMrshPlexiCap = isMrshPlexi ? resolveMrshPlexiCaptureJs(state.params, -1) : null;
+      if (initialMrshPlexiCap) lastMirroredMrshPlexiIdx = initialMrshPlexiCap.index;
+
+      const isMrshJc800 = m.id === 'marshall-jcm800' || m.skin === 'marshall_jcm800';
+      const initialMrshJc800Cap = isMrshJc800 ? resolveMrshJc800CaptureJs(state.params, -1) : null;
+      if (initialMrshJc800Cap) lastMirroredMrshJc800Idx = initialMrshJc800Cap.index;
+
       if (workletInitPromise && !ioState.workletReady) {
         await workletInitPromise.catch(() => {});
       }
@@ -1924,6 +2078,9 @@ export async function wasmRpc(method, args = {}) {
         if (initialTrTclCap) await ensureVfsFile(`/assets/models/trtcl/${initialTrTclCap.file}`, `dsp-assets/models/trtcl/${initialTrTclCap.file}`).catch(() => {});
         if (initialMesaCap) await ensureVfsFile(`/assets/models/mesdrec/${initialMesaCap.file}`, `dsp-assets/models/mesdrec/${initialMesaCap.file}`).catch(() => {});
         if (initialOrngCap) await ensureVfsFile(`/assets/models/orngrv/${initialOrngCap.file}`, `dsp-assets/models/orngrv/${initialOrngCap.file}`).catch(() => {});
+        if (initialMrshJt100Cap) await ensureVfsFile(`/assets/models/mrshjt100/${initialMrshJt100Cap.file}`, `dsp-assets/models/mrshjt100/${initialMrshJt100Cap.file}`).catch(() => {});
+        if (initialMrshPlexiCap) await ensureVfsFile(`/assets/models/mrshplexi/${initialMrshPlexiCap.file}`, `dsp-assets/models/mrshplexi/${initialMrshPlexiCap.file}`).catch(() => {});
+        if (initialMrshJc800Cap) await ensureVfsFile(`/assets/models/mrshjc800/${initialMrshJc800Cap.file}`, `dsp-assets/models/mrshjc800/${initialMrshJc800Cap.file}`).catch(() => {});
         if (slot === 'ampA' && m.skin) {
           await sendWorkletCmd('setSkinMode', { mode: m.skin });
           await sendWorkletCmd('setParamsBatch', {
@@ -1948,6 +2105,9 @@ export async function wasmRpc(method, args = {}) {
         if (isTrTcl) ensureTrTclBankLoaded().catch(() => {});
         if (isMesa) ensureMesaBankLoaded().catch(() => {});
         if (isOrng) ensureOrngBankLoaded().catch(() => {});
+        if (isMrshJt100) ensureMrshJt100BankLoaded().catch(() => {});
+        if (isMrshPlexi) ensureMrshPlexiBankLoaded().catch(() => {});
+        if (isMrshJc800) ensureMrshJc800BankLoaded().catch(() => {});
         if (matchCab && m.defaultIr) {
           const ir = findIr(m.defaultIr);
           if (ir) {
@@ -1978,6 +2138,9 @@ export async function wasmRpc(method, args = {}) {
           : initialTrTclCap ? `/assets/models/trtcl/${initialTrTclCap.file}`
           : initialMesaCap ? `/assets/models/mesdrec/${initialMesaCap.file}`
           : initialOrngCap ? `/assets/models/orngrv/${initialOrngCap.file}`
+          : initialMrshJt100Cap ? `/assets/models/mrshjt100/${initialMrshJt100Cap.file}`
+          : initialMrshPlexiCap ? `/assets/models/mrshplexi/${initialMrshPlexiCap.file}`
+          : initialMrshJc800Cap ? `/assets/models/mrshjc800/${initialMrshJc800Cap.file}`
           : m.fullPath;
         const offlineName = initialVh4Cap ? `Diezel VH4 · ${initialVh4Cap.tag}`
           : initialMtchCap ? `Matchless HC-30 · ${initialMtchCap.tag}`
@@ -1993,6 +2156,9 @@ export async function wasmRpc(method, args = {}) {
           : initialTrTclCap ? `Two-Rock Traditional Clean · ${initialTrTclCap.tag}`
           : initialMesaCap ? `Mesa Dual Rectifier · ${initialMesaCap.tag}`
           : initialOrngCap ? `Orange Rockerverb 100 · ${initialOrngCap.tag}`
+          : initialMrshJt100Cap ? `Marshall JTM 45/100 · ${initialMrshJt100Cap.tag}`
+          : initialMrshPlexiCap ? `Marshall Purple Plexi · ${initialMrshPlexiCap.tag}`
+          : initialMrshJc800Cap ? `Marshall JCM 800 · ${initialMrshJc800Cap.tag}`
           : m.name;
         const isNonSlim = isTrCrs || isTrOd50 || isTrTcl || isOrng;
         state.telemetry[slot] = {
@@ -2000,7 +2166,7 @@ export async function wasmRpc(method, args = {}) {
           loaded: true,
           path: offlinePath,
           name: offlineName,
-          architecture: isNonSlim ? 'WaveNet' : (isTrSxs || isMesa ? 'SlimmableContainer' : m.architecture),
+          architecture: isNonSlim ? 'WaveNet' : (isTrSxs || isMesa || isMrshJt100 || isMrshPlexi || isMrshJc800 ? 'SlimmableContainer' : m.architecture),
           slimmable: !isNonSlim,
           a2Full: (state.params[slot === 'ampB' ? 'ampBA2Full' : 'ampAA2Full'] ?? 1) >= 0.5,
           skinHint: m.skin,
@@ -2335,6 +2501,33 @@ export async function wasmRpc(method, args = {}) {
             await ensureVfsFile(`/assets/models/orngrv/${cap.file}`, `dsp-assets/models/orngrv/${cap.file}`).catch(() => {});
           }
           ensureOrngBankLoaded().catch(() => {});
+        }
+        const usesMrshJt100 = aPath.includes('marshall-jtm100') || bPath.includes('marshall-jtm100') || aPath.includes('/mrshjt100/') || bPath.includes('/mrshjt100/');
+        if (usesMrshJt100) {
+          const cap = resolveMrshJt100CaptureJs(state.params, -1);
+          if (cap) {
+            lastMirroredMrshJt100Idx = cap.index;
+            await ensureVfsFile(`/assets/models/mrshjt100/${cap.file}`, `dsp-assets/models/mrshjt100/${cap.file}`).catch(() => {});
+          }
+          ensureMrshJt100BankLoaded().catch(() => {});
+        }
+        const usesMrshPlexi = aPath.includes('marshall-plexi-purple') || bPath.includes('marshall-plexi-purple') || aPath.includes('marshall-jmp') || bPath.includes('marshall-jmp') || aPath.includes('/mrshplexi/') || bPath.includes('/mrshplexi/');
+        if (usesMrshPlexi) {
+          const cap = resolveMrshPlexiCaptureJs(state.params, -1);
+          if (cap) {
+            lastMirroredMrshPlexiIdx = cap.index;
+            await ensureVfsFile(`/assets/models/mrshplexi/${cap.file}`, `dsp-assets/models/mrshplexi/${cap.file}`).catch(() => {});
+          }
+          ensureMrshPlexiBankLoaded().catch(() => {});
+        }
+        const usesMrshJc800 = aPath.includes('marshall-jcm800') || bPath.includes('marshall-jcm800') || aPath.includes('/mrshjc800/') || bPath.includes('/mrshjc800/');
+        if (usesMrshJc800) {
+          const cap = resolveMrshJc800CaptureJs(state.params, -1);
+          if (cap) {
+            lastMirroredMrshJc800Idx = cap.index;
+            await ensureVfsFile(`/assets/models/mrshjc800/${cap.file}`, `dsp-assets/models/mrshjc800/${cap.file}`).catch(() => {});
+          }
+          ensureMrshJc800BankLoaded().catch(() => {});
         }
 
         if (aPath) await sendWorkletCmd('loadAmpModel', { slot: 0, path: aPath });

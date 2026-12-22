@@ -1,7 +1,7 @@
 // Authentic Two-Rock Classic Reverb Signature Front-Panel Interactive Overlay
 // Exact coordinates locked to scratch/master_tworock_assets.py SPECS['tworock_classic'].
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=f066e370ce';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=b21510a3b9';
 
 export const TR_CRS_PLATE = {
   left: 14.29,
@@ -41,12 +41,12 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
     <div class="amp-jack-socket active" style="left:${jackPt.leftPct.toFixed(2)}%;top:${jackPt.topPct.toFixed(2)}%;">
-      <img src="assets/hw/jack_socket.webp?v=f066e370ce" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=b21510a3b9" alt="" draggable="false" />
     </div>
   `;
   const cableImg = cableEl.querySelector('img');
-  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_left.webp?v=f066e370ce')) {
-    cableImg.src = 'assets/hw/cable_plug_left.webp?v=f066e370ce';
+  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_left.webp?v=b21510a3b9')) {
+    cableImg.src = 'assets/hw/cable_plug_left.webp?v=b21510a3b9';
   }
   cableEl.style.left = `${jackPt.leftPct.toFixed(2)}%`;
   cableEl.style.top = `${jackPt.topPct.toFixed(2)}%`;
@@ -62,7 +62,7 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     btn.setAttribute('aria-label', label);
     btn.title = label;
     const img = document.createElement('img');
-    img.src = 'assets/hw/toggle_down.webp?v=f066e370ce';
+    img.src = 'assets/hw/toggle_down.webp?v=b21510a3b9';
     img.alt = label;
     img.draggable = false;
     btn.appendChild(img);
@@ -92,7 +92,7 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   gsBtn.className = 'tr-mini-toggle-btn';
   gsBtn.setAttribute('aria-label', 'Gain Structure (Low / Mid / High)');
   const gsImg = document.createElement('img');
-  gsImg.src = 'assets/hw/toggle_up.webp?v=f066e370ce';
+  gsImg.src = 'assets/hw/toggle_up.webp?v=b21510a3b9';
   gsImg.alt = 'Gain Structure';
   gsImg.draggable = false;
   gsBtn.appendChild(gsImg);
@@ -121,7 +121,7 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/tworock_silver.webp?v=f066e370ce',
+      sprite: 'assets/knobs/tworock_silver.webp?v=b21510a3b9',
       sizePx: 38,
       showTicks: false,
       hideLabel: true,
@@ -142,7 +142,7 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   pwrBtn.className = 'tr-power-toggle-btn';
   pwrBtn.setAttribute('aria-label', 'Power / WaveNet Capture Status');
   const pwrImg = document.createElement('img');
-  pwrImg.src = 'assets/hw/toggle_up.webp?v=f066e370ce';
+  pwrImg.src = 'assets/hw/toggle_up.webp?v=b21510a3b9';
   pwrImg.alt = 'Power';
   pwrImg.draggable = false;
   pwrBtn.appendChild(pwrImg);
@@ -159,7 +159,7 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   jewelBtn.id = 'btn-trcrs-jewel';
   jewelBtn.className = 'tr-jewel-btn';
   jewelBtn.setAttribute('aria-label', 'Pilot Jewel');
-  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-blue" src="assets/hw/jewel_blue.webp?v=f066e370ce" alt="Power" draggable="false" />`;
+  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-blue" src="assets/hw/jewel_blue.webp?v=b21510a3b9" alt="Power" draggable="false" />`;
   jewelHost.appendChild(jewelBtn);
   jewelBtn.addEventListener('click', () => {
     const key = `${prefix}A2Full`;
@@ -172,7 +172,7 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/tworock_silver.webp?v=f066e370ce',
+      sprite: 'assets/knobs/tworock_silver.webp?v=b21510a3b9',
       sizePx: 15,
       showTicks: false,
       hideLabel: true,
@@ -194,15 +194,15 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     toggles.forEach((t) => {
       const on = (p[t.paramId] ?? 0) >= 0.5;
       const up = t.invertVisual ? !on : on;
-      t.img.src = up ? 'assets/hw/toggle_up.webp?v=f066e370ce' : 'assets/hw/toggle_down.webp?v=f066e370ce';
+      t.img.src = up ? 'assets/hw/toggle_up.webp?v=b21510a3b9' : 'assets/hw/toggle_down.webp?v=b21510a3b9';
       t.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
     gsBtn.classList.toggle('tr-gs-mid', gs === 1);
-    gsImg.src = gs === 0 ? 'assets/hw/toggle_down.webp?v=f066e370ce' : 'assets/hw/toggle_up.webp?v=f066e370ce';
+    gsImg.src = gs === 0 ? 'assets/hw/toggle_down.webp?v=b21510a3b9' : 'assets/hw/toggle_up.webp?v=b21510a3b9';
     gsBtn.title = `Gain Structure: ${['LOW', 'MID', 'HIGH'][gs]} (click to cycle)`;
 
-    pwrImg.src = isFull ? 'assets/hw/toggle_up.webp?v=f066e370ce' : 'assets/hw/toggle_down.webp?v=f066e370ce';
+    pwrImg.src = isFull ? 'assets/hw/toggle_up.webp?v=b21510a3b9' : 'assets/hw/toggle_down.webp?v=b21510a3b9';
     jewelBtn.classList.toggle('is-lite', !isFull);
     jewelBtn.title = 'Two-Rock Classic Reverb Signature (NAM WaveNet DI)';
 

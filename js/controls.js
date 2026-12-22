@@ -249,7 +249,7 @@ export class KnobRegistry {
     const {
       id,
       label,
-      sprite = 'assets/knobs/marshall_gold.webp?v=f066e370ce',
+      sprite = 'assets/knobs/marshall_gold.webp?v=b21510a3b9',
       sizePx = 40,
       cssSize = '',
       min = 0,
@@ -408,12 +408,12 @@ export class KnobRegistry {
 
     const resolveSrc = (isOn) => {
       if (variant === 'rocker-red') {
-        return isOn ? 'assets/hw/rocker_red_on.webp?v=f066e370ce' : 'assets/hw/rocker_red_off.webp?v=f066e370ce';
+        return isOn ? 'assets/hw/rocker_red_on.webp?v=b21510a3b9' : 'assets/hw/rocker_red_off.webp?v=b21510a3b9';
       }
       if (variant === 'rocker-amber') {
-        return isOn ? 'assets/hw/rocker_amber_on.webp?v=f066e370ce' : 'assets/hw/rocker_amber_off.webp?v=f066e370ce';
+        return isOn ? 'assets/hw/rocker_amber_on.webp?v=b21510a3b9' : 'assets/hw/rocker_amber_off.webp?v=b21510a3b9';
       }
-      return isOn ? 'assets/hw/toggle_up.webp?v=f066e370ce' : 'assets/hw/toggle_down.webp?v=f066e370ce';
+      return isOn ? 'assets/hw/toggle_up.webp?v=b21510a3b9' : 'assets/hw/toggle_down.webp?v=b21510a3b9';
     };
 
     const render = (v) => {
@@ -451,7 +451,7 @@ export class KnobRegistry {
       step = 0.1,
       unit = 'dB',
       decimals = 1,
-      capSprite = 'assets/hw/fader_cap.webp?v=f066e370ce',
+      capSprite = 'assets/hw/fader_cap.webp?v=b21510a3b9',
       onUiUpdate = null,
       onUserAdjust = null,
     } = cfg;

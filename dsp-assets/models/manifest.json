@@ -166,9 +166,9 @@
     {
       "id": "marshall-jcm800",
       "file": "marshall-jcm800.nam",
-      "name": "Marshall JCM800 2203",
+      "name": "Marshall JCM 800 2203 Dynamic",
       "make": "Marshall",
-      "model": "JCM800 2203",
+      "model": "JCM 800 / JMP 2203 100W",
       "badge": "JCM 800",
       "gearType": "amp",
       "skin": "marshall_jcm800",
@@ -177,9 +177,9 @@
       "architecture": "NAM A2 (Slimmable)",
       "defaultIr": "ya-mrsh-412-mv30.vfcab",
       "isArchetype": true,
-      "description": "Public TONE3000 MIT NAM A2 capture of the iconic '80s British hard-rock 2203 stack.",
+      "description": "41-capture Amalgam Audio NAM A2 dynamic matrix of a 1975 Marshall JMP/JCM800 2203 100W (HIGH/LOW inputs, +8 dB Boost & Timmy).",
       "sourceUrl": "https://github.com/tone-3000/nam-wasm/blob/main/library/models/jcm.nam",
-      "license": "MIT"
+      "license": "User Supplied (Amalgam Audio)"
     },
     {
       "id": "peavey-5150",
@@ -432,6 +432,38 @@
       "description": "NAM A2 Slimmable classic mid-hump green overdrive pedal capture.",
       "sourceUrl": "https://github.com/0xtam225/namstack-oss",
       "license": "Public TONE3000"
+    },
+    {
+      "id": "marshall-jtm100",
+      "file": "marshall-jtm100.nam",
+      "name": "Marshall JTM 45/100 Super 100 Dynamic",
+      "make": "Marshall",
+      "model": "JTM 45/100 Super 100",
+      "badge": "JTM 45/100",
+      "category": "Classic Rock",
+      "skin": "marshall_jtm100",
+      "knobStyle": "marshall_silver",
+      "architecture": "NAM A2 (Slimmable)",
+      "defaultIr": "ya-fdmn-412-m25-v30.vfcab",
+      "isArchetype": true,
+      "description": "40-capture Amalgam Audio NAM A2 dynamic matrix of a 1966 Marshall JTM 45/100 Super 100 (CH I & Jumpered, Schaffer/Timmy/Klon/Fuzz Face).",
+      "license": "User Supplied (Amalgam Audio)"
+    },
+    {
+      "id": "marshall-plexi-purple",
+      "file": "marshall-plexi-purple.nam",
+      "name": "Marshall Purple Plexi JMP 50 ('68/'74)",
+      "make": "Marshall",
+      "model": "Purple Plexi JMP 50",
+      "badge": "PURPLE PLEXI",
+      "category": "Classic Rock",
+      "skin": "marshall_plexi_purple",
+      "knobStyle": "marshall_gold",
+      "architecture": "NAM A2 (Slimmable)",
+      "defaultIr": "ya-mrsh-412-t75.vfcab",
+      "isArchetype": true,
+      "description": "18-capture Tone Junkie NAM A2 dynamic matrix of 1968 Gold Plexi & 1974 Aluminum Purple Tolex JMP 50 heads (Bright, Normal & Jumpered).",
+      "license": "User Supplied (Tone Junkie)"
     }
   ],
   "irs": [
@@ -834,6 +866,54 @@
       "cabSkin": "cab_marshall_4x12",
       "speaker": "4x12 Greenback G12M-25W",
       "source": "Amalgam Audio ORNG RV100 Pack (48 kHz)"
+    },
+    {
+      "id": "mrsh-4x12-g12h30-55hz-puls-v4",
+      "file": "mrsh-4x12-g12h30-55hz-puls-v4.wav",
+      "name": "Marshall 4x12 G12H30 55Hz (V4)",
+      "cabSkin": "cab_marshall_4x12",
+      "speaker": "4x12 Celestion G12H30 55Hz",
+      "source": "Amalgam Audio MRSH JT100 Pack (48 kHz)"
+    },
+    {
+      "id": "mrsh-4x12-g12h30-55hz-puls-v5",
+      "file": "mrsh-4x12-g12h30-55hz-puls-v5.wav",
+      "name": "Marshall 4x12 G12H30 55Hz (V5)",
+      "cabSkin": "cab_marshall_4x12",
+      "speaker": "4x12 Celestion G12H30 55Hz",
+      "source": "Amalgam Audio MRSH JT100 Pack (48 kHz)"
+    },
+    {
+      "id": "mrsh-4x12-g12-65",
+      "file": "mrsh-4x12-g12-65.wav",
+      "name": "Marshall 4x12 G12-65",
+      "cabSkin": "cab_marshall_4x12",
+      "speaker": "4x12 Celestion G12-65",
+      "source": "Amalgam Audio MRSH JC800 Pack (48 kHz)"
+    },
+    {
+      "id": "mrsh-4x12-g12-65-6k",
+      "file": "mrsh-4x12-g12-65-6k.wav",
+      "name": "Marshall 4x12 G12-65 (6K)",
+      "cabSkin": "cab_marshall_4x12",
+      "speaker": "4x12 Celestion G12-65",
+      "source": "Amalgam Audio MRSH JC800 Pack (48 kHz)"
+    },
+    {
+      "id": "mrsh-4x12-g12h30-55hz-puls",
+      "file": "mrsh-4x12-g12h30-55hz-puls.wav",
+      "name": "Marshall 4x12 G12H30 55Hz Puls",
+      "cabSkin": "cab_marshall_4x12",
+      "speaker": "4x12 Celestion G12H30 55Hz",
+      "source": "Amalgam Audio MRSH JC800 Pack (48 kHz)"
+    },
+    {
+      "id": "mrsh-4x12-g12h30-75hz-puls",
+      "file": "mrsh-4x12-g12h30-75hz-puls.wav",
+      "name": "Marshall 4x12 G12H30 75Hz Puls",
+      "cabSkin": "cab_marshall_4x12",
+      "speaker": "4x12 Celestion G12H30 75Hz",
+      "source": "Amalgam Audio MRSH JC800 Pack (48 kHz)"
     }
   ]
 }
