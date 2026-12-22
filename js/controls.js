@@ -134,6 +134,7 @@ export class KnobRegistry {
   constructor(onParamChange) {
     this.onParamChange = onParamChange;
     this.controls = new Map();
+    this.afterApplyListeners = [];
   }
 
   createStudioDial(hostEl, cfg) {
@@ -248,7 +249,7 @@ export class KnobRegistry {
     const {
       id,
       label,
-      sprite = 'assets/knobs/marshall_gold.webp?v=272cc3aefc',
+      sprite = 'assets/knobs/marshall_gold.webp?v=f066e370ce',
       sizePx = 40,
       cssSize = '',
       min = 0,
@@ -407,12 +408,12 @@ export class KnobRegistry {
 
     const resolveSrc = (isOn) => {
       if (variant === 'rocker-red') {
-        return isOn ? 'assets/hw/rocker_red_on.webp?v=272cc3aefc' : 'assets/hw/rocker_red_off.webp?v=272cc3aefc';
+        return isOn ? 'assets/hw/rocker_red_on.webp?v=f066e370ce' : 'assets/hw/rocker_red_off.webp?v=f066e370ce';
       }
       if (variant === 'rocker-amber') {
-        return isOn ? 'assets/hw/rocker_amber_on.webp?v=272cc3aefc' : 'assets/hw/rocker_amber_off.webp?v=272cc3aefc';
+        return isOn ? 'assets/hw/rocker_amber_on.webp?v=f066e370ce' : 'assets/hw/rocker_amber_off.webp?v=f066e370ce';
       }
-      return isOn ? 'assets/hw/toggle_up.webp?v=272cc3aefc' : 'assets/hw/toggle_down.webp?v=272cc3aefc';
+      return isOn ? 'assets/hw/toggle_up.webp?v=f066e370ce' : 'assets/hw/toggle_down.webp?v=f066e370ce';
     };
 
     const render = (v) => {
@@ -450,7 +451,7 @@ export class KnobRegistry {
       step = 0.1,
       unit = 'dB',
       decimals = 1,
-      capSprite = 'assets/hw/fader_cap.webp?v=272cc3aefc',
+      capSprite = 'assets/hw/fader_cap.webp?v=f066e370ce',
       onUiUpdate = null,
       onUserAdjust = null,
     } = cfg;
@@ -591,6 +592,10 @@ export class KnobRegistry {
     this.controls.set(id, { type: 'custom', setValue: setValueFn });
   }
 
+  onAfterApply(fn) {
+    if (typeof fn === 'function') this.afterApplyListeners.push(fn);
+  }
+
   applyAll(paramsObj) {
     if (!paramsObj) return;
     for (const [id, ctrl] of this.controls.entries()) {
@@ -598,6 +603,7 @@ export class KnobRegistry {
         ctrl.setValue(Number(paramsObj[id]));
       }
     }
+    for (const fn of this.afterApplyListeners) fn(paramsObj);
   }
 }
 

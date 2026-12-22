@@ -12,13 +12,13 @@ export function buildEqView(root, ctx) {
 
   root.innerHTML = `
     <div class="eq-stage-canvas" id="eq-stage-canvas">
-      <img class="eq-rack-scene-img" src="assets/stages/eq_rack_scene.webp?v=272cc3aefc" alt="5-Band Studio Graphic EQ Chassis" draggable="false" />
+      <img class="eq-rack-scene-img" src="assets/stages/eq_rack_scene.webp?v=f066e370ce" alt="5-Band Studio Graphic EQ Chassis" draggable="false" />
 
       <!-- Physical Panel Controls OUTSIDE the Analyzer Glass -->
       <div class="fx-hole-ctrl" style="left:16.38%;top:49.95%;"><div id="ctrl-geqEnabled"></div></div>
       <div class="fx-hole-ctrl" style="left:19.71%;top:49.65%;">
         <button id="led-geqEnabled" class="pedal-led-btn rack-led" type="button" aria-label="Toggle Graphic EQ Power LED">
-          <img src="assets/hw/led_amber_on.webp?v=272cc3aefc" alt="" draggable="false" />
+          <img src="assets/hw/led_amber_on.webp?v=f066e370ce" alt="" draggable="false" />
         </button>
       </div>
       <div class="fx-hole-ctrl" style="left:22.62%;top:49.86%;">
@@ -138,7 +138,7 @@ export function buildEqView(root, ctx) {
     const on = v >= 0.5;
     baseGeCtrl?.setValue(v);
     ledBtn.classList.toggle('on', on);
-    if (ledImg) ledImg.src = on ? 'assets/hw/led_amber_on.webp?v=272cc3aefc' : 'assets/hw/led_amber_off.webp?v=272cc3aefc';
+    if (ledImg) ledImg.src = on ? 'assets/hw/led_amber_on.webp?v=f066e370ce' : 'assets/hw/led_amber_off.webp?v=f066e370ce';
     eqStateTag.textContent = on ? 'ACTIVE' : 'BYPASSED';
     drawEqCurve();
   }
@@ -161,7 +161,7 @@ export function buildEqView(root, ctx) {
       step: 0.1,
       unit: 'dB',
       decimals: 1,
-      capSprite: 'assets/hw/fader_cap.webp?v=272cc3aefc',
+      capSprite: 'assets/hw/fader_cap.webp?v=f066e370ce',
       onUiUpdate: () => drawEqCurve(),
       onUserAdjust: ensureEqOn,
     });

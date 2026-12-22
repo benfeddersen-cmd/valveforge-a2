@@ -1,6 +1,6 @@
 // Dual-transport bridge: JUCE 8 native WebView backend OR WebAssembly AudioWorklet OR HTTP Preview Server.
 
-import { audioIoApi, isWasmRuntime, subscribeWasmTelemetry, wasmRpc } from './wasmRigBackend.js?v=272cc3aefc';
+import { audioIoApi, isWasmRuntime, subscribeWasmTelemetry, wasmRpc } from './wasmRigBackend.js?v=f066e370ce';
 
 const isJuceWebView = () => Boolean(window.__JUCE__ && window.__JUCE__.backend);
 const hasRealtimeAudioEngine = () => isJuceWebView() || isWasmRuntime();

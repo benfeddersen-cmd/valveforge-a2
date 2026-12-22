@@ -9,14 +9,14 @@ import {
   rpc,
   setLatestTelemetry,
   subscribeTelemetry,
-} from './bridge.js?v=272cc3aefc';
-import { KnobRegistry, VerticalLedMeter } from './controls.js?v=272cc3aefc';
-import { buildAmpView } from './views/ampView.js?v=272cc3aefc';
-import { buildPedalsView } from './views/pedalsView.js?v=272cc3aefc';
-import { buildCabsView } from './views/cabsView.js?v=272cc3aefc';
-import { buildEqView } from './views/eqView.js?v=272cc3aefc';
-import { buildFxView } from './views/fxView.js?v=272cc3aefc';
-import { setupVaultModal } from './views/vaultModal.js?v=272cc3aefc';
+} from './bridge.js?v=f066e370ce';
+import { KnobRegistry, VerticalLedMeter } from './controls.js?v=f066e370ce';
+import { buildAmpView } from './views/ampView.js?v=f066e370ce';
+import { buildPedalsView } from './views/pedalsView.js?v=f066e370ce';
+import { buildCabsView } from './views/cabsView.js?v=f066e370ce';
+import { buildEqView } from './views/eqView.js?v=f066e370ce';
+import { buildFxView } from './views/fxView.js?v=f066e370ce';
+import { setupVaultModal } from './views/vaultModal.js?v=f066e370ce';
 
 const RES_PRESETS = {
   auto: null,
@@ -45,6 +45,7 @@ let cabsViewApi = null;
 let eqViewApi = null;
 let fxViewApi = null;
 let vaultApi = null;
+let syncFxTabDot = () => {};
 
 const pendingParamTimers = new Map();
 const pendingParamValues = new Map();
@@ -195,6 +196,13 @@ function flushParamRpc(id) {
 
 function setParam(id, value) {
   state.params[id] = value;
+  if ((id === 'chorusEnabled' || id === 'delayEnabled' || id === 'reverbEnabled') && value >= 0.5 && (state.params.fxEnabled ?? 1) < 0.5) {
+    knobs.controls.get('fxEnabled')?.setValue(1);
+    setParam('fxEnabled', 1);
+  }
+  if (id === 'fxEnabled' || id === 'chorusEnabled' || id === 'delayEnabled' || id === 'reverbEnabled') {
+    syncFxTabDot();
+  }
   if (id === 'geqEnabled') {
     eqViewApi?.drawEqCurve();
   }
@@ -443,7 +451,7 @@ function buildTopUtilityControls() {
   knobs.registerCustom('dualChainEnabled', syncModeRadio);
 
   const fxDot = document.getElementById('tab-fx-dot');
-  const syncFxTabDot = () => {
+  syncFxTabDot = () => {
     if (!fxDot) return;
     const masterOn = (state.params.fxEnabled ?? 1) >= 0.5;
     const anyUnit = (state.params.chorusEnabled ?? 0) >= 0.5
@@ -452,9 +460,7 @@ function buildTopUtilityControls() {
     fxDot.classList.toggle('active', masterOn && anyUnit);
     fxDot.classList.toggle('bypassed', !masterOn);
   };
-  ['fxEnabled', 'chorusEnabled', 'delayEnabled', 'reverbEnabled'].forEach((pid) => {
-    knobs.registerCustom(pid, syncFxTabDot);
-  });
+  knobs.onAfterApply(() => syncFxTabDot());
   syncFxTabDot();
 
   const tabFx = document.getElementById('tab-fx');
