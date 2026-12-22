@@ -2,7 +2,8 @@
 // A2 Full/Lite & 15W/7W toggles, PRESENCE/MASTER, [CLEAN] (BASS/MID/TREB + Pull-Boost/VOL),
 // [LEAD] (BASS/MID/TREB + Pull-Overdrive/GAIN), LEAD/CLEAN toggle + red/blue micro-LEDs, and right-side jack.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=0aca8a286e';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=e87b779c82';
+import { placeAmpCable } from './ampCableRenderer.js?v=e87b779c82';
 
 export const PRS_PLATE = {
   left: 23.0,
@@ -43,17 +44,10 @@ export function renderPrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
     <div class="amp-jack-socket active" style="left:${jackPt.leftPct.toFixed(2)}%;top:${jackPt.topPct.toFixed(2)}%;">
-      <img src="assets/hw/jack_socket.webp?v=0aca8a286e" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=e87b779c82" alt="" draggable="false" />
     </div>
   `;
-  const cableImg = cableEl.querySelector('img');
-  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_right.webp?v=0aca8a286e')) {
-    cableImg.src = 'assets/hw/cable_plug_right.webp?v=0aca8a286e';
-  }
-  cableEl.style.left = `${jackPt.leftPct.toFixed(2)}%`;
-  cableEl.style.top = `${jackPt.topPct.toFixed(2)}%`;
-  cableEl.classList.remove('flip-x');
-  cableEl.style.transform = 'translate(-49.9%, -5.04%)';
+  placeAmpCable(cableEl, { skin: 'prs_mt15', leftPct: jackPt.leftPct, topPct: jackPt.topPct, side: 'right' });
 
   // Power (A2 Full/Lite) & Standby (15W Full / 7W Half)
   const a2Host = placeAt(plateOverlay, 5.4, 59.0, 'prs-abs-control prs-toggle-host');
@@ -72,7 +66,7 @@ export function renderPrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
   pwrModeBtn.className = 'hw-sprite-switch toggle prs-toggle-btn';
   pwrModeBtn.setAttribute('aria-label', 'Power Mode (15W Full / 7W Half)');
   const pwrModeImg = document.createElement('img');
-  pwrModeImg.src = 'assets/hw/toggle_up.webp?v=0aca8a286e';
+  pwrModeImg.src = 'assets/hw/toggle_up.webp?v=e87b779c82';
   pwrModeImg.alt = '15W / 7W';
   pwrModeImg.draggable = false;
   pwrModeBtn.appendChild(pwrModeImg);
@@ -104,8 +98,8 @@ export function renderPrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/soldano_fluted.webp?v=0aca8a286e',
-      sizePx: 30,
+      sprite: 'assets/knobs/prs_mt15_black.webp?v=e87b779c82',
+      sizePx: 25,
       showTicks: false,
       hideLabel: true,
       min: 0,
@@ -168,7 +162,7 @@ export function renderPrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
   chBtn.className = 'hw-sprite-switch toggle prs-mini-toggle-btn';
   chBtn.setAttribute('aria-label', 'MT 15 Channel (Lead / Clean)');
   const chImg = document.createElement('img');
-  chImg.src = 'assets/hw/toggle_up.webp?v=0aca8a286e';
+  chImg.src = 'assets/hw/toggle_up.webp?v=e87b779c82';
   chImg.alt = 'Channel';
   chImg.draggable = false;
   chBtn.appendChild(chImg);
@@ -184,7 +178,7 @@ export function renderPrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/soldano_fluted.webp?v=0aca8a286e',
+      sprite: 'assets/knobs/prs_mt15_black.webp?v=e87b779c82',
       sizePx: 15,
       showTicks: false,
       hideLabel: true,
@@ -203,11 +197,11 @@ export function renderPrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
     const isCleanBst = (ctx.state.params.prsCleanBoost ?? 0) >= 0.5;
     const isLeadOd = (ctx.state.params.prsLeadOverdrive ?? 0) >= 0.5;
 
-    pwrModeImg.src = isHalf ? 'assets/hw/toggle_down.webp?v=0aca8a286e' : 'assets/hw/toggle_up.webp?v=0aca8a286e';
+    pwrModeImg.src = isHalf ? 'assets/hw/toggle_down.webp?v=e87b779c82' : 'assets/hw/toggle_up.webp?v=e87b779c82';
     pwrModeBtn.setAttribute('aria-pressed', isHalf ? 'true' : 'false');
     pwrModeBtn.title = isHalf ? 'Power Mode: 7W Half Power (Down)' : 'Power Mode: 15W Full Power (Up)';
 
-    chImg.src = ch === 1 ? 'assets/hw/toggle_up.webp?v=0aca8a286e' : 'assets/hw/toggle_down.webp?v=0aca8a286e';
+    chImg.src = ch === 1 ? 'assets/hw/toggle_up.webp?v=e87b779c82' : 'assets/hw/toggle_down.webp?v=e87b779c82';
     chBtn.setAttribute('aria-pressed', ch === 1 ? 'true' : 'false');
     chBtn.title = ch === 1 ? 'Channel: LEAD (Up)' : 'Channel: CLEAN (Down)';
 

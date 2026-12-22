@@ -3,7 +3,8 @@
 // Uses glossy black Dumble/Two-Rock pointer knobs matching reference photo,
 // real ON/STANDBY mute, BYPASS dimming, cascading Clean Gain active in Lead mode.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=0aca8a286e';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=e87b779c82';
+import { placeAmpCable } from './ampCableRenderer.js?v=e87b779c82';
 
 export const TR_TS1_PLATE = {
   left: 21.7,
@@ -43,18 +44,10 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
     <div class="amp-jack-socket active" style="left:${jackPt.leftPct.toFixed(2)}%;top:${jackPt.topPct.toFixed(2)}%;">
-      <img src="assets/hw/jack_socket.webp?v=0aca8a286e" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=e87b779c82" alt="" draggable="false" />
     </div>
   `;
-  const cableImg = cableEl.querySelector('img');
-  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_left.webp?v=0aca8a286e')) {
-    cableImg.src = 'assets/hw/cable_plug_left.webp?v=0aca8a286e';
-  }
-  cableEl.style.left = `${jackPt.leftPct.toFixed(2)}%`;
-  cableEl.style.top = `${jackPt.topPct.toFixed(2)}%`;
-  cableEl.style.width = '';
-  cableEl.classList.remove('flip-x');
-  cableEl.style.transform = 'translate(-49.9%, -5.04%)';
+  placeAmpCable(cableEl, { skin: 'tworock_ts1', leftPct: jackPt.leftPct, topPct: jackPt.topPct, side: 'left' });
 
   const makeToggle = (id, u, v, paramId, label, invertVisual = false) => {
     const host = placeAt(plateOverlay, u, v, 'tr-abs-control');
@@ -65,7 +58,7 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     btn.setAttribute('aria-label', label);
     btn.title = label;
     const img = document.createElement('img');
-    img.src = 'assets/hw/toggle_down.webp?v=0aca8a286e';
+    img.src = 'assets/hw/toggle_down.webp?v=e87b779c82';
     img.alt = label;
     img.draggable = false;
     btn.appendChild(img);
@@ -113,13 +106,13 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     { id: 'trTs1Presence',   label: 'Presence',    u: 71.8, def: 7.0 },
   ];
   for (const kd of knobDefs) {
-    const host = placeAt(plateOverlay, kd.u, 67.0, 'tr-abs-control tr-knob-host');
+    const host = placeAt(plateOverlay, kd.u, 69.0, 'tr-abs-control tr-knob-host');
     host.dataset.pid = kd.id;
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/tworock_ts1_black.webp?v=0aca8a286e',
-      sizePx: 46,
+      sprite: 'assets/knobs/tworock_ts1_black.webp?v=e87b779c82',
+      sizePx: 33,
       showTicks: false,
       hideLabel: true,
       min: 0,
@@ -139,7 +132,7 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   pwrBtn.className = 'tr-power-toggle-btn';
   pwrBtn.setAttribute('aria-label', 'ON / STANDBY Mute');
   const pwrImg = document.createElement('img');
-  pwrImg.src = 'assets/hw/toggle_up.webp?v=0aca8a286e';
+  pwrImg.src = 'assets/hw/toggle_up.webp?v=e87b779c82';
   pwrImg.alt = 'Power';
   pwrImg.draggable = false;
   pwrBtn.appendChild(pwrImg);
@@ -157,17 +150,16 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   jewelBtn.id = 'btn-trts1-jewel';
   jewelBtn.className = 'tr-jewel-btn';
   jewelBtn.setAttribute('aria-label', 'Pilot Indicator / Standby Toggle');
-  jewelBtn.innerHTML = `<img class="tr-chrome-led" src="assets/hw/tworock_led_on.webp?v=0aca8a286e" alt="Power" draggable="false" />`;
+  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-red" src="assets/hw/jewel_red.webp?v=e87b779c82" alt="Power" draggable="false" />`;
   jewelHost.appendChild(jewelBtn);
   jewelBtn.addEventListener('click', toggleStandby);
-  const ledImg = jewelBtn.querySelector('img');
 
   if (isDual) {
     const panHost = placeAt(plateOverlay, 95.8, 84.0, 'tr-abs-control tr-knob-host');
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/tworock_ts1_black.webp?v=0aca8a286e',
+      sprite: 'assets/knobs/tworock_ts1_black.webp?v=e87b779c82',
       sizePx: 18,
       showTicks: false,
       hideLabel: true,
@@ -190,13 +182,12 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     toggles.forEach((t) => {
       const on = (p[t.paramId] ?? 0) >= 0.5;
       const up = t.invertVisual ? !on : on;
-      t.img.src = up ? 'assets/hw/toggle_up.webp?v=0aca8a286e' : 'assets/hw/toggle_down.webp?v=0aca8a286e';
+      t.img.src = up ? 'assets/hw/toggle_up.webp?v=e87b779c82' : 'assets/hw/toggle_down.webp?v=e87b779c82';
       t.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
-    pwrImg.src = isStby ? 'assets/hw/toggle_down.webp?v=0aca8a286e' : 'assets/hw/toggle_up.webp?v=0aca8a286e';
+    pwrImg.src = isStby ? 'assets/hw/toggle_down.webp?v=e87b779c82' : 'assets/hw/toggle_up.webp?v=e87b779c82';
     pwrBtn.title = isStby ? 'STANDBY (Muted — click for ON)' : 'ON (Active — click for STANDBY mute)';
-    ledImg.src = isStby ? 'assets/hw/tworock_led_off.webp?v=0aca8a286e' : 'assets/hw/tworock_led_on.webp?v=0aca8a286e';
     jewelBtn.classList.toggle('is-lite', isStby);
     jewelBtn.title = pwrBtn.title;
 

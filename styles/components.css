@@ -1014,12 +1014,12 @@
 
 .amp-jack-socket {
   position: absolute;
-  width: calc(22px * var(--amp-scale));
-  height: calc(22px * var(--amp-scale));
+  width: calc(16.5px * var(--amp-scale));
+  height: calc(16.5px * var(--amp-scale));
   transform: translate(-50%, -50%);
   z-index: 9;
   pointer-events: none;
-  filter: drop-shadow(0 calc(2px * var(--amp-scale)) calc(3px * var(--amp-scale)) rgba(0, 0, 0, 0.85));
+  filter: drop-shadow(0 calc(1.5px * var(--amp-scale)) calc(2.4px * var(--amp-scale)) rgba(0, 0, 0, 0.85));
 }
 
 .amp-jack-socket img {
@@ -1031,25 +1031,34 @@
 
 .amp-cable-overlay {
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 12;
-  width: calc(46px * var(--amp-scale));
-  filter: drop-shadow(calc(4px * var(--amp-scale)) calc(7px * var(--amp-scale)) calc(8px * var(--amp-scale)) rgba(0, 0, 0, 0.88));
+  filter: none;
 }
 
-.amp-cable-overlay img {
+.amp-cable-canvas {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
 }
 
 .amp-stage-canvas.amp-zoomed-stage .amp-jack-socket {
-  width: calc(27px * var(--amp-scale));
-  height: calc(27px * var(--amp-scale));
+  width: calc(18px * var(--amp-scale));
+  height: calc(18px * var(--amp-scale));
 }
 
-.amp-stage-canvas.amp-zoomed-stage .amp-cable-overlay {
-  width: calc(55px * var(--amp-scale));
+.amp-faceplate-overlay .sprite-knob-dial {
+  position: relative;
+}
+
+.amp-faceplate-overlay .sprite-knob-dial::before {
+  content: '';
+  position: absolute;
+  inset: calc(-5px * var(--amp-scale));
+  border-radius: 50%;
 }
 
 /* Bottom 11-Column Strict Symmetrical Architectural Selector Bar */
@@ -2898,15 +2907,6 @@ button.amp-jack-socket.vh4-jack-btn:hover {
   filter: drop-shadow(0 calc(2.2px * var(--amp-scale)) calc(3px * var(--amp-scale)) rgba(0, 0, 0, 0.88));
 }
 
-.mtch-knob-host.mtch-knob-active-ch .sprite-knob-dial::after {
-  content: '';
-  position: absolute;
-  inset: -6%;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 224, 150, 0.34);
-  pointer-events: none;
-}
-
 .mtch-knob-host .sprite-knob-tooltip {
   top: calc(-20px * var(--amp-scale));
   font-size: calc(8px * var(--amp-scale));
@@ -3375,24 +3375,6 @@ button.amp-jack-socket.mtch-jack-btn:hover {
   filter: drop-shadow(0 calc(2px * var(--amp-scale)) calc(2.8px * var(--amp-scale)) rgba(0, 0, 0, 0.85));
 }
 
-.pv5150-knob-host.pv5150-ch-lead .sprite-knob-dial::after {
-  content: '';
-  position: absolute;
-  inset: -8%;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 78, 72, 0.56);
-  pointer-events: none;
-}
-
-.pv5150-knob-host.pv5150-ch-rhythm .sprite-knob-dial::after {
-  content: '';
-  position: absolute;
-  inset: -8%;
-  border-radius: 50%;
-  border: 1px solid rgba(74, 222, 128, 0.56);
-  pointer-events: none;
-}
-
 .pv5150-knob-host .sprite-knob-tooltip {
   top: calc(-20px * var(--amp-scale));
   font-size: calc(8px * var(--amp-scale));
@@ -3468,33 +3450,6 @@ button.amp-jack-socket.mtch-jack-btn:hover {
 
 .evh-knob-host .sprite-knob-dial {
   filter: drop-shadow(0 calc(1.8px * var(--amp-scale)) calc(2.6px * var(--amp-scale)) rgba(0, 0, 0, 0.92));
-}
-
-.evh-knob-host.evh-ch-green .sprite-knob-dial::after {
-  content: '';
-  position: absolute;
-  inset: -9%;
-  border-radius: 50%;
-  border: 1px solid rgba(74, 222, 128, 0.56);
-  pointer-events: none;
-}
-
-.evh-knob-host.evh-ch-blue .sprite-knob-dial::after {
-  content: '';
-  position: absolute;
-  inset: -9%;
-  border-radius: 50%;
-  border: 1px solid rgba(82, 168, 255, 0.58);
-  pointer-events: none;
-}
-
-.evh-knob-host.evh-ch-red .sprite-knob-dial::after {
-  content: '';
-  position: absolute;
-  inset: -9%;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 78, 72, 0.58);
-  pointer-events: none;
 }
 
 .evh-knob-host .sprite-knob-tooltip {
@@ -4016,8 +3971,8 @@ button.amp-jack-socket.mtch-jack-btn:hover {
 }
 
 .amp-jack-socket.mrsh-jack-btn {
-  width: calc(23px * var(--amp-scale));
-  height: calc(23px * var(--amp-scale));
+  width: calc(16.5px * var(--amp-scale));
+  height: calc(16.5px * var(--amp-scale));
   background: transparent;
   border: none;
   padding: 0;
@@ -4026,8 +3981,8 @@ button.amp-jack-socket.mtch-jack-btn:hover {
 }
 
 .amp-jack-socket.mrsh-jack-btn.jcm-jack-sm {
-  width: calc(19px * var(--amp-scale));
-  height: calc(19px * var(--amp-scale));
+  width: calc(15.5px * var(--amp-scale));
+  height: calc(15.5px * var(--amp-scale));
 }
 
 .mrsh-jumper-bridge {

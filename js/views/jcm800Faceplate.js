@@ -2,7 +2,8 @@
 // Red POWER rocker (A2 Full/Lite), black STANDBY rocker (front boost cycle),
 // 6 shared reference-derived Marshall gold-cap knobs, vertical HIGH / LOW sensitivity 1/4" jacks.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=0aca8a286e';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=e87b779c82';
+import { placeAmpCable } from './ampCableRenderer.js?v=e87b779c82';
 
 export const JCM_PLATE = {
   left: 12.9,
@@ -46,12 +47,12 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     <button type="button" class="amp-jack-socket mrsh-jack-btn jcm-jack-sm" id="btn-jcm-hi"
       style="left:${hiPt.sx.toFixed(2)}%;top:${hiPt.sy.toFixed(2)}%;pointer-events:auto;"
       title="HIGH Sensitivity Input (Full Gain Stage · 32 Captures)" aria-label="HIGH Sensitivity Input">
-      <img src="assets/hw/jack_socket.webp?v=0aca8a286e" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=e87b779c82" alt="" draggable="false" />
     </button>
     <button type="button" class="amp-jack-socket mrsh-jack-btn jcm-jack-sm" id="btn-jcm-lo"
       style="left:${loPt.sx.toFixed(2)}%;top:${loPt.sy.toFixed(2)}%;pointer-events:auto;"
       title="LOW Sensitivity Input (Clean/Crunch Headroom · 9 Captures)" aria-label="LOW Sensitivity Input">
-      <img src="assets/hw/jack_socket.webp?v=0aca8a286e" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=e87b779c82" alt="" draggable="false" />
     </button>
   `;
 
@@ -64,13 +65,6 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     syncJcmIndicators();
   });
 
-  const cableImg = cableEl.querySelector('img');
-  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_right.webp?v=0aca8a286e')) {
-    cableImg.src = 'assets/hw/cable_plug_right.webp?v=0aca8a286e';
-  }
-  cableEl.style.width = 'calc(28px * var(--amp-scale))';
-  cableEl.classList.remove('flip-x');
-  cableEl.style.transform = 'translate(-49.9%, -5.04%)';
 
   const makeRocker = (u, v, aria, onClick) => {
     const host = placeAt(plateOverlay, u, v);
@@ -80,7 +74,7 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     btn.title = aria;
     btn.setAttribute('aria-label', aria);
     const img = document.createElement('img');
-    img.src = 'assets/hw/rocker_red_on.webp?v=0aca8a286e';
+    img.src = 'assets/hw/rocker_red_on.webp?v=e87b779c82';
     img.alt = '';
     img.draggable = false;
     btn.appendChild(img);
@@ -114,7 +108,7 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/marshall_gold.webp?v=0aca8a286e',
+      sprite: 'assets/knobs/marshall_gold.webp?v=e87b779c82',
       sizePx: 24,
       showTicks: false,
       hideLabel: true,
@@ -131,7 +125,7 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/marshall_gold.webp?v=0aca8a286e',
+      sprite: 'assets/knobs/marshall_gold.webp?v=e87b779c82',
       sizePx: 16,
       showTicks: false,
       hideLabel: true,
@@ -150,13 +144,13 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     const hi = Math.round(p.jcmInput ?? 1) !== 0;
     const boost = Math.round(p.jcmBoost ?? 0);
 
-    pwrRock.img.src = isFull ? 'assets/hw/rocker_red_on.webp?v=0aca8a286e' : 'assets/hw/rocker_red_off.webp?v=0aca8a286e';
-    boostRock.img.src = (hi && boost > 0) ? 'assets/hw/rocker_black_on.webp?v=0aca8a286e' : 'assets/hw/rocker_black_off.webp?v=0aca8a286e';
+    pwrRock.img.src = isFull ? 'assets/hw/rocker_red_on.webp?v=e87b779c82' : 'assets/hw/rocker_red_off.webp?v=e87b779c82';
+    boostRock.img.src = (hi && boost > 0) ? 'assets/hw/rocker_black_on.webp?v=e87b779c82' : 'assets/hw/rocker_black_off.webp?v=e87b779c82';
     const bNames = ['OFF', '+8dB BOOST', 'TIMMY'];
     boostRock.btn.title = `Standby / Boost: ${bNames[boost] || 'OFF'} (click to cycle)`;
 
-    cableEl.style.left = `${(hi ? hiPt : loPt).sx.toFixed(2)}%`;
-    cableEl.style.top = `${(hi ? hiPt : loPt).sy.toFixed(2)}%`;
+    const activePt = hi ? hiPt : loPt;
+    placeAmpCable(cableEl, { skin: 'marshall_jcm800', leftPct: activePt.sx, topPct: activePt.sy, side: 'right' });
   }
 
   for (const id of ['jcmInput', 'jcmBoost', `${prefix}A2Full`]) {

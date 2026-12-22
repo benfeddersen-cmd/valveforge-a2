@@ -2,25 +2,26 @@
 // opposite-side switches/jewel matching 12/12 real reference photos, Orange bay grid alignment,
 // custom zoomed dynamic faceplates, mounted hex jack sockets, flush Switchcraft plug, and 11-column bar.
 
-import { ARCHETYPE_ORDER, SKIN_CONFIGS, ALL_CUSTOM_PLATE_CLASSES, getOrangeGlyph } from './ampSkinLayouts.js?v=0aca8a286e';
-import { renderVh4Faceplate } from './vh4Faceplate.js?v=0aca8a286e';
-import { renderMtchFaceplate } from './mtchFaceplate.js?v=0aca8a286e';
-import { renderSloFaceplate } from './sloFaceplate.js?v=0aca8a286e';
-import { renderFndrFaceplate } from './fndrFaceplate.js?v=0aca8a286e';
-import { renderMorgFaceplate } from './morgFaceplate.js?v=0aca8a286e';
-import { renderPrsFaceplate } from './prsFaceplate.js?v=0aca8a286e';
-import { renderPv5150Faceplate } from './pv5150Faceplate.js?v=0aca8a286e';
-import { renderEvhFaceplate } from './evhFaceplate.js?v=0aca8a286e';
-import { renderTrCrsFaceplate } from './trCrsFaceplate.js?v=0aca8a286e';
-import { renderTrSxsFaceplate } from './trSxsFaceplate.js?v=0aca8a286e';
-import { renderTrTs1Faceplate } from './trTs1Faceplate.js?v=0aca8a286e';
-import { renderTrTclFaceplate } from './trTclFaceplate.js?v=0aca8a286e';
-import { renderMesaFaceplate } from './mesaFaceplate.js?v=0aca8a286e';
-import { renderOrngFaceplate } from './orngFaceplate.js?v=0aca8a286e';
-import { renderJtm100Faceplate } from './jtm100Faceplate.js?v=0aca8a286e';
-import { renderPlexiPurpleFaceplate } from './plexiPurpleFaceplate.js?v=0aca8a286e';
-import { renderJcm800Faceplate } from './jcm800Faceplate.js?v=0aca8a286e';
-import { SKIN_CAPTURE_BANKS, findMatrixCaptureByPath, getCaptureDropdownGroups } from '../ampCaptureCatalog.js?v=0aca8a286e';
+import { ARCHETYPE_ORDER, SKIN_CONFIGS, ALL_CUSTOM_PLATE_CLASSES, getOrangeGlyph } from './ampSkinLayouts.js?v=e87b779c82';
+import { renderVh4Faceplate } from './vh4Faceplate.js?v=e87b779c82';
+import { renderMtchFaceplate } from './mtchFaceplate.js?v=e87b779c82';
+import { renderSloFaceplate } from './sloFaceplate.js?v=e87b779c82';
+import { renderFndrFaceplate } from './fndrFaceplate.js?v=e87b779c82';
+import { renderMorgFaceplate } from './morgFaceplate.js?v=e87b779c82';
+import { renderPrsFaceplate } from './prsFaceplate.js?v=e87b779c82';
+import { renderPv5150Faceplate } from './pv5150Faceplate.js?v=e87b779c82';
+import { renderEvhFaceplate } from './evhFaceplate.js?v=e87b779c82';
+import { renderTrCrsFaceplate } from './trCrsFaceplate.js?v=e87b779c82';
+import { renderTrSxsFaceplate } from './trSxsFaceplate.js?v=e87b779c82';
+import { renderTrTs1Faceplate } from './trTs1Faceplate.js?v=e87b779c82';
+import { renderTrTclFaceplate } from './trTclFaceplate.js?v=e87b779c82';
+import { renderMesaFaceplate } from './mesaFaceplate.js?v=e87b779c82';
+import { renderOrngFaceplate } from './orngFaceplate.js?v=e87b779c82';
+import { renderJtm100Faceplate } from './jtm100Faceplate.js?v=e87b779c82';
+import { renderPlexiPurpleFaceplate } from './plexiPurpleFaceplate.js?v=e87b779c82';
+import { renderJcm800Faceplate } from './jcm800Faceplate.js?v=e87b779c82';
+import { placeAmpCable, refreshAmpCable } from './ampCableRenderer.js?v=e87b779c82';
+import { SKIN_CAPTURE_BANKS, findMatrixCaptureByPath, getCaptureDropdownGroups } from '../ampCaptureCatalog.js?v=e87b779c82';
 
 export function buildAmpView(root, ctx) {
   let activeRenderedSkin = '';
@@ -47,7 +48,7 @@ export function buildAmpView(root, ctx) {
 
   root.innerHTML = `
     <div class="amp-stage-canvas" id="amp-stage-canvas">
-      <img id="amp-hero-img" class="amp-hero-img" src="assets/amps/morgan_ac20.webp?v=0aca8a286e" alt="Studio Amplifier Head" />
+      <img id="amp-hero-img" class="amp-hero-img" src="assets/amps/morgan_ac20.webp?v=e87b779c82" alt="Studio Amplifier Head" />
 
       <!-- Calm Borderless Top HUD (Direct NAM Capture Dropdown, Optional Variant Switchers, OS & Output Calibration) -->
       <div class="amp-stage-hud">
@@ -242,10 +243,8 @@ export function buildAmpView(root, ctx) {
       <!-- Calibrated Recessed Faceplate Control Overlay -->
       <div class="amp-faceplate-overlay" id="amp-faceplate-overlay"></div>
 
-      <!-- Plugged-In 1/4" Guitar Input Cable (Seated dead-center onto active jack socket) -->
-      <div class="amp-cable-overlay" id="amp-cable-overlay" aria-hidden="true">
-        <img src="assets/hw/cable_plug_right.webp?v=0aca8a286e" alt="" draggable="false" />
-      </div>
+      <!-- Plugged-In 1/4" Guitar Input Cable (Rendered as HiDPI slim snaking cable canvas) -->
+      <div class="amp-cable-overlay" id="amp-cable-overlay" aria-hidden="true"></div>
 
       <!-- Bottom 11-Column Symmetrical Architectural Selector Bar (Orange OR 100/30 & 5150/III consolidated) -->
       <div class="amp-archetype-bar" id="amp-archetype-bar" role="group" aria-label="Amplifier Archetype Selector">
@@ -365,6 +364,7 @@ export function buildAmpView(root, ctx) {
     if (rect.width > 40) {
       const sc = Math.max(0.55, Math.min(3.5, rect.width / 1120));
       stageCanvas.style.setProperty('--amp-scale', sc.toFixed(4));
+      refreshAmpCable(cableEl);
     }
   };
   if (typeof ResizeObserver !== 'undefined') {
@@ -630,7 +630,6 @@ export function buildAmpView(root, ctx) {
     const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
     clearCustomHandles();
     plateOverlay.classList.remove(...ALL_CUSTOM_PLATE_CLASSES);
-    cableEl.style.width = '';
 
     if (cfg.isJtm100Custom) {
       jtm100Handle = renderJtm100Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
@@ -745,28 +744,25 @@ export function buildAmpView(root, ctx) {
 
     // Render mounted hex 1/4" jack socket at active input and optional secondary dual-input jack
     const jacksHtml = [
-      `<div class="amp-jack-socket" style="left:${cfg.cable.leftPct}%;top:${cfg.cable.topPct}%;"><img src="assets/hw/jack_socket.webp?v=0aca8a286e" alt="" draggable="false" /></div>`,
+      `<div class="amp-jack-socket" style="left:${cfg.cable.leftPct}%;top:${cfg.cable.topPct}%;"><img src="assets/hw/jack_socket.webp?v=e87b779c82" alt="" draggable="false" /></div>`,
     ];
     if (cfg.cable.secondaryJackOffset) {
       const sx = (cfg.cable.leftPct + cfg.cable.secondaryJackOffset.dxPct).toFixed(2);
       const sy = (cfg.cable.topPct + cfg.cable.secondaryJackOffset.dyPct).toFixed(2);
       jacksHtml.push(
-        `<div class="amp-jack-socket" style="left:${sx}%;top:${sy}%;"><img src="assets/hw/jack_socket.webp?v=0aca8a286e" alt="" draggable="false" /></div>`,
+        `<div class="amp-jack-socket" style="left:${sx}%;top:${sy}%;"><img src="assets/hw/jack_socket.webp?v=e87b779c82" alt="" draggable="false" /></div>`,
       );
     }
     jacksLayer.innerHTML = jacksHtml.join('');
 
     // Lock unbranded Switchcraft circular cap dead-center onto active jack with full-length side-appropriate cable drape
-    const cableImg = cableEl.querySelector('img');
     const cableSide = cfg.cable.side === 'left' ? 'left' : 'right';
-    const expectedCableSrc = `assets/hw/cable_plug_${cableSide}.webp?v=0aca8a286e`;
-    if (cableImg && !cableImg.getAttribute('src')?.endsWith(expectedCableSrc)) {
-      cableImg.src = expectedCableSrc;
-    }
-    cableEl.style.left = `${cfg.cable.leftPct}%`;
-    cableEl.style.top = `${cfg.cable.topPct}%`;
-    cableEl.classList.remove('flip-x');
-    cableEl.style.transform = 'translate(-49.9%, -5.04%)';
+    placeAmpCable(cableEl, {
+      skin: normalizedSkin,
+      leftPct: cfg.cable.leftPct,
+      topPct: cfg.cable.topPct,
+      side: cableSide,
+    });
 
     const isRightCable = cfg.cable.side === 'right';
     const hasSecondJack = Boolean(cfg.cable.secondaryJackOffset);
