@@ -13,6 +13,8 @@ import { TR_CRS_CAPTURES, resolveTrCrsCaptureJs } from './trCrsMatrix.js';
 import { TR_SXS_CAPTURES, resolveTrSxsCaptureJs } from './trSxsMatrix.js';
 import { TR_OD50_CAPTURES, resolveTrOd50CaptureJs } from './trOd50Matrix.js';
 import { TR_TCL_CAPTURES, resolveTrTclCaptureJs } from './trTclMatrix.js';
+import { MESA_CAPTURES, resolveMesaCaptureJs } from './mesaMatrix.js';
+import { ORNG_CAPTURES, resolveOrngCaptureJs } from './orngMatrix.js';
 
 const DEFAULT_PARAMS = {
   inputGainDb: 0.0,
@@ -298,6 +300,49 @@ const DEFAULT_PARAMS = {
   trTclRevSend: 0.0,
   trTclRevReturn: 4.0,
   trTclPresence: 8.0,
+  mesaChannel: 2.0,
+  mesaCh1Mode: 0.0,
+  mesaCh2Mode: 1.0,
+  mesaCh3Mode: 2.0,
+  mesaEl34: 0.0,
+  mesaCh1Spongy: 0.0,
+  mesaCh2Spongy: 0.0,
+  mesaCh3Spongy: 0.0,
+  mesaBoost: 0.0,
+  mesaSoloActive: 0.0,
+  mesaOutput: 5.5,
+  mesaSolo: 7.0,
+  mesaCh1Gain: 2.5,
+  mesaCh1Treble: 7.5,
+  mesaCh1Mid: 4.5,
+  mesaCh1Bass: 2.5,
+  mesaCh1Pres: 7.0,
+  mesaCh1Master: 6.0,
+  mesaCh2Gain: 6.0,
+  mesaCh2Treble: 6.5,
+  mesaCh2Mid: 4.0,
+  mesaCh2Bass: 3.0,
+  mesaCh2Pres: 6.5,
+  mesaCh2Master: 4.5,
+  mesaCh3Gain: 6.0,
+  mesaCh3Treble: 5.5,
+  mesaCh3Mid: 5.0,
+  mesaCh3Bass: 1.5,
+  mesaCh3Pres: 3.5,
+  mesaCh3Master: 4.0,
+  orngChannel: 1.0,
+  orngHalfPower: 0.0,
+  orngBoost: 0.0,
+  orngCleanVol: 5.5,
+  orngCleanBass: 4.0,
+  orngCleanTreble: 9.0,
+  orngDirtyGain: 6.0,
+  orngDirtyBass: 3.0,
+  orngDirtyMid: 4.5,
+  orngDirtyTreble: 8.0,
+  orngDirtyVol: 8.0,
+  orngReverb: 0.0,
+  orngAttenuator: 0.0,
 };
 
 const USER_PRESETS_KEY = 'valveforge_a2_user_presets_v1';
@@ -373,6 +418,10 @@ let trOd50BankPromise = null;
 let lastMirroredTrOd50Idx = -1;
 let trTclBankPromise = null;
 let lastMirroredTrTclIdx = -1;
+let mesaBankPromise = null;
+let lastMirroredMesaIdx = -1;
+let orngBankPromise = null;
+let lastMirroredOrngIdx = -1;
 let wasmBinaryPromise = null;
 let workletScriptPromise = null;
 const preloadedSprites = [];
@@ -388,7 +437,6 @@ const PRELOAD_SPRITE_URLS = [
   'assets/amps/mesa_rectifier_revc.webp',
   'assets/amps/morgan_ac20.webp',
   'assets/amps/orange_or100.webp',
-  'assets/amps/orange_or30.webp',
   'assets/amps/peavey_5150.webp',
   'assets/amps/prs_mt15.webp',
   'assets/amps/soldano_slo100.webp',
@@ -396,6 +444,8 @@ const PRELOAD_SPRITE_URLS = [
   'assets/amps/tworock_sss.webp',
   'assets/amps/tworock_ts1.webp',
   'assets/amps/tworock_trad_clean.webp',
+  'assets/amp_heads/mesa_rectifier_revc_head.webp',
+  'assets/amp_heads/orange_or100_head.webp',
   'assets/amp_heads/tworock_classic_head.webp',
   'assets/amp_heads/tworock_sss_head.webp',
   'assets/amp_heads/tworock_ts1_head.webp',
@@ -442,6 +492,8 @@ const PRELOAD_SPRITE_URLS = [
   'assets/knobs/knurled_chrome.webp',
   'assets/knobs/marshall_gold.webp',
   'assets/knobs/matchless_cream.webp',
+  'assets/knobs/mesa_chrome_dome.webp',
+  'assets/knobs/orange_rv_black.webp',
   'assets/knobs/soldano_fluted.webp',
   'assets/knobs/tworock_silver.webp',
   'assets/stages/eq_rack_scene.webp',
@@ -546,7 +598,7 @@ function sanitizeFilename(name) {
 function findModel(idOrFileOrPath) {
   if (!idOrFileOrPath) return null;
   let q = String(idOrFileOrPath);
-  if (q === 'orange-rockerverb' || q === 'orange_rockerverb') q = 'orange-or100';
+  if (q === 'orange-rockerverb' || q === 'orange_rockerverb' || q === 'orange-or30' || q === 'orange_or30' || q === 'orange-or30.nam') q = 'orange-or100';
   return state.models.find(
     (m) => m.fullPath === q || m.file === q || m.id === q || m.skin === q || (m.fullPath && q.endsWith('/' + m.file)),
   ) || null;
@@ -727,27 +779,42 @@ function applyMirrorPreset(presetId) {
         ampAPath = `/assets/models/trtcl/${cap.file}`;
         ampAName = `Two-Rock Traditional Clean · ${cap.tag}`;
       }
+    } else if (ampA.id === 'mesa-rectifier-revc' || ampA.skin === 'mesa_rectifier_revc' || ampAPath.includes('/mesdrec/')) {
+      const cap = resolveMesaCaptureJs(state.params, -1);
+      if (cap) {
+        lastMirroredMesaIdx = cap.index;
+        ampAPath = `/assets/models/mesdrec/${cap.file}`;
+        ampAName = `Mesa Dual Rectifier · ${cap.tag}`;
+      }
+    } else if (ampA.id === 'orange-or100' || ampA.skin === 'orange_or100' || ampAPath.includes('orange-rockerverb-100.nam') || ampAPath.includes('/orngrv/')) {
+      const cap = resolveOrngCaptureJs(state.params, -1);
+      if (cap) {
+        lastMirroredOrngIdx = cap.index;
+        ampAPath = `/assets/models/orngrv/${cap.file}`;
+        ampAName = `Orange Rockerverb 100 · ${cap.tag}`;
+      }
     }
-    const isNonSlimTwoRock = ampA.skin === 'tworock_classic' || ampA.skin === 'tworock_ts1' || ampA.skin === 'tworock_trad_clean';
+    const isNonSlim = ampA.skin === 'tworock_classic' || ampA.skin === 'tworock_ts1' || ampA.skin === 'tworock_trad_clean' || ampA.skin === 'orange_or100';
     state.telemetry.ampA = {
       ...state.telemetry.ampA,
       loaded: true,
       path: ampAPath,
       name: ampAName,
-      architecture: isNonSlimTwoRock ? 'WaveNet' : ampA.architecture,
-      slimmable: !isNonSlimTwoRock,
+      architecture: isNonSlim ? 'WaveNet' : ampA.architecture,
+      slimmable: !isNonSlim,
       a2Full: (state.params.ampAA2Full ?? 1) >= 0.5,
       skinHint: ampA.skin,
     };
   }
   if (ampB) {
+    const isNonSlimB = ampB.skin === 'tworock_classic' || ampB.skin === 'tworock_ts1' || ampB.skin === 'tworock_trad_clean' || ampB.skin === 'orange_or100';
     state.telemetry.ampB = {
       ...state.telemetry.ampB,
       loaded: true,
       path: ampB.fullPath,
       name: ampB.name,
-      architecture: ampB.architecture,
-      slimmable: true,
+      architecture: isNonSlimB ? 'WaveNet' : ampB.architecture,
+      slimmable: !isNonSlimB,
       a2Full: (state.params.ampBA2Full ?? 1) >= 0.5,
       skinHint: ampB.skin,
     };
@@ -955,6 +1022,8 @@ async function ensureAudioEngineReady() {
       if (p.startsWith('/assets/models/trsxs/')) return 'dsp-assets' + p.slice('/assets'.length);
       if (p.startsWith('/assets/models/trod50/')) return 'dsp-assets' + p.slice('/assets'.length);
       if (p.startsWith('/assets/models/trtcl/')) return 'dsp-assets' + p.slice('/assets'.length);
+      if (p.startsWith('/assets/models/mesdrec/')) return 'dsp-assets' + p.slice('/assets'.length);
+      if (p.startsWith('/assets/models/orngrv/')) return 'dsp-assets' + p.slice('/assets'.length);
       return null;
     };
     for (const c of candidates) {
@@ -1027,6 +1096,8 @@ async function ensureAudioEngineReady() {
           if (state.effectiveSkin === 'tworock_sss') ensureTrSxsBankLoaded().catch(() => {});
           if (state.effectiveSkin === 'tworock_ts1') ensureTrOd50BankLoaded().catch(() => {});
           if (state.effectiveSkin === 'tworock_trad_clean') ensureTrTclBankLoaded().catch(() => {});
+          if (state.effectiveSkin === 'mesa_rectifier_revc') ensureMesaBankLoaded().catch(() => {});
+          if (state.effectiveSkin === 'orange_or100') ensureOrngBankLoaded().catch(() => {});
           emitIoChange();
           resolve();
           return;
@@ -1441,6 +1512,36 @@ async function ensureTrTclBankLoaded() {
   return trTclBankPromise;
 }
 
+async function ensureMesaBankLoaded() {
+  if (mesaBankPromise) return mesaBankPromise;
+  if (!workletNode || !ioState.workletReady) return;
+  mesaBankPromise = (async () => {
+    for (let i = 0; i < MESA_CAPTURES.length; i += 8) {
+      await Promise.all(
+        MESA_CAPTURES.slice(i, i + 8).map((cap) =>
+          ensureVfsFile(`/assets/models/mesdrec/${cap.file}`, `dsp-assets/models/mesdrec/${cap.file}`).catch(() => {}),
+        ),
+      );
+    }
+  })().catch(() => { mesaBankPromise = null; });
+  return mesaBankPromise;
+}
+
+async function ensureOrngBankLoaded() {
+  if (orngBankPromise) return orngBankPromise;
+  if (!workletNode || !ioState.workletReady) return;
+  orngBankPromise = (async () => {
+    for (let i = 0; i < ORNG_CAPTURES.length; i += 8) {
+      await Promise.all(
+        ORNG_CAPTURES.slice(i, i + 8).map((cap) =>
+          ensureVfsFile(`/assets/models/orngrv/${cap.file}`, `dsp-assets/models/orngrv/${cap.file}`).catch(() => {}),
+        ),
+      );
+    }
+  })().catch(() => { orngBankPromise = null; });
+  return orngBankPromise;
+}
+
 export async function wasmRpc(method, args = {}) {
   await initCatalogIfNeeded();
 
@@ -1668,6 +1769,24 @@ export async function wasmRpc(method, args = {}) {
           if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/trtcl/${cap.file}`, `dsp-assets/models/trtcl/${cap.file}`).catch(() => {});
         }
       }
+      if (id.startsWith('mesa') && state.effectiveSkin === 'mesa_rectifier_revc') {
+        const cap = resolveMesaCaptureJs(state.params, lastMirroredMesaIdx);
+        if (cap) {
+          lastMirroredMesaIdx = cap.index;
+          state.telemetry.ampA = { ...state.telemetry.ampA, loaded: true, path: `/assets/models/mesdrec/${cap.file}`, name: `Mesa Dual Rectifier · ${cap.tag}`, architecture: 'SlimmableContainer', slimmable: true, a2Full: (state.params.ampAA2Full ?? 1) >= 0.5, skinHint: 'mesa_rectifier_revc' };
+          emitTelemetry(state.telemetry);
+          if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/mesdrec/${cap.file}`, `dsp-assets/models/mesdrec/${cap.file}`).catch(() => {});
+        }
+      }
+      if (id.startsWith('orng') && state.effectiveSkin === 'orange_or100') {
+        const cap = resolveOrngCaptureJs(state.params, lastMirroredOrngIdx);
+        if (cap) {
+          lastMirroredOrngIdx = cap.index;
+          state.telemetry.ampA = { ...state.telemetry.ampA, loaded: true, path: `/assets/models/orngrv/${cap.file}`, name: `Orange Rockerverb 100 · ${cap.tag}`, architecture: 'WaveNet', slimmable: false, a2Full: (state.params.ampAA2Full ?? 1) >= 0.5, skinHint: 'orange_or100' };
+          emitTelemetry(state.telemetry);
+          if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/orngrv/${cap.file}`, `dsp-assets/models/orngrv/${cap.file}`).catch(() => {});
+        }
+      }
       return { ok: true };
     }
 
@@ -1732,6 +1851,14 @@ export async function wasmRpc(method, args = {}) {
       const initialTrTclCap = isTrTcl ? resolveTrTclCaptureJs(state.params, -1) : null;
       if (initialTrTclCap) lastMirroredTrTclIdx = initialTrTclCap.index;
 
+      const isMesa = m.id === 'mesa-rectifier-revc' || m.skin === 'mesa_rectifier_revc';
+      const initialMesaCap = isMesa ? resolveMesaCaptureJs(state.params, -1) : null;
+      if (initialMesaCap) lastMirroredMesaIdx = initialMesaCap.index;
+
+      const isOrng = m.id === 'orange-or100' || m.skin === 'orange_or100';
+      const initialOrngCap = isOrng ? resolveOrngCaptureJs(state.params, -1) : null;
+      if (initialOrngCap) lastMirroredOrngIdx = initialOrngCap.index;
+
       if (workletInitPromise && !ioState.workletReady) {
         await workletInitPromise.catch(() => {});
       }
@@ -1790,6 +1917,8 @@ export async function wasmRpc(method, args = {}) {
         if (initialTrSxsCap) await ensureVfsFile(`/assets/models/trsxs/${initialTrSxsCap.file}`, `dsp-assets/models/trsxs/${initialTrSxsCap.file}`).catch(() => {});
         if (initialTrOd50Cap) await ensureVfsFile(`/assets/models/trod50/${initialTrOd50Cap.file}`, `dsp-assets/models/trod50/${initialTrOd50Cap.file}`).catch(() => {});
         if (initialTrTclCap) await ensureVfsFile(`/assets/models/trtcl/${initialTrTclCap.file}`, `dsp-assets/models/trtcl/${initialTrTclCap.file}`).catch(() => {});
+        if (initialMesaCap) await ensureVfsFile(`/assets/models/mesdrec/${initialMesaCap.file}`, `dsp-assets/models/mesdrec/${initialMesaCap.file}`).catch(() => {});
+        if (initialOrngCap) await ensureVfsFile(`/assets/models/orngrv/${initialOrngCap.file}`, `dsp-assets/models/orngrv/${initialOrngCap.file}`).catch(() => {});
         if (slot === 'ampA' && m.skin) {
           await sendWorkletCmd('setSkinMode', { mode: m.skin });
         }
@@ -1809,6 +1938,8 @@ export async function wasmRpc(method, args = {}) {
         if (isTrSxs) ensureTrSxsBankLoaded().catch(() => {});
         if (isTrOd50) ensureTrOd50BankLoaded().catch(() => {});
         if (isTrTcl) ensureTrTclBankLoaded().catch(() => {});
+        if (isMesa) ensureMesaBankLoaded().catch(() => {});
+        if (isOrng) ensureOrngBankLoaded().catch(() => {});
         if (matchCab && m.defaultIr) {
           const ir = findIr(m.defaultIr);
           if (ir) {
@@ -1837,6 +1968,8 @@ export async function wasmRpc(method, args = {}) {
           : initialTrSxsCap ? `/assets/models/trsxs/${initialTrSxsCap.file}`
           : initialTrOd50Cap ? `/assets/models/trod50/${initialTrOd50Cap.file}`
           : initialTrTclCap ? `/assets/models/trtcl/${initialTrTclCap.file}`
+          : initialMesaCap ? `/assets/models/mesdrec/${initialMesaCap.file}`
+          : initialOrngCap ? `/assets/models/orngrv/${initialOrngCap.file}`
           : m.fullPath;
         const offlineName = initialVh4Cap ? `Diezel VH4 · ${initialVh4Cap.tag}`
           : initialMtchCap ? `Matchless HC-30 · ${initialMtchCap.tag}`
@@ -1850,14 +1983,16 @@ export async function wasmRpc(method, args = {}) {
           : initialTrSxsCap ? `Two-Rock Silver Sterling · ${initialTrSxsCap.tag}`
           : initialTrOd50Cap ? `Two-Rock TS1 · ${initialTrOd50Cap.tag}`
           : initialTrTclCap ? `Two-Rock Traditional Clean · ${initialTrTclCap.tag}`
+          : initialMesaCap ? `Mesa Dual Rectifier · ${initialMesaCap.tag}`
+          : initialOrngCap ? `Orange Rockerverb 100 · ${initialOrngCap.tag}`
           : m.name;
-        const isNonSlim = isTrCrs || isTrOd50 || isTrTcl;
+        const isNonSlim = isTrCrs || isTrOd50 || isTrTcl || isOrng;
         state.telemetry[slot] = {
           ...state.telemetry[slot],
           loaded: true,
           path: offlinePath,
           name: offlineName,
-          architecture: isNonSlim ? 'WaveNet' : (isTrSxs ? 'SlimmableContainer' : m.architecture),
+          architecture: isNonSlim ? 'WaveNet' : (isTrSxs || isMesa ? 'SlimmableContainer' : m.architecture),
           slimmable: !isNonSlim,
           a2Full: (state.params[slot === 'ampB' ? 'ampBA2Full' : 'ampAA2Full'] ?? 1) >= 0.5,
           skinHint: m.skin,
@@ -2174,6 +2309,24 @@ export async function wasmRpc(method, args = {}) {
             await ensureVfsFile(`/assets/models/trtcl/${cap.file}`, `dsp-assets/models/trtcl/${cap.file}`).catch(() => {});
           }
           ensureTrTclBankLoaded().catch(() => {});
+        }
+        const usesMesa = aPath.includes('mesa-dual-rectifier-revc') || bPath.includes('mesa-dual-rectifier-revc') || aPath.includes('mesa-rectifier-revc') || bPath.includes('mesa-rectifier-revc') || aPath.includes('/mesdrec/') || bPath.includes('/mesdrec/');
+        if (usesMesa) {
+          const cap = resolveMesaCaptureJs(state.params, -1);
+          if (cap) {
+            lastMirroredMesaIdx = cap.index;
+            await ensureVfsFile(`/assets/models/mesdrec/${cap.file}`, `dsp-assets/models/mesdrec/${cap.file}`).catch(() => {});
+          }
+          ensureMesaBankLoaded().catch(() => {});
+        }
+        const usesOrng = aPath.includes('orange-rockerverb-100') || bPath.includes('orange-rockerverb-100') || aPath.includes('orange-or100') || bPath.includes('orange-or100') || aPath.includes('/orngrv/') || bPath.includes('/orngrv/');
+        if (usesOrng) {
+          const cap = resolveOrngCaptureJs(state.params, -1);
+          if (cap) {
+            lastMirroredOrngIdx = cap.index;
+            await ensureVfsFile(`/assets/models/orngrv/${cap.file}`, `dsp-assets/models/orngrv/${cap.file}`).catch(() => {});
+          }
+          ensureOrngBankLoaded().catch(() => {});
         }
 
         if (aPath) await sendWorkletCmd('loadAmpModel', { slot: 0, path: aPath });

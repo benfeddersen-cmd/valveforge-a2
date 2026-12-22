@@ -1,4 +1,4 @@
-// Calibrated hardware coordinates, historically accurate jack topology, and faceplate styles for all 16 Reference Amps (11 Selector Tabs w/ Two-Rock 4-Model, Orange OR 100 / OR 30, and Peavey 5150 / EVH 5150III)
+// Calibrated hardware coordinates, historically accurate jack topology, and faceplate styles for all 15 Reference Amps (11 Selector Tabs w/ Two-Rock 4-Model and Peavey 5150 / EVH 5150III)
 
 export const ALL_CUSTOM_PLATE_CLASSES = [
   'compact-plate',
@@ -14,6 +14,8 @@ export const ALL_CUSTOM_PLATE_CLASSES = [
   'trsxs-custom-plate',
   'trts1-custom-plate',
   'trtcl-custom-plate',
+  'mesa-custom-plate',
+  'orng-custom-plate',
 ];
 
 export const ARCHETYPE_ORDER = [
@@ -34,18 +36,7 @@ export const ARCHETYPE_ORDER = [
   { id: 'morgan_ac20',         modelId: 'morgan-ac20',            badge: 'AC 20',       make: 'Morgan' },
   { id: 'matchless_ac30',      modelId: 'matchless-ac30',         badge: 'HC-30',       make: 'Matchless' },
   { id: 'marshall_jcm800',     modelId: 'marshall-jcm800',        badge: 'JCM 800',     make: 'Marshall' },
-  {
-    id: 'orange_or100',
-    modelId: 'orange-or100',
-    badge: 'OR 100',
-    inactiveBadge: 'OR 100 / 30',
-    make: 'Orange',
-    skins: ['orange_or100', 'orange_or30'],
-    variants: [
-      { skin: 'orange_or100', modelId: 'orange-or100', badge: 'OR 100' },
-      { skin: 'orange_or30',  modelId: 'orange-or30',  badge: 'OR 30' },
-    ],
-  },
+  { id: 'orange_or100',        modelId: 'orange-or100',           badge: 'ROCKERVERB',  make: 'Orange' },
   { id: 'prs_mt15',            modelId: 'prs-mt15',               badge: 'MT 15',       make: 'PRS' },
   {
     id: 'peavey_5150',
@@ -203,41 +194,20 @@ export const SKIN_CONFIGS = {
   },
   orange_or100: {
     image: 'assets/amps/orange_or100.webp',
-    knobSprite: 'assets/knobs/chicken_black.webp',
-    knobSizePx: 24,
-    compactPlate: true,
-    plate: { left: 26.9, top: 44.3, width: 46.1, height: 13.7 },
-    orangeBays: { leftPct: 26.0, centerPct: 47.1, rightPct: 26.9 },
+    knobSprite: 'assets/knobs/orange_rv_black.webp',
+    knobSizePx: 38,
+    plate: { left: 17.20, top: 45.30, width: 65.68, height: 20.21 },
     switchVariant: 'toggle',
     jewelSrc: 'assets/hw/jewel_amber.webp',
     jewelTone: 'amber',
     plateBadge: null,
-    hieroglyphs: true,
     ink: '#161310',
     switchInk: '#f4f0e8',
     switchTextShadow: '0 1px 2px rgba(0,0,0,0.9)',
     tickColor: 'rgba(22, 19, 16, 0.4)',
     textShadow: 'none',
-    cable: { side: 'right', leftPct: 67.0, topPct: 51.15 },
-  },
-  orange_or30: {
-    image: 'assets/amps/orange_or30.webp',
-    knobSprite: 'assets/knobs/chicken_black.webp',
-    knobSizePx: 26,
-    compactPlate: true,
-    plate: { left: 28.9, top: 43.0, width: 42.1, height: 13.2 },
-    orangeBays: { leftPct: 22.8, centerPct: 59.6, rightPct: 17.6 },
-    switchVariant: 'toggle',
-    jewelSrc: 'assets/hw/jewel_amber.webp',
-    jewelTone: 'amber',
-    plateBadge: null,
-    hieroglyphs: true,
-    ink: '#161310',
-    switchInk: '#f4f0e8',
-    switchTextShadow: '0 1px 2px rgba(0,0,0,0.9)',
-    tickColor: 'rgba(22, 19, 16, 0.4)',
-    textShadow: 'none',
-    cable: { side: 'right', leftPct: 67.5, topPct: 49.6 },
+    cable: { side: 'right', leftPct: 79.99, topPct: 58.33 },
+    isOrngCustom: true,
   },
   prs_mt15: {
     image: 'assets/amps/prs_mt15.webp',
@@ -313,17 +283,18 @@ export const SKIN_CONFIGS = {
   },
   mesa_rectifier_revc: {
     image: 'assets/amps/mesa_rectifier_revc.webp',
-    knobSprite: 'assets/knobs/knurled_chrome.webp',
-    knobSizePx: 39,
-    plate: { left: 17.5, top: 46.8, width: 65.0, height: 13.7 },
+    knobSprite: 'assets/knobs/mesa_chrome_dome.webp',
+    knobSizePx: 27,
+    plate: { left: 8.57, top: 48.47, width: 82.85, height: 13.64 },
     switchVariant: 'toggle',
     jewelSrc: 'assets/hw/jewel_red.webp',
     jewelTone: 'red',
-    plateBadge: 'DUAL<br>RECTO',
+    plateBadge: null,
     ink: '#eef1f6',
     tickColor: 'rgba(238, 241, 246, 0.34)',
     textShadow: '0 1px 2px rgba(0,0,0,0.9)',
-    cable: { side: 'right', leftPct: 80.0, topPct: 53.65 },
+    cable: { side: 'right', leftPct: 87.77, topPct: 55.49 },
+    isMesaCustom: true,
   },
   // Retained Vault/Legacy skins for backwards preset compatibility
   fender_deluxe: {

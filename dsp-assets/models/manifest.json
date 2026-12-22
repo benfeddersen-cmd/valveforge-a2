@@ -220,38 +220,20 @@
     {
       "id": "orange-or100",
       "file": "orange-rockerverb-100.nam",
-      "name": "Orange OR 100",
+      "name": "Orange Rockerverb 100 MKIII Dynamic",
       "make": "Orange",
-      "model": "OR 100",
-      "badge": "OR 100",
+      "model": "Rockerverb 100 MKIII",
+      "badge": "ROCKERVERB",
       "gearType": "amp",
       "skin": "orange_or100",
-      "knobStyle": "chicken_black",
+      "knobStyle": "orange_rv_black",
       "cabSkin": "cab_orange_ppc412",
       "architecture": "NAM WaveNet (DI)",
       "defaultIr": "ya-fdmn-412-m25-v30.vfcab",
       "isArchetype": true,
-      "description": "Thick, wooly British citrus-orange 100W EL34 saturation paired with a birch-ply PPC412 cabinet.",
+      "description": "20-capture Amalgam Audio WaveNet DI dynamic 2-channel matrix (Clean + Dirty + BSB/808 boosts, onboard tube spring reverb, and variable power attenuator).",
       "sourceUrl": "https://github.com/pelennor2170/NAM_models",
-      "license": "Public NAM"
-    },
-    {
-      "id": "orange-or30",
-      "file": "orange-or30.nam",
-      "name": "Orange OR30 Class-A 30W",
-      "make": "Orange",
-      "model": "OR30",
-      "badge": "OR 30",
-      "gearType": "amp",
-      "skin": "orange_or30",
-      "knobStyle": "chicken_black",
-      "cabSkin": "cab_orange_ppc412",
-      "architecture": "NAM A2 (Slimmable)",
-      "defaultIr": "ya-vx30-212-blue.vfcab",
-      "isArchetype": true,
-      "description": "NAM A2 Slimmable compact Class-A EL84 British bark paired with an Orange PPC212 cabinet.",
-      "sourceUrl": "https://github.com/tone-3000/nam-wasm/blob/main/library/models/ac10.nam",
-      "license": "MIT"
+      "license": "User Supplied (Amalgam Audio)"
     },
     {
       "id": "prs-mt15",
@@ -310,20 +292,20 @@
     {
       "id": "mesa-rectifier-revc",
       "file": "mesa-dual-rectifier-revc.nam",
-      "name": "Mesa/Boogie Dual Rectifier",
+      "name": "Mesa/Boogie Dual Rectifier 3-Channel Dynamic",
       "make": "Mesa/Boogie",
-      "model": "Dual Rectifier Rev C",
+      "model": "Dual Rectifier 100W",
       "badge": "DUAL RECTO",
       "gearType": "amp",
       "skin": "mesa_rectifier_revc",
-      "knobStyle": "knurled_chrome",
+      "knobStyle": "mesa_chrome_dome",
       "cabSkin": "cab_highgain_4x12",
       "architecture": "NAM A2 (Slimmable)",
       "defaultIr": "ya-mes-412-os.vfcab",
       "isArchetype": true,
-      "description": "NAM A2 Slimmable 1992 Chrome-Chassis Black Diamond-Plate Rev C Red Modern high-gain wall.",
+      "description": "54-capture Amalgam Audio NAM A2 dynamic 3-channel matrix (CH 1 Clean/Pushed, CH 2 & CH 3 Raw/Vintage/Modern, 6L6/EL34, Solo/Output, and O808/TS9/Timmy/RUBM boosts).",
       "sourceUrl": "https://github.com/nikh93/JamFoundry",
-      "license": "Public TONE3000"
+      "license": "User Supplied (Amalgam Audio)"
     },
     {
       "id": "peavey-5150-blockletter",
@@ -812,6 +794,46 @@
       "cabSkin": "cab_marshall_4x12",
       "speaker": "4x12 1968 G12M-25 (Room)",
       "source": "Amalgam Audio TRCK OD50 Pack (48 kHz)"
+    },
+    {
+      "id": "mes-4x12-v30-v5",
+      "file": "mes-4x12-v30-v5.wav",
+      "name": "Mesa 4x12 V30 (V5)",
+      "cabSkin": "cab_highgain_4x12",
+      "speaker": "4x12 Celestion V30",
+      "source": "Amalgam Audio MES DRECF Pack (48 kHz)"
+    },
+    {
+      "id": "mes-4x12-v30-v5-8k",
+      "file": "mes-4x12-v30-v5-8k.wav",
+      "name": "Mesa 4x12 V30 (V5 8K)",
+      "cabSkin": "cab_highgain_4x12",
+      "speaker": "4x12 Celestion V30",
+      "source": "Amalgam Audio MES DRECF Pack (48 kHz)"
+    },
+    {
+      "id": "mes-4x12-v30-v5-6k",
+      "file": "mes-4x12-v30-v5-6k.wav",
+      "name": "Mesa 4x12 V30 (V5 6K)",
+      "cabSkin": "cab_highgain_4x12",
+      "speaker": "4x12 Celestion V30",
+      "source": "Amalgam Audio MES DRECF Pack (48 kHz)"
+    },
+    {
+      "id": "orng-4x12-v30",
+      "file": "orng-4x12-v30.wav",
+      "name": "Orange PPC412 V30",
+      "cabSkin": "cab_orange_ppc412",
+      "speaker": "4x12 Celestion V30",
+      "source": "Amalgam Audio ORNG RV100 Pack (48 kHz)"
+    },
+    {
+      "id": "mrsh-1960a-g12m25w-75hz-pulsonic",
+      "file": "mrsh-1960a-g12m25w-75hz-pulsonic.wav",
+      "name": "Marshall 1960A G12M-25 75Hz Pulsonic",
+      "cabSkin": "cab_marshall_4x12",
+      "speaker": "4x12 Greenback G12M-25W",
+      "source": "Amalgam Audio ORNG RV100 Pack (48 kHz)"
     }
   ]
 }

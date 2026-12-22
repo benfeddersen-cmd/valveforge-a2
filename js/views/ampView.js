@@ -1,6 +1,6 @@
 // AMP HEAD STAGE VIEW: Full-stage hyperrealistic amp + matching cab with fluid --amp-scale ResizeObserver,
 // opposite-side switches/jewel matching 12/12 real reference photos, Orange bay grid alignment,
-// centered in-tab OR 100 / OR 30 model selector, mounted hex jack sockets, flush Switchcraft plug, and 11-column bar.
+// custom zoomed dynamic faceplates, mounted hex jack sockets, flush Switchcraft plug, and 11-column bar.
 
 import { ARCHETYPE_ORDER, SKIN_CONFIGS, ALL_CUSTOM_PLATE_CLASSES, getOrangeGlyph } from './ampSkinLayouts.js';
 import { renderVh4Faceplate } from './vh4Faceplate.js';
@@ -15,11 +15,12 @@ import { renderTrCrsFaceplate } from './trCrsFaceplate.js';
 import { renderTrSxsFaceplate } from './trSxsFaceplate.js';
 import { renderTrTs1Faceplate } from './trTs1Faceplate.js';
 import { renderTrTclFaceplate } from './trTclFaceplate.js';
+import { renderMesaFaceplate } from './mesaFaceplate.js';
+import { renderOrngFaceplate } from './orngFaceplate.js';
 
 export function buildAmpView(root, ctx) {
   let editingSlot = 'A'; // 'A' or 'B'
   let activeRenderedSkin = '';
-  let lastOrangeModelId = 'orange-or100';
   let last5150ModelId = 'peavey-5150';
   let lastTwoRockModelId = 'tworock-classic-reverb';
   let vh4Handle = null;
@@ -34,6 +35,8 @@ export function buildAmpView(root, ctx) {
   let trSxsHandle = null;
   let trTs1Handle = null;
   let trTclHandle = null;
+  let mesaHandle = null;
+  let orngHandle = null;
 
   root.innerHTML = `
     <div class="amp-stage-canvas" id="amp-stage-canvas">
@@ -82,10 +85,32 @@ export function buildAmpView(root, ctx) {
           </select>
         </div>
 
-        <div class="amp-hud-pill amp-hud-variant-pill" id="orange-variant-pill" hidden role="group" aria-label="Orange Amplifier Model Selector">
-          <span class="hud-variant-title">ORANGE MODEL</span>
-          <button id="btn-orange-or100" class="hud-slot-btn hud-variant-btn active" data-model-id="orange-or100" data-skin="orange_or100" type="button">OR 100</button>
-          <button id="btn-orange-or30" class="hud-slot-btn hud-variant-btn" data-model-id="orange-or30" data-skin="orange_or30" type="button">OR 30</button>
+        <div class="amp-hud-pill amp-hud-variant-pill" id="orange-variant-pill" hidden role="group" aria-label="Orange Rockerverb 100 MKIII Controls">
+          <span class="hud-variant-title">RV100 MKIII</span>
+          <button id="btn-orng-hud-clean" class="hud-slot-btn hud-variant-btn" type="button">CLEAN</button>
+          <button id="btn-orng-hud-dirty" class="hud-slot-btn hud-variant-btn active" type="button">DIRTY</button>
+          <button id="btn-orng-hud-half" class="hud-slot-btn hud-variant-btn" type="button" title="Toggle Full 100W / Half 50W Power">100W</button>
+          <select id="sel-orng-hud-boost" class="hud-variant-select" aria-label="Rockerverb Front Boost">
+            <option value="0">BOOST: OFF</option>
+            <option value="1">BSB</option>
+            <option value="2">OD808</option>
+          </select>
+        </div>
+
+        <div class="amp-hud-pill amp-hud-variant-pill" id="mesa-variant-pill" hidden role="group" aria-label="Mesa Dual Rectifier Controls">
+          <span class="hud-variant-title">DUAL RECTO</span>
+          <button id="btn-mesa-hud-ch1" class="hud-slot-btn hud-variant-btn" type="button">CH 1</button>
+          <button id="btn-mesa-hud-ch2" class="hud-slot-btn hud-variant-btn" type="button">CH 2</button>
+          <button id="btn-mesa-hud-ch3" class="hud-slot-btn hud-variant-btn active" type="button">CH 3</button>
+          <button id="btn-mesa-hud-tubes" class="hud-slot-btn hud-variant-btn" type="button" title="Toggle 6L6 / EL34 Power Tubes">6L6</button>
+          <button id="btn-mesa-hud-solo" class="hud-slot-btn hud-variant-btn" type="button" title="Toggle Solo Master Level Boost">SOLO</button>
+          <select id="sel-mesa-hud-boost" class="hud-variant-select" aria-label="Dual Rectifier Front Boost">
+            <option value="0">BOOST: OFF</option>
+            <option value="1">O808</option>
+            <option value="2">TS9</option>
+            <option value="3">TIMMY</option>
+            <option value="4">RUBM FUZZ</option>
+          </select>
         </div>
 
         <div class="amp-hud-pill amp-hud-variant-pill" id="morgan-variant-pill" hidden role="group" aria-label="Morgan AC20 Controls">
@@ -217,8 +242,17 @@ export function buildAmpView(root, ctx) {
   const btnTrTs1Od = root.querySelector('#btn-tr-ts1-od');
   const selTrTclBoost = root.querySelector('#sel-tr-tcl-boost');
   const orangeVariantPill = root.querySelector('#orange-variant-pill');
-  const btnOr100 = root.querySelector('#btn-orange-or100');
-  const btnOr30 = root.querySelector('#btn-orange-or30');
+  const btnOrngClean = root.querySelector('#btn-orng-hud-clean');
+  const btnOrngDirty = root.querySelector('#btn-orng-hud-dirty');
+  const btnOrngHalf = root.querySelector('#btn-orng-hud-half');
+  const selOrngBoost = root.querySelector('#sel-orng-hud-boost');
+  const mesaVariantPill = root.querySelector('#mesa-variant-pill');
+  const btnMesaCh1 = root.querySelector('#btn-mesa-hud-ch1');
+  const btnMesaCh2 = root.querySelector('#btn-mesa-hud-ch2');
+  const btnMesaCh3 = root.querySelector('#btn-mesa-hud-ch3');
+  const btnMesaTubes = root.querySelector('#btn-mesa-hud-tubes');
+  const btnMesaSolo = root.querySelector('#btn-mesa-hud-solo');
+  const selMesaBoost = root.querySelector('#sel-mesa-hud-boost');
   const morganVariantPill = root.querySelector('#morgan-variant-pill');
   const btnMorg12ax7 = root.querySelector('#btn-morg-hud-12ax7');
   const btnMorgEf86 = root.querySelector('#btn-morg-hud-ef86');
@@ -422,6 +456,33 @@ export function buildAmpView(root, ctx) {
     if (isTcl) selTrTclBoost.value = String(Math.max(0, Math.min(3, Math.round(p.trTclBoost ?? 0))));
   }
 
+  function syncOrngHud() {
+    const p = ctx.state.params;
+    const ch = Math.round(p.orngChannel ?? 1) === 1 ? 1 : 0;
+    const isHalf = (p.orngHalfPower ?? 0) >= 0.5;
+    const boost = Math.max(0, Math.min(2, Math.round(p.orngBoost ?? 0)));
+    btnOrngClean.classList.toggle('active', ch === 0);
+    btnOrngDirty.classList.toggle('active', ch === 1);
+    btnOrngHalf.classList.toggle('active', isHalf);
+    btnOrngHalf.textContent = isHalf ? '50W' : '100W';
+    selOrngBoost.value = String(boost);
+  }
+
+  function syncMesaHud() {
+    const p = ctx.state.params;
+    const ch = Math.max(0, Math.min(2, Math.round(p.mesaChannel ?? 2)));
+    const isEl34 = (p.mesaEl34 ?? 0) >= 0.5;
+    const isSolo = (p.mesaSoloActive ?? 0) >= 0.5;
+    const boost = Math.max(0, Math.min(4, Math.round(p.mesaBoost ?? 0)));
+    btnMesaCh1.classList.toggle('active', ch === 0);
+    btnMesaCh2.classList.toggle('active', ch === 1);
+    btnMesaCh3.classList.toggle('active', ch === 2);
+    btnMesaTubes.classList.toggle('active', isEl34);
+    btnMesaTubes.textContent = isEl34 ? 'EL34' : '6L6';
+    btnMesaSolo.classList.toggle('active', isSolo);
+    selMesaBoost.value = String(boost);
+  }
+
   function clearCustomHandles() {
     vh4Handle = null;
     mtchHandle = null;
@@ -435,6 +496,8 @@ export function buildAmpView(root, ctx) {
     trSxsHandle = null;
     trTs1Handle = null;
     trTclHandle = null;
+    mesaHandle = null;
+    orngHandle = null;
   }
 
   function resolveActiveSkin(tel) {
@@ -442,11 +505,11 @@ export function buildAmpView(root, ctx) {
     const slotTel = editingSlot === 'B' ? tel.ampB : tel.ampA;
     if (editingSlot === 'B' && slotTel?.skinHint) return slotTel.skinHint;
     const raw = tel.effectiveSkin || 'morgan_ac20';
-    return raw === 'orange_rockerverb' ? 'orange_or100' : raw;
+    return (raw === 'orange_rockerverb' || raw === 'orange_or30') ? 'orange_or100' : raw;
   }
 
   function renderFaceplateControls(skinId) {
-    const normalizedSkin = skinId === 'orange_rockerverb' ? 'orange_or100' : skinId;
+    const normalizedSkin = (skinId === 'orange_rockerverb' || skinId === 'orange_or30') ? 'orange_or100' : skinId;
     const cfg = SKIN_CONFIGS[normalizedSkin] || SKIN_CONFIGS.morgan_ac20;
     activeRenderedSkin = normalizedSkin;
 
@@ -459,6 +522,8 @@ export function buildAmpView(root, ctx) {
       'tworock_trad_clean',
       'matchless_ac30',
       'morgan_ac20',
+      'mesa_rectifier_revc',
+      'orange_or100',
     ].includes(normalizedSkin));
     updateStageScale();
 
@@ -535,6 +600,18 @@ export function buildAmpView(root, ctx) {
     if (cfg.isTrTclCustom) {
       trTclHandle = renderTrTclFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
       syncTwoRockHud(normalizedSkin);
+      return;
+    }
+
+    if (cfg.isMesaCustom) {
+      mesaHandle = renderMesaFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
+      syncMesaHud();
+      return;
+    }
+
+    if (cfg.isOrngCustom) {
+      orngHandle = renderOrngFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
+      syncOrngHud();
       return;
     }
 
@@ -713,14 +790,60 @@ export function buildAmpView(root, ctx) {
     ctx.openVault(editingSlot === 'B' ? 'ampB' : 'ampA', 'local');
   });
 
-  const selectVariant = async (modelId) => {
-    lastOrangeModelId = modelId;
-    const matchCab = document.getElementById('btn-match-cab')?.classList.contains('active') ?? true;
-    await ctx.selectArchetype(editingSlot === 'B' ? 'ampB' : 'ampA', modelId, matchCab);
-  };
+  btnOrngClean.addEventListener('click', () => {
+    ctx.setParam('orngChannel', 0);
+    orngHandle?.syncOrngIndicators?.();
+    syncOrngHud();
+  });
+  btnOrngDirty.addEventListener('click', () => {
+    ctx.setParam('orngChannel', 1);
+    orngHandle?.syncOrngIndicators?.();
+    syncOrngHud();
+  });
+  btnOrngHalf.addEventListener('click', () => {
+    const next = (ctx.state.params.orngHalfPower ?? 0) >= 0.5 ? 0 : 1;
+    ctx.setParam('orngHalfPower', next);
+    orngHandle?.syncOrngIndicators?.();
+    syncOrngHud();
+  });
+  selOrngBoost.addEventListener('change', () => {
+    ctx.setParam('orngBoost', Number(selOrngBoost.value));
+    orngHandle?.syncOrngIndicators?.();
+    syncOrngHud();
+  });
 
-  btnOr100.addEventListener('click', () => selectVariant('orange-or100'));
-  btnOr30.addEventListener('click', () => selectVariant('orange-or30'));
+  btnMesaCh1.addEventListener('click', () => {
+    ctx.setParam('mesaChannel', 0);
+    mesaHandle?.syncMesaIndicators?.();
+    syncMesaHud();
+  });
+  btnMesaCh2.addEventListener('click', () => {
+    ctx.setParam('mesaChannel', 1);
+    mesaHandle?.syncMesaIndicators?.();
+    syncMesaHud();
+  });
+  btnMesaCh3.addEventListener('click', () => {
+    ctx.setParam('mesaChannel', 2);
+    mesaHandle?.syncMesaIndicators?.();
+    syncMesaHud();
+  });
+  btnMesaTubes.addEventListener('click', () => {
+    const next = (ctx.state.params.mesaEl34 ?? 0) >= 0.5 ? 0 : 1;
+    ctx.setParam('mesaEl34', next);
+    mesaHandle?.syncMesaIndicators?.();
+    syncMesaHud();
+  });
+  btnMesaSolo.addEventListener('click', () => {
+    const next = (ctx.state.params.mesaSoloActive ?? 0) >= 0.5 ? 0 : 1;
+    ctx.setParam('mesaSoloActive', next);
+    mesaHandle?.syncMesaIndicators?.();
+    syncMesaHud();
+  });
+  selMesaBoost.addEventListener('change', () => {
+    ctx.setParam('mesaBoost', Number(selMesaBoost.value));
+    mesaHandle?.syncMesaIndicators?.();
+    syncMesaHud();
+  });
 
   btnMtchCh1.addEventListener('click', () => {
     ctx.setParam('mtchPedalMode', 0);
@@ -946,11 +1069,9 @@ export function buildAmpView(root, ctx) {
 
   root.querySelectorAll('.arch-badge-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const modelId = btn.dataset.skin === 'orange_or100'
-        ? lastOrangeModelId
-        : (btn.dataset.skin === 'peavey_5150'
-            ? last5150ModelId
-            : (btn.dataset.skin === 'tworock_classic' ? lastTwoRockModelId : btn.dataset.modelId));
+      const modelId = btn.dataset.skin === 'peavey_5150'
+        ? last5150ModelId
+        : (btn.dataset.skin === 'tworock_classic' ? lastTwoRockModelId : btn.dataset.modelId);
       const matchCab = document.getElementById('btn-match-cab')?.classList.contains('active') ?? true;
       await ctx.selectArchetype(editingSlot === 'B' ? 'ampB' : 'ampA', modelId, matchCab);
     });
@@ -1001,6 +1122,12 @@ export function buildAmpView(root, ctx) {
     } else if (trTclHandle) {
       trTclHandle.syncTrTclIndicators();
       syncTwoRockHud(skin);
+    } else if (mesaHandle) {
+      mesaHandle.syncMesaIndicators();
+      syncMesaHud();
+    } else if (orngHandle) {
+      orngHandle.syncOrngIndicators();
+      syncOrngHud();
     }
 
     const isTwoRock = skin === 'tworock_classic' || skin === 'tworock_sss' || skin === 'tworock_ts1' || skin === 'tworock_trad_clean';
@@ -1014,13 +1141,13 @@ export function buildAmpView(root, ctx) {
     twoRockVariantPill.hidden = !isTwoRock;
     if (isTwoRock) syncTwoRockHud(skin);
 
-    const isOrange = skin === 'orange_or100' || skin === 'orange_or30';
-    if (isOrange) {
-      lastOrangeModelId = skin === 'orange_or30' ? 'orange-or30' : 'orange-or100';
-    }
+    const isOrange = skin === 'orange_or100';
     orangeVariantPill.hidden = !isOrange;
-    btnOr100.classList.toggle('active', skin === 'orange_or100');
-    btnOr30.classList.toggle('active', skin === 'orange_or30');
+    if (isOrange) syncOrngHud();
+
+    const isMesa = skin === 'mesa_rectifier_revc';
+    mesaVariantPill.hidden = !isMesa;
+    if (isMesa) syncMesaHud();
 
     const isMorg = skin === 'morgan_ac20';
     morganVariantPill.hidden = !isMorg;
@@ -1071,11 +1198,6 @@ export function buildAmpView(root, ctx) {
         const codeEl = b.querySelector('.arch-badge-code');
         if (codeEl) {
           codeEl.textContent = 'TWO ROCK';
-        }
-      } else if (b.dataset.skin === 'orange_or100') {
-        const codeEl = b.querySelector('.arch-badge-code');
-        if (codeEl) {
-          codeEl.textContent = isActive ? (skin === 'orange_or30' ? 'OR 30' : 'OR 100') : 'OR 100 / 30';
         }
       } else if (b.dataset.skin === 'peavey_5150') {
         const makeEl = b.querySelector('.arch-badge-make');

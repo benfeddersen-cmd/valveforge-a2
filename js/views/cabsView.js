@@ -604,7 +604,7 @@ export function buildCabsView(root, ctx) {
   });
 
   function updateHeadForSkin(skin) {
-    const targetSkin = (skin === 'orange_rockerverb') ? 'orange_or100' : (skin || 'morgan_ac20');
+    const targetSkin = (skin === 'orange_rockerverb' || skin === 'orange_or30') ? 'orange_or100' : (skin || 'morgan_ac20');
     const expectedHead = `assets/amp_heads/${targetSkin}_head.webp`;
     if (!headImg.getAttribute('src')?.endsWith(expectedHead)) {
       headImg.src = expectedHead;

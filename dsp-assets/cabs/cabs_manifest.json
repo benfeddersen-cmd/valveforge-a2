@@ -182,7 +182,6 @@
     "marshall_jmp": "ya-mrsh-412-t75.vfcab",
     "marshall_jcm800": "ya-mrsh-412-mv30.vfcab",
     "orange_or100": "ya-fdmn-412-m25-v30.vfcab",
-    "orange_or30": "ya-vx30-212-blue.vfcab",
     "prs_mt15": "ya-mes-212-v30.vfcab",
     "peavey_5150": "ya-5153-412-vh20.vfcab",
     "evh_5150iii_stealth": "ya-5153-412-vh20.vfcab",
@@ -377,7 +376,7 @@
           "r": 0.17
         }
       ],
-      "defaultAmp": "orange_or30",
+      "defaultAmp": "matchless_ac30",
       "sizeBytes": 690976
     },
     {

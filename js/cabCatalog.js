@@ -332,7 +332,7 @@ export const YORK_CABS = [
       "SIDE"
     ],
     "cones": [{"x": 0.3002, "y": 0.5157, "r": 0.2055}, {"x": 0.6998, "y": 0.5157, "r": 0.2055}],
-    "defaultAmp": "orange_or30",
+    "defaultAmp": "matchless_ac30",
     "sizeBytes": 690976
   },
   {
@@ -872,7 +872,6 @@ export const AMP_TO_DEFAULT_YORK_CAB = {
   "marshall_jmp": "ya-mrsh-412-t75.vfcab",
   "marshall_jcm800": "ya-mrsh-412-mv30.vfcab",
   "orange_or100": "ya-fdmn-412-m25-v30.vfcab",
-  "orange_or30": "ya-vx30-212-blue.vfcab",
   "prs_mt15": "ya-mes-212-v30.vfcab",
   "peavey_5150": "ya-5153-412-vh20.vfcab",
   "evh_5150iii_stealth": "ya-5153-412-vh20.vfcab",
