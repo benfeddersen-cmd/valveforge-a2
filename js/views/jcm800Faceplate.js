@@ -3,13 +3,13 @@
 // 6 spun-gold fluted Marshall knobs (PRESENCE, BASS, MIDDLE, TREBLE, MASTER, PRE-AMP),
 // vertical HIGH / LOW sensitivity 1/4" hex input jacks with clickable moving Switchcraft cable.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=b21510a3b9';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=c06bd7dc7a';
 
 export const JCM_PLATE = {
   left: 12.35,
-  top: 56.80,
+  top: 53.85,
   width: 75.25,
-  height: 9.10,
+  height: 9.80,
 };
 
 function stageToPlate(sxPct, syPct) {
@@ -43,14 +43,14 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
     <button type="button" class="amp-jack-socket mrsh-jack-btn jcm-jack-sm" id="btn-jcm-hi"
-      style="left:74.2%;top:59.35%;pointer-events:auto;"
+      style="left:74.2%;top:56.95%;pointer-events:auto;"
       title="HIGH Sensitivity Input (Full Gain Stage · 32 Captures)" aria-label="HIGH Sensitivity Input">
-      <img src="assets/hw/jack_socket.webp?v=b21510a3b9" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=c06bd7dc7a" alt="" draggable="false" />
     </button>
     <button type="button" class="amp-jack-socket mrsh-jack-btn jcm-jack-sm" id="btn-jcm-lo"
-      style="left:74.2%;top:63.45%;pointer-events:auto;"
+      style="left:74.2%;top:61.05%;pointer-events:auto;"
       title="LOW Sensitivity Input (Clean/Crunch Headroom · 9 Captures)" aria-label="LOW Sensitivity Input">
-      <img src="assets/hw/jack_socket.webp?v=b21510a3b9" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=c06bd7dc7a" alt="" draggable="false" />
     </button>
   `;
 
@@ -64,9 +64,10 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
   });
 
   const cableImg = cableEl.querySelector('img');
-  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_right.webp?v=b21510a3b9')) {
-    cableImg.src = 'assets/hw/cable_plug_right.webp?v=b21510a3b9';
+  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_right.webp?v=c06bd7dc7a')) {
+    cableImg.src = 'assets/hw/cable_plug_right.webp?v=c06bd7dc7a';
   }
+  cableEl.style.width = 'calc(25px * var(--amp-scale))';
   cableEl.classList.remove('flip-x');
   cableEl.style.transform = 'translate(-49.9%, -5.04%)';
 
@@ -79,7 +80,7 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     btn.title = aria;
     btn.setAttribute('aria-label', aria);
     const img = document.createElement('img');
-    img.src = 'assets/hw/rocker_red_on.webp?v=b21510a3b9';
+    img.src = 'assets/hw/rocker_red_on.webp?v=c06bd7dc7a';
     img.alt = '';
     img.draggable = false;
     btn.appendChild(img);
@@ -88,12 +89,12 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     return { btn, img };
   };
 
-  const pwrRock = makeRocker(16.5, 61.10, 'Toggle Power (A2 Full / Lite)', () => {
+  const pwrRock = makeRocker(16.5, 58.15, 'Toggle Power (A2 Full / Lite)', () => {
     const key = `${prefix}A2Full`;
     ctx.setParam(key, (ctx.state.params[key] ?? 1) >= 0.5 ? 0 : 1);
     syncJcmIndicators();
   });
-  const boostRock = makeRocker(20.3, 61.10, 'Cycle Front Boost (Off / +8dB Boost / Timmy)', () => {
+  const boostRock = makeRocker(20.3, 58.15, 'Cycle Front Boost (Off / +8dB Boost / Timmy)', () => {
     const cur = Math.round(ctx.state.params.jcmBoost ?? 0);
     ctx.setParam('jcmBoost', (cur + 1) % 3);
     syncJcmIndicators();
@@ -109,12 +110,12 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
   ];
 
   for (const kd of knobDefs) {
-    const pt = stageToPlate(kd.sx, 61.65);
+    const pt = stageToPlate(kd.sx, 59.35);
     const host = placeAt(plateOverlay, pt.u, pt.v, 'mrsh-abs-control mrsh-knob-host');
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/marshall_gold.webp?v=b21510a3b9',
+      sprite: 'assets/knobs/marshall_gold.webp?v=c06bd7dc7a',
       sizePx: 39,
       showTicks: false,
       hideLabel: true,
@@ -127,12 +128,12 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
   }
 
   if (isDual) {
-    const panPt = stageToPlate(13.8, 61.10);
+    const panPt = stageToPlate(13.8, 58.15);
     const panHost = placeAt(plateOverlay, panPt.u, panPt.v, 'mrsh-abs-control mrsh-knob-host');
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/marshall_gold.webp?v=b21510a3b9',
+      sprite: 'assets/knobs/marshall_gold.webp?v=c06bd7dc7a',
       sizePx: 18,
       showTicks: false,
       hideLabel: true,
@@ -151,13 +152,13 @@ export function renderJcm800Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     const hi = Math.round(p.jcmInput ?? 1) !== 0;
     const boost = Math.round(p.jcmBoost ?? 0);
 
-    pwrRock.img.src = isFull ? 'assets/hw/rocker_red_on.webp?v=b21510a3b9' : 'assets/hw/rocker_red_off.webp?v=b21510a3b9';
-    boostRock.img.src = (hi && boost > 0) ? 'assets/hw/rocker_black_on.webp?v=b21510a3b9' : 'assets/hw/rocker_black_off.webp?v=b21510a3b9';
+    pwrRock.img.src = isFull ? 'assets/hw/rocker_red_on.webp?v=c06bd7dc7a' : 'assets/hw/rocker_red_off.webp?v=c06bd7dc7a';
+    boostRock.img.src = (hi && boost > 0) ? 'assets/hw/rocker_black_on.webp?v=c06bd7dc7a' : 'assets/hw/rocker_black_off.webp?v=c06bd7dc7a';
     const bNames = ['OFF', '+8dB BOOST', 'TIMMY'];
     boostRock.btn.title = `Standby / Boost: ${bNames[boost] || 'OFF'} (click to cycle)`;
 
     cableEl.style.left = '74.2%';
-    cableEl.style.top = hi ? '59.35%' : '63.45%';
+    cableEl.style.top = hi ? '56.95%' : '61.05%';
   }
 
   for (const id of ['jcmInput', 'jcmBoost', `${prefix}A2Full`]) {

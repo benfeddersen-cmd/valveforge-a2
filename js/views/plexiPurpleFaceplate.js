@@ -3,7 +3,7 @@
 // red indicator lamp, 6 spun-gold fluted Marshall knobs, 2x2 quad input jacks,
 // moving Switchcraft guitar plug (I High vs II High), and jumper patch cable loop (I Low -> II High).
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=b21510a3b9';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=c06bd7dc7a';
 
 export const PLEXI_PLATE = {
   left: 13.00,
@@ -52,11 +52,11 @@ export function renderPlexiPurpleFaceplate({ plateOverlay, jacksLayer, cableEl, 
       <button type="button" class="amp-jack-socket mrsh-jack-btn" id="${j.id}"
         style="left:${j.stage[0]}%;top:${j.stage[1]}%;pointer-events:auto;"
         title="${j.title}" aria-label="${j.title}">
-        <img src="assets/hw/jack_socket.webp?v=b21510a3b9" alt="" draggable="false" />
+        <img src="assets/hw/jack_socket.webp?v=c06bd7dc7a" alt="" draggable="false" />
       </button>
     `).join('')}
     <div id="plexi-jumper-bridge" class="mrsh-jumper-bridge" hidden aria-hidden="true">
-      <img src="assets/hw/jumper_patch_loop.webp?v=b21510a3b9" alt="" draggable="false" />
+      <img src="assets/hw/jumper_patch_loop.webp?v=c06bd7dc7a" alt="" draggable="false" />
     </div>
   `;
 
@@ -68,9 +68,10 @@ export function renderPlexiPurpleFaceplate({ plateOverlay, jacksLayer, cableEl, 
   }
 
   const cableImg = cableEl.querySelector('img');
-  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_right.webp?v=b21510a3b9')) {
-    cableImg.src = 'assets/hw/cable_plug_right.webp?v=b21510a3b9';
+  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_right.webp?v=c06bd7dc7a')) {
+    cableImg.src = 'assets/hw/cable_plug_right.webp?v=c06bd7dc7a';
   }
+  cableEl.style.width = 'calc(29px * var(--amp-scale))';
   cableEl.classList.remove('flip-x');
   cableEl.style.transform = 'translate(-49.9%, -5.04%)';
 
@@ -83,7 +84,7 @@ export function renderPlexiPurpleFaceplate({ plateOverlay, jacksLayer, cableEl, 
     btn.title = aria;
     btn.setAttribute('aria-label', aria);
     const img = document.createElement('img');
-    img.src = 'assets/hw/toggle_up.webp?v=b21510a3b9';
+    img.src = 'assets/hw/toggle_up.webp?v=c06bd7dc7a';
     img.alt = '';
     img.draggable = false;
     btn.appendChild(img);
@@ -104,7 +105,7 @@ export function renderPlexiPurpleFaceplate({ plateOverlay, jacksLayer, cableEl, 
 
   const lampPt = stageToPlate(28.1, 65.7);
   const lampHost = placeAt(plateOverlay, lampPt.u, lampPt.v);
-  lampHost.innerHTML = `<img class="pilot-jewel-sprite jewel-red mrsh-jewel" src="assets/hw/jewel_red.webp?v=b21510a3b9" alt="Power" draggable="false" />`;
+  lampHost.innerHTML = `<img class="pilot-jewel-sprite jewel-red mrsh-jewel" src="assets/hw/jewel_red.webp?v=c06bd7dc7a" alt="Power" draggable="false" />`;
   const lampImg = lampHost.querySelector('img');
 
   const knobDefs = [
@@ -123,7 +124,7 @@ export function renderPlexiPurpleFaceplate({ plateOverlay, jacksLayer, cableEl, 
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/marshall_gold.webp?v=b21510a3b9',
+      sprite: 'assets/knobs/marshall_gold.webp?v=c06bd7dc7a',
       sizePx: 57,
       showTicks: false,
       hideLabel: true,
@@ -142,7 +143,7 @@ export function renderPlexiPurpleFaceplate({ plateOverlay, jacksLayer, cableEl, 
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/marshall_gold.webp?v=b21510a3b9',
+      sprite: 'assets/knobs/marshall_gold.webp?v=c06bd7dc7a',
       sizePx: 20,
       showTicks: false,
       hideLabel: true,
@@ -163,10 +164,10 @@ export function renderPlexiPurpleFaceplate({ plateOverlay, jacksLayer, cableEl, 
     const era = Math.round(p.plexiEra ?? 0) === 1 ? 1 : 0;
     const ch = Math.max(0, Math.min(2, Math.round(p.plexiChannel ?? 2)));
 
-    pwrTog.img.src = isFull ? 'assets/hw/toggle_up.webp?v=b21510a3b9' : 'assets/hw/toggle_down.webp?v=b21510a3b9';
-    eraTog.img.src = era === 1 ? 'assets/hw/toggle_down.webp?v=b21510a3b9' : 'assets/hw/toggle_up.webp?v=b21510a3b9';
+    pwrTog.img.src = isFull ? 'assets/hw/toggle_up.webp?v=c06bd7dc7a' : 'assets/hw/toggle_down.webp?v=c06bd7dc7a';
+    eraTog.img.src = era === 1 ? 'assets/hw/toggle_down.webp?v=c06bd7dc7a' : 'assets/hw/toggle_up.webp?v=c06bd7dc7a';
     eraTog.btn.title = era === 1 ? "1974 JMP 50 (Brushed Aluminum Era)" : "1968 Purple Plexi JMP 50";
-    lampImg.src = era === 1 ? 'assets/hw/jewel_amber.webp?v=b21510a3b9' : 'assets/hw/jewel_red.webp?v=b21510a3b9';
+    lampImg.src = era === 1 ? 'assets/hw/jewel_amber.webp?v=c06bd7dc7a' : 'assets/hw/jewel_red.webp?v=c06bd7dc7a';
     lampImg.classList.toggle('is-lite', !isFull);
 
     // Move guitar input cable between I High (Bright/Jumpered) and II High (Normal)
@@ -179,7 +180,7 @@ export function renderPlexiPurpleFaceplate({ plateOverlay, jacksLayer, cableEl, 
       jumperEl.style.left = '78.8%';
       jumperEl.style.top = '68.5%';
       jumperEl.style.width = '7.68%';
-      jumperEl.style.transform = 'translate(-22%, -44%)';
+      jumperEl.style.transform = 'translate(-22%, -56%)';
     }
 
     volHosts.plexiVol1?.classList.toggle('mrsh-knob-muted', ch === 1);

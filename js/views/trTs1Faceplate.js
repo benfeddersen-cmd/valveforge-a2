@@ -1,7 +1,7 @@
 // Authentic Two-Rock TS1 / OD50 2-Channel Front-Panel Interactive Overlay
 // Exact coordinates locked to scratch/master_tworock_assets.py SPECS['tworock_ts1'].
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=b21510a3b9';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=c06bd7dc7a';
 
 export const TR_TS1_PLATE = {
   left: 14.31,
@@ -41,12 +41,12 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
     <div class="amp-jack-socket active" style="left:${jackPt.leftPct.toFixed(2)}%;top:${jackPt.topPct.toFixed(2)}%;">
-      <img src="assets/hw/jack_socket.webp?v=b21510a3b9" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=c06bd7dc7a" alt="" draggable="false" />
     </div>
   `;
   const cableImg = cableEl.querySelector('img');
-  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_left.webp?v=b21510a3b9')) {
-    cableImg.src = 'assets/hw/cable_plug_left.webp?v=b21510a3b9';
+  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_left.webp?v=c06bd7dc7a')) {
+    cableImg.src = 'assets/hw/cable_plug_left.webp?v=c06bd7dc7a';
   }
   cableEl.style.left = `${jackPt.leftPct.toFixed(2)}%`;
   cableEl.style.top = `${jackPt.topPct.toFixed(2)}%`;
@@ -62,7 +62,7 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     btn.setAttribute('aria-label', label);
     btn.title = label;
     const img = document.createElement('img');
-    img.src = 'assets/hw/toggle_down.webp?v=b21510a3b9';
+    img.src = 'assets/hw/toggle_down.webp?v=c06bd7dc7a';
     img.alt = label;
     img.draggable = false;
     btn.appendChild(img);
@@ -103,7 +103,7 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/tworock_silver.webp?v=b21510a3b9',
+      sprite: 'assets/knobs/tworock_silver.webp?v=c06bd7dc7a',
       sizePx: 38,
       showTicks: false,
       hideLabel: true,
@@ -123,7 +123,7 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   pwrBtn.className = 'tr-power-toggle-btn';
   pwrBtn.setAttribute('aria-label', 'Power / WaveNet Capture Status');
   const pwrImg = document.createElement('img');
-  pwrImg.src = 'assets/hw/toggle_up.webp?v=b21510a3b9';
+  pwrImg.src = 'assets/hw/toggle_up.webp?v=c06bd7dc7a';
   pwrImg.alt = 'Power';
   pwrImg.draggable = false;
   pwrBtn.appendChild(pwrImg);
@@ -140,7 +140,7 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   jewelBtn.id = 'btn-trts1-jewel';
   jewelBtn.className = 'tr-jewel-btn';
   jewelBtn.setAttribute('aria-label', 'Pilot Jewel');
-  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-blue" src="assets/hw/jewel_blue.webp?v=b21510a3b9" alt="Power" draggable="false" />`;
+  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-blue" src="assets/hw/jewel_blue.webp?v=c06bd7dc7a" alt="Power" draggable="false" />`;
   jewelHost.appendChild(jewelBtn);
   jewelBtn.addEventListener('click', () => {
     const key = `${prefix}A2Full`;
@@ -153,7 +153,7 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/tworock_silver.webp?v=b21510a3b9',
+      sprite: 'assets/knobs/tworock_silver.webp?v=c06bd7dc7a',
       sizePx: 15,
       showTicks: false,
       hideLabel: true,
@@ -175,11 +175,11 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     toggles.forEach((t) => {
       const on = (p[t.paramId] ?? 0) >= 0.5;
       const up = t.invertVisual ? !on : on;
-      t.img.src = up ? 'assets/hw/toggle_up.webp?v=b21510a3b9' : 'assets/hw/toggle_down.webp?v=b21510a3b9';
+      t.img.src = up ? 'assets/hw/toggle_up.webp?v=c06bd7dc7a' : 'assets/hw/toggle_down.webp?v=c06bd7dc7a';
       t.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
-    pwrImg.src = isFull ? 'assets/hw/toggle_up.webp?v=b21510a3b9' : 'assets/hw/toggle_down.webp?v=b21510a3b9';
+    pwrImg.src = isFull ? 'assets/hw/toggle_up.webp?v=c06bd7dc7a' : 'assets/hw/toggle_down.webp?v=c06bd7dc7a';
     jewelBtn.classList.toggle('is-lite', !isFull);
     jewelBtn.title = 'Two-Rock TS1 / OD50 (NAM WaveNet DI)';
 

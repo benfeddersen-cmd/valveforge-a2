@@ -2,8 +2,8 @@
 // 4 staggered diagonal 5-knob preamp columns (CH 1-4) + 3-knob power amp column (Master/Presence/Deep)
 // + illuminated CH 1-4 / Mute / 3-profile Tool (AJ) push-buttons + CH 1/2 Bright toggles + High/Low dual jacks.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=b21510a3b9';
-import { VH4_TOOL_PROFILES, VH4_TOOL_LABELS, VH4_TOOL_COLORS } from '../vh4Matrix.js?v=b21510a3b9';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=c06bd7dc7a';
+import { VH4_TOOL_PROFILES, VH4_TOOL_LABELS, VH4_TOOL_COLORS } from '../vh4Matrix.js?v=c06bd7dc7a';
 
 export const VH4_PLATE = {
   left: 17.85,
@@ -30,10 +30,10 @@ const MASTER_KNOBS = [
 ];
 
 const BTN_SPRITES = {
-  off:   'assets/hw/vh4_btn_off.webp?v=b21510a3b9',
-  red:   'assets/hw/vh4_btn_red.webp?v=b21510a3b9',
-  green: 'assets/hw/vh4_btn_green.webp?v=b21510a3b9',
-  blue:  'assets/hw/vh4_btn_blue.webp?v=b21510a3b9',
+  off:   'assets/hw/vh4_btn_off.webp?v=c06bd7dc7a',
+  red:   'assets/hw/vh4_btn_red.webp?v=c06bd7dc7a',
+  green: 'assets/hw/vh4_btn_green.webp?v=c06bd7dc7a',
+  blue:  'assets/hw/vh4_btn_blue.webp?v=c06bd7dc7a',
 };
 
 export function plateToStage(uPct, vPct) {
@@ -72,8 +72,8 @@ export function renderVh4Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
     cableEl.style.left = `${active.leftPct.toFixed(2)}%`;
     cableEl.style.top = `${active.topPct.toFixed(2)}%`;
     const cableImg = cableEl.querySelector('img');
-    if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_left.webp?v=b21510a3b9')) {
-      cableImg.src = 'assets/hw/cable_plug_left.webp?v=b21510a3b9';
+    if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_left.webp?v=c06bd7dc7a')) {
+      cableImg.src = 'assets/hw/cable_plug_left.webp?v=c06bd7dc7a';
     }
     cableEl.classList.remove('flip-x');
     cableEl.style.transform = 'translate(-49.9%, -5.04%)';
@@ -94,12 +94,12 @@ export function renderVh4Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
     <button type="button" class="amp-jack-socket vh4-jack-btn" data-jack="high" id="btn-vh4-jack-high"
       style="left:${VH4_HIGH_JACK.leftPct.toFixed(2)}%;top:${VH4_HIGH_JACK.topPct.toFixed(2)}%;pointer-events:auto;"
       title="High Input (0 dB Full Sensitivity)" aria-label="High Input Jack">
-      <img src="assets/hw/jack_socket.webp?v=b21510a3b9" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=c06bd7dc7a" alt="" draggable="false" />
     </button>
     <button type="button" class="amp-jack-socket vh4-jack-btn" data-jack="low" id="btn-vh4-jack-low"
       style="left:${VH4_LOW_JACK.leftPct.toFixed(2)}%;top:${VH4_LOW_JACK.topPct.toFixed(2)}%;pointer-events:auto;"
       title="Low Input (-6 dB Pad for High-Output Pickups)" aria-label="Low Input Jack">
-      <img src="assets/hw/jack_socket.webp?v=b21510a3b9" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=c06bd7dc7a" alt="" draggable="false" />
     </button>
   `;
   jacksLayer.querySelector('#btn-vh4-jack-high').addEventListener('click', () => {
@@ -213,7 +213,7 @@ export function renderVh4Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
       k.createSpriteKnob(host, {
         id: pid,
         label: `CH ${c + 1} ${rk.label}`,
-        sprite: 'assets/knobs/diezel_pointer.webp?v=b21510a3b9',
+        sprite: 'assets/knobs/diezel_pointer.webp?v=c06bd7dc7a',
         sizePx: 18,
         showTicks: false,
         hideLabel: true,
@@ -232,7 +232,7 @@ export function renderVh4Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
     k.createSpriteKnob(host, {
       id: mk.id,
       label: mk.label,
-      sprite: 'assets/knobs/diezel_pointer.webp?v=b21510a3b9',
+      sprite: 'assets/knobs/diezel_pointer.webp?v=c06bd7dc7a',
       sizePx: 18,
       showTicks: false,
       hideLabel: true,
@@ -279,7 +279,7 @@ export function renderVh4Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/diezel_pointer.webp?v=b21510a3b9',
+      sprite: 'assets/knobs/diezel_pointer.webp?v=c06bd7dc7a',
       sizePx: 18,
       showTicks: false,
       hideLabel: true,

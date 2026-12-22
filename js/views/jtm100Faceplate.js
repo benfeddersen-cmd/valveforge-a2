@@ -3,7 +3,7 @@
 // vintage amber indicator lamp, 6 spun-silver Marshall fluted knobs, 2x2 quad 1/4" input jacks,
 // physical Switchcraft guitar plug, and dynamic jumper patch loop (I Low -> II High) in Jumpered mode.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=b21510a3b9';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=c06bd7dc7a';
 
 export const JTM_PLATE = {
   left: 10.65,
@@ -53,11 +53,11 @@ export function renderJtm100Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
       <button type="button" class="amp-jack-socket mrsh-jack-btn" id="${j.id}"
         style="left:${j.stage[0]}%;top:${j.stage[1]}%;pointer-events:auto;"
         title="${j.title}" aria-label="${j.title}">
-        <img src="assets/hw/jack_socket.webp?v=b21510a3b9" alt="" draggable="false" />
+        <img src="assets/hw/jack_socket.webp?v=c06bd7dc7a" alt="" draggable="false" />
       </button>
     `).join('')}
     <div id="jtm-jumper-bridge" class="mrsh-jumper-bridge" hidden aria-hidden="true">
-      <img src="assets/hw/jumper_patch_loop.webp?v=b21510a3b9" alt="" draggable="false" />
+      <img src="assets/hw/jumper_patch_loop.webp?v=c06bd7dc7a" alt="" draggable="false" />
     </div>
   `;
 
@@ -70,11 +70,12 @@ export function renderJtm100Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
 
   // Cable always plugs into I High on JTM 45/100 (channel I or jumpered I+II)
   const cableImg = cableEl.querySelector('img');
-  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_right.webp?v=b21510a3b9')) {
-    cableImg.src = 'assets/hw/cable_plug_right.webp?v=b21510a3b9';
+  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_right.webp?v=c06bd7dc7a')) {
+    cableImg.src = 'assets/hw/cable_plug_right.webp?v=c06bd7dc7a';
   }
   cableEl.style.left = '80.6%';
   cableEl.style.top = '65.2%';
+  cableEl.style.width = 'calc(30px * var(--amp-scale))';
   cableEl.classList.remove('flip-x');
   cableEl.style.transform = 'translate(-49.9%, -5.04%)';
 
@@ -87,7 +88,7 @@ export function renderJtm100Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     btn.title = aria;
     btn.setAttribute('aria-label', aria);
     const img = document.createElement('img');
-    img.src = 'assets/hw/toggle_up.webp?v=b21510a3b9';
+    img.src = 'assets/hw/toggle_up.webp?v=c06bd7dc7a';
     img.alt = '';
     img.draggable = false;
     btn.appendChild(img);
@@ -108,7 +109,7 @@ export function renderJtm100Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
 
   const lampPt = stageToPlate(26.8, 68.1);
   const lampHost = placeAt(plateOverlay, lampPt.u, lampPt.v);
-  lampHost.innerHTML = `<img class="pilot-jewel-sprite jewel-amber mrsh-jewel" src="assets/hw/jewel_amber.webp?v=b21510a3b9" alt="Power" draggable="false" />`;
+  lampHost.innerHTML = `<img class="pilot-jewel-sprite jewel-amber mrsh-jewel" src="assets/hw/jewel_amber.webp?v=c06bd7dc7a" alt="Power" draggable="false" />`;
   const lampImg = lampHost.querySelector('img');
 
   const knobDefs = [
@@ -127,7 +128,7 @@ export function renderJtm100Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/marshall_silver.webp?v=b21510a3b9',
+      sprite: 'assets/knobs/marshall_silver.webp?v=c06bd7dc7a',
       sizePx: 62,
       showTicks: false,
       hideLabel: true,
@@ -146,7 +147,7 @@ export function renderJtm100Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/marshall_silver.webp?v=b21510a3b9',
+      sprite: 'assets/knobs/marshall_silver.webp?v=c06bd7dc7a',
       sizePx: 22,
       showTicks: false,
       hideLabel: true,
@@ -167,10 +168,10 @@ export function renderJtm100Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     const isJump = Math.round(p.jtmChannel ?? 0) === 1;
     const boost = Math.round(p.jtmBoost ?? 0);
 
-    mainsTog.img.src = isFull ? 'assets/hw/toggle_up.webp?v=b21510a3b9' : 'assets/hw/toggle_down.webp?v=b21510a3b9';
-    standbyTog.img.src = isJump ? 'assets/hw/toggle_down.webp?v=b21510a3b9' : 'assets/hw/toggle_up.webp?v=b21510a3b9';
+    mainsTog.img.src = isFull ? 'assets/hw/toggle_up.webp?v=c06bd7dc7a' : 'assets/hw/toggle_down.webp?v=c06bd7dc7a';
+    standbyTog.img.src = isJump ? 'assets/hw/toggle_down.webp?v=c06bd7dc7a' : 'assets/hw/toggle_up.webp?v=c06bd7dc7a';
     standbyTog.btn.title = isJump ? 'Jumpered I+II (Patch Active)' : 'Channel I High Treble';
-    lampImg.src = boost > 0 ? 'assets/hw/jewel_red.webp?v=b21510a3b9' : 'assets/hw/jewel_amber.webp?v=b21510a3b9';
+    lampImg.src = boost > 0 ? 'assets/hw/jewel_red.webp?v=c06bd7dc7a' : 'assets/hw/jewel_amber.webp?v=c06bd7dc7a';
     lampImg.classList.toggle('is-lite', !isFull);
 
     if (jumperEl) {
@@ -178,7 +179,7 @@ export function renderJtm100Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
       jumperEl.style.left = '80.6%';
       jumperEl.style.top = '71.1%';
       jumperEl.style.width = '8.21%';
-      jumperEl.style.transform = 'translate(-22%, -44%)';
+      jumperEl.style.transform = 'translate(-22%, -56%)';
     }
     vol2Hosts.forEach((h) => h.classList.toggle('mrsh-knob-muted', !isJump && boost === 0));
   }

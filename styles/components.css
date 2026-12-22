@@ -3845,8 +3845,8 @@ button.amp-jack-socket.mtch-jack-btn:hover {
 }
 
 .mrsh-rocker-btn {
-  width: calc(20px * var(--amp-scale));
-  height: calc(28px * var(--amp-scale));
+  width: calc(19px * var(--amp-scale));
+  height: calc(25px * var(--amp-scale));
   padding: 0;
   background: transparent;
   border: none;
@@ -3877,6 +3877,8 @@ button.amp-jack-socket.mtch-jack-btn:hover {
 }
 
 .amp-jack-socket.mrsh-jack-btn {
+  width: calc(23px * var(--amp-scale));
+  height: calc(23px * var(--amp-scale));
   background: transparent;
   border: none;
   padding: 0;
@@ -3885,8 +3887,8 @@ button.amp-jack-socket.mtch-jack-btn:hover {
 }
 
 .amp-jack-socket.mrsh-jack-btn.jcm-jack-sm {
-  width: calc(20px * var(--amp-scale));
-  height: calc(20px * var(--amp-scale));
+  width: calc(19px * var(--amp-scale));
+  height: calc(19px * var(--amp-scale));
 }
 
 .mrsh-jumper-bridge {
