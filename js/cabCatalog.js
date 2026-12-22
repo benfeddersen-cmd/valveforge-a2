@@ -6,7 +6,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 57",
     "fullName": "Shure SM57",
-    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=6468d887a7"
   },
   {
     "index": 1,
@@ -14,7 +14,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 57m",
     "fullName": "Shure SM57 (Modern)",
-    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=6468d887a7"
   },
   {
     "index": 2,
@@ -22,7 +22,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 57v",
     "fullName": "Shure SM57 (Vintage)",
-    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=6468d887a7"
   },
   {
     "index": 3,
@@ -30,7 +30,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 58",
     "fullName": "Shure SM58",
-    "sprite": "assets/hw/mics/mic_dyn_58.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_dyn_58.webp?v=6468d887a7"
   },
   {
     "index": 4,
@@ -38,7 +38,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn SM7",
     "fullName": "Shure SM7B",
-    "sprite": "assets/hw/mics/mic_dyn_sm7.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_dyn_sm7.webp?v=6468d887a7"
   },
   {
     "index": 5,
@@ -46,7 +46,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 421",
     "fullName": "Sennheiser MD421",
-    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=6468d887a7"
   },
   {
     "index": 6,
@@ -54,7 +54,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 421m",
     "fullName": "Sennheiser MD421 (M)",
-    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=6468d887a7"
   },
   {
     "index": 7,
@@ -62,7 +62,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 421v",
     "fullName": "Sennheiser MD421 (V)",
-    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=6468d887a7"
   },
   {
     "index": 8,
@@ -70,7 +70,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 906",
     "fullName": "Sennheiser e906",
-    "sprite": "assets/hw/mics/mic_dyn_906.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_dyn_906.webp?v=6468d887a7"
   },
   {
     "index": 9,
@@ -78,7 +78,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn i5",
     "fullName": "Audix i5",
-    "sprite": "assets/hw/mics/mic_dyn_58.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_dyn_58.webp?v=6468d887a7"
   },
   {
     "index": 10,
@@ -86,7 +86,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Rib",
     "label": "Rib 121",
     "fullName": "Royer R-121",
-    "sprite": "assets/hw/mics/mic_rib_121.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_rib_121.webp?v=6468d887a7"
   },
   {
     "index": 11,
@@ -94,7 +94,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Rib",
     "label": "Rib 160",
     "fullName": "Beyerdynamic M160",
-    "sprite": "assets/hw/mics/mic_rib_160.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_rib_160.webp?v=6468d887a7"
   },
   {
     "index": 12,
@@ -102,7 +102,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Rib",
     "label": "Rib 313",
     "fullName": "Shure KSM313",
-    "sprite": "assets/hw/mics/mic_rib_121.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_rib_121.webp?v=6468d887a7"
   },
   {
     "index": 13,
@@ -110,7 +110,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Rib",
     "label": "Rib N22",
     "fullName": "AEA Nuvo N22",
-    "sprite": "assets/hw/mics/mic_rib_n22.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_rib_n22.webp?v=6468d887a7"
   },
   {
     "index": 14,
@@ -118,7 +118,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Rib",
     "label": "Rib 4119",
     "fullName": "Coles 4119",
-    "sprite": "assets/hw/mics/mic_rib_n22.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_rib_n22.webp?v=6468d887a7"
   },
   {
     "index": 15,
@@ -126,7 +126,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd U47",
     "fullName": "Telefunken U47",
-    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=6468d887a7"
   },
   {
     "index": 16,
@@ -134,7 +134,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd F47",
     "fullName": "Neumann FET47",
-    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=6468d887a7"
   },
   {
     "index": 17,
@@ -142,7 +142,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd T49",
     "fullName": "Neumann TLM49",
-    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=6468d887a7"
   },
   {
     "index": 18,
@@ -150,7 +150,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd 414",
     "fullName": "AKG C414",
-    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=6468d887a7"
   },
   {
     "index": 19,
@@ -158,7 +158,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd 184",
     "fullName": "Neumann KM184",
-    "sprite": "assets/hw/mics/mic_cnd_184.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_cnd_184.webp?v=6468d887a7"
   },
   {
     "index": 20,
@@ -166,7 +166,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd E22",
     "fullName": "Josephson e22S",
-    "sprite": "assets/hw/mics/mic_cnd_184.webp?v=44e9390646"
+    "sprite": "assets/hw/mics/mic_cnd_184.webp?v=6468d887a7"
   }
 ];
 
@@ -289,6 +289,10 @@ export const YORK_CABS = [
   },
   {
     "id": "ya-vx30-212-blue",
+    "maker": "VOX",
+    "speakerCount": "212",
+    "modelTitle": "'94 AC30 Top Boost",
+    "speakerSpecs": "Celestion T1088 \u00b7 Alnico Blue",
     "file": "ya-vx30-212-blue.vfcab",
     "name": "1994 Vox AC30 2x12 (Alnico Blue)",
     "shortTag": "VX30 212",
@@ -589,6 +593,10 @@ export const YORK_CABS = [
   },
   {
     "id": "ya-mrsh-412-t75",
+    "maker": "MARSHALL",
+    "speakerCount": "412",
+    "modelTitle": "'90 1960A Slant",
+    "speakerSpecs": "Celestion G12T-75 \u00b7 75W Ceramic",
     "file": "ya-mrsh-412-t75.vfcab",
     "name": "1990 Marshall 1960A 4x12 (G12T-75)",
     "shortTag": "MRSH T75",
@@ -835,6 +843,10 @@ export const YORK_CABS = [
   },
   {
     "id": "ya-mes-412-os",
+    "maker": "MESA/BOOGIE",
+    "speakerCount": "412",
+    "modelTitle": "'08 Rectifier Oversized",
+    "speakerSpecs": "Celestion G12 Vintage 30 \u00b7 Mesa-Spec V30",
     "file": "ya-mes-412-os.vfcab",
     "name": "2008 Mesa Oversized 4x12 (Vintage 30)",
     "shortTag": "MES 412",

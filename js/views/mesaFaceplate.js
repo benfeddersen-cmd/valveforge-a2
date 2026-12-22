@@ -3,7 +3,7 @@
 // CH 3 (Red, left) -> CH 2 (Amber, mid) -> CH 1 (Green, right) 2x3 chrome dome knob banks, mode & wattage toggles,
 // clickable glowing channel LEDs, and right-side INPUT hex jack + Switchcraft cable.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=44e9390646';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=6468d887a7';
 
 export const MESA_PLATE = {
   left: 8.57,
@@ -19,9 +19,9 @@ const ROW_TOP_V = 25.0;
 const ROW_BOT_V = 76.0;
 
 const LED_SPRITES = {
-  green: { on: 'assets/hw/led_green_on.webp?v=44e9390646', off: 'assets/hw/led_green_off.webp?v=44e9390646' },
-  amber: { on: 'assets/hw/led_amber_on.webp?v=44e9390646', off: 'assets/hw/led_amber_off.webp?v=44e9390646' },
-  red:   { on: 'assets/hw/led_red_on.webp?v=44e9390646',   off: 'assets/hw/led_red_off.webp?v=44e9390646' },
+  green: { on: 'assets/hw/led_green_on.webp?v=6468d887a7', off: 'assets/hw/led_green_off.webp?v=6468d887a7' },
+  amber: { on: 'assets/hw/led_amber_on.webp?v=6468d887a7', off: 'assets/hw/led_amber_off.webp?v=6468d887a7' },
+  red:   { on: 'assets/hw/led_red_on.webp?v=6468d887a7',   off: 'assets/hw/led_red_off.webp?v=6468d887a7' },
 };
 
 export function mesaPlateToStage(uPct, vPct) {
@@ -56,12 +56,12 @@ export function renderMesaFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
     <div class="amp-jack-socket active" style="left:${jackPt.leftPct.toFixed(2)}%;top:${jackPt.topPct.toFixed(2)}%;">
-      <img src="assets/hw/jack_socket.webp?v=44e9390646" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=6468d887a7" alt="" draggable="false" />
     </div>
   `;
   const cableImg = cableEl.querySelector('img');
-  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_right.webp?v=44e9390646')) {
-    cableImg.src = 'assets/hw/cable_plug_right.webp?v=44e9390646';
+  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_right.webp?v=6468d887a7')) {
+    cableImg.src = 'assets/hw/cable_plug_right.webp?v=6468d887a7';
   }
   cableEl.style.left = `${jackPt.leftPct.toFixed(2)}%`;
   cableEl.style.top = `${jackPt.topPct.toFixed(2)}%`;
@@ -76,7 +76,7 @@ export function renderMesaFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     btn.setAttribute('aria-label', aria);
     btn.title = aria;
     const img = document.createElement('img');
-    img.src = 'assets/hw/toggle_up.webp?v=44e9390646';
+    img.src = 'assets/hw/toggle_up.webp?v=6468d887a7';
     img.alt = '';
     img.draggable = false;
     btn.appendChild(img);
@@ -102,7 +102,7 @@ export function renderMesaFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
   jewelBtn.type = 'button';
   jewelBtn.className = 'mesa-jewel-btn';
   jewelBtn.title = 'Toggle A2 Full / Lite';
-  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-red" src="assets/hw/jewel_red.webp?v=44e9390646" alt="Power" draggable="false" />`;
+  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-red" src="assets/hw/jewel_red.webp?v=6468d887a7" alt="Power" draggable="false" />`;
   jewelHost.appendChild(jewelBtn);
   jewelBtn.addEventListener('click', () => {
     const key = `${prefix}A2Full`;
@@ -133,7 +133,7 @@ export function renderMesaFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/mesa_chrome_dome.webp?v=44e9390646',
+      sprite: 'assets/knobs/mesa_chrome_dome.webp?v=6468d887a7',
       sizePx: 29,
       showTicks: false,
       hideLabel: true,
@@ -206,7 +206,7 @@ export function renderMesaFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
         k.createSpriteKnob(host, {
           id: kd.id,
           label: kd.label,
-          sprite: 'assets/knobs/mesa_chrome_dome.webp?v=44e9390646',
+          sprite: 'assets/knobs/mesa_chrome_dome.webp?v=6468d887a7',
           sizePx: 27,
           showTicks: false,
           hideLabel: true,
@@ -263,7 +263,7 @@ export function renderMesaFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/mesa_chrome_dome.webp?v=44e9390646',
+      sprite: 'assets/knobs/mesa_chrome_dome.webp?v=6468d887a7',
       sizePx: 18,
       showTicks: false,
       hideLabel: true,
@@ -283,8 +283,8 @@ export function renderMesaFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     const eqOn = (p[`${prefix}EqEnabled`] ?? 1) >= 0.5;
     const soloOn = (p.mesaSoloActive ?? 0) >= 0.5;
 
-    pwrTog.img.src = isFull ? 'assets/hw/toggle_up.webp?v=44e9390646' : 'assets/hw/toggle_down.webp?v=44e9390646';
-    stbyTog.img.src = eqOn ? 'assets/hw/toggle_up.webp?v=44e9390646' : 'assets/hw/toggle_down.webp?v=44e9390646';
+    pwrTog.img.src = isFull ? 'assets/hw/toggle_up.webp?v=6468d887a7' : 'assets/hw/toggle_down.webp?v=6468d887a7';
+    stbyTog.img.src = eqOn ? 'assets/hw/toggle_up.webp?v=6468d887a7' : 'assets/hw/toggle_down.webp?v=6468d887a7';
     jewelBtn.classList.toggle('is-lite', !isFull);
     soloBtn.classList.toggle('active', soloOn);
 
@@ -300,14 +300,14 @@ export function renderMesaFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
 
     modeTogs.forEach((mt) => {
       const mv = Math.max(0, Math.min(mt.modeMax, Math.round(p[mt.modeId] ?? 0)));
-      mt.img.src = mv === 0 ? 'assets/hw/toggle_up.webp?v=44e9390646' : 'assets/hw/toggle_down.webp?v=44e9390646';
+      mt.img.src = mv === 0 ? 'assets/hw/toggle_up.webp?v=6468d887a7' : 'assets/hw/toggle_down.webp?v=6468d887a7';
       mt.btn.classList.toggle('mesa-3way-mid', mt.modeMax === 2 && mv === 1);
       mt.btn.title = `${mt.label} Mode: ${mt.modeNames[mv]}`;
     });
 
     spongyTogs.forEach((st) => {
       const sp = (p[st.spongyId] ?? 0) >= 0.5;
-      st.img.src = sp ? 'assets/hw/toggle_down.webp?v=44e9390646' : 'assets/hw/toggle_up.webp?v=44e9390646';
+      st.img.src = sp ? 'assets/hw/toggle_down.webp?v=6468d887a7' : 'assets/hw/toggle_up.webp?v=6468d887a7';
       st.btn.title = `${st.label}: ${sp ? '50W (Spongy)' : '100W (Bold)'}`;
     });
   }

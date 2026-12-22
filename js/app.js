@@ -9,14 +9,14 @@ import {
   rpc,
   setLatestTelemetry,
   subscribeTelemetry,
-} from './bridge.js?v=44e9390646';
-import { KnobRegistry, VerticalLedMeter } from './controls.js?v=44e9390646';
-import { buildAmpView } from './views/ampView.js?v=44e9390646';
-import { buildPedalsView } from './views/pedalsView.js?v=44e9390646';
-import { buildCabsView } from './views/cabsView.js?v=44e9390646';
-import { buildEqView } from './views/eqView.js?v=44e9390646';
-import { buildFxView } from './views/fxView.js?v=44e9390646';
-import { setupVaultModal } from './views/vaultModal.js?v=44e9390646';
+} from './bridge.js?v=6468d887a7';
+import { KnobRegistry, VerticalLedMeter } from './controls.js?v=6468d887a7';
+import { buildAmpView } from './views/ampView.js?v=6468d887a7';
+import { buildPedalsView } from './views/pedalsView.js?v=6468d887a7';
+import { buildCabsView } from './views/cabsView.js?v=6468d887a7';
+import { buildEqView } from './views/eqView.js?v=6468d887a7';
+import { buildFxView } from './views/fxView.js?v=6468d887a7';
+import { setupVaultModal } from './views/vaultModal.js?v=6468d887a7';
 
 const RES_PRESETS = {
   auto: null,
