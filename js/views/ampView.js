@@ -185,12 +185,16 @@ export function buildAmpView(root, ctx) {
 
       <!-- Bottom 11-Column Symmetrical Architectural Selector Bar (Orange OR 100/30 & 5150/III consolidated) -->
       <div class="amp-archetype-bar" id="amp-archetype-bar" role="group" aria-label="Amplifier Archetype Selector">
-        ${ARCHETYPE_ORDER.map((a) => `
-          <button class="arch-badge-btn" data-skin="${a.id}" data-model-id="${a.modelId}" ${a.skins ? `data-skins="${a.skins.join(',')}"` : ''} type="button" title="${a.inactiveMake || a.make} ${a.inactiveBadge || a.badge}">
-            <span class="arch-badge-make">${a.inactiveMake || a.make}</span>
-            <span class="arch-badge-code">${a.inactiveBadge || a.badge}</span>
+        ${ARCHETYPE_ORDER.map((a) => {
+          const mk = a.inactiveMake ?? a.make;
+          const cd = a.inactiveBadge || a.badge;
+          return `
+          <button class="arch-badge-btn" data-skin="${a.id}" data-model-id="${a.modelId}" ${a.skins ? `data-skins="${a.skins.join(',')}"` : ''} type="button" title="${mk ? `${mk} ${cd}` : cd}">
+            ${mk ? `<span class="arch-badge-make">${mk}</span>` : ''}
+            <span class="arch-badge-code">${cd}</span>
           </button>
-        `).join('')}
+        `;
+        }).join('')}
       </div>
     </div>
   `;
@@ -447,6 +451,15 @@ export function buildAmpView(root, ctx) {
     activeRenderedSkin = normalizedSkin;
 
     heroImg.src = cfg.image;
+    stageCanvas.classList.toggle('amp-zoomed-stage', [
+      'fender_supersonic',
+      'tworock_classic',
+      'tworock_sss',
+      'tworock_ts1',
+      'tworock_trad_clean',
+      'matchless_ac30',
+      'morgan_ac20',
+    ].includes(normalizedSkin));
     updateStageScale();
 
     const prefix = editingSlot === 'B' ? 'ampB' : 'ampA';
@@ -1057,9 +1070,7 @@ export function buildAmpView(root, ctx) {
       if (b.dataset.skin === 'tworock_classic') {
         const codeEl = b.querySelector('.arch-badge-code');
         if (codeEl) {
-          codeEl.textContent = isActive
-            ? (skin === 'tworock_sss' ? 'STERLING' : (skin === 'tworock_ts1' ? 'TS1' : (skin === 'tworock_trad_clean' ? 'TRAD CLEAN' : 'CLASSIC REV')))
-            : '4 MODELS';
+          codeEl.textContent = 'TWO ROCK';
         }
       } else if (b.dataset.skin === 'orange_or100') {
         const codeEl = b.querySelector('.arch-badge-code');

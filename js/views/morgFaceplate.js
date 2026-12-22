@@ -5,10 +5,10 @@
 import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js';
 
 export const MORG_PLATE = {
-  left: 34.6,
-  top: 44.3,
-  width: 30.8,
-  height: 9.0,
+  left: 24.44,
+  top: 61.56,
+  width: 51.11,
+  height: 14.94,
 };
 
 export function morgPlateToStage(uPct, vPct) {
@@ -81,7 +81,7 @@ export function renderMorgFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
       id: kd.id,
       label: kd.label,
       sprite: kd.sprite,
-      sizePx: 26,
+      sizePx: 44,
       showTicks: false,
       hideLabel: true,
       min: 0,

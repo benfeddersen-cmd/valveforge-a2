@@ -4,10 +4,10 @@
 import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js';
 
 export const TR_TCL_PLATE = {
-  left: 25.22,
-  top: 21.30,
-  width: 49.26,
-  height: 9.66,
+  left: 14.31,
+  top: 21.74,
+  width: 70.95,
+  height: 13.91,
 };
 
 function toStage(uPct, vPct) {
@@ -76,9 +76,9 @@ export function renderTrTclFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   };
 
   const toggles = [
-    makeToggle('btn-trtcl-bright', 13.8, 22.0, 'trTclBright', 'Bright Switch'),
-    makeToggle('btn-trtcl-mid',    22.0, 22.0, 'trTclMidSw',  'Mid Shift'),
-    makeToggle('btn-trtcl-deep',   30.2, 22.0, 'trTclDeepSw', 'Deep Shift'),
+    makeToggle('btn-trtcl-bright', 13.8, 19.5, 'trTclBright', 'Bright Switch'),
+    makeToggle('btn-trtcl-mid',    22.0, 19.5, 'trTclMidSw',  'Mid Shift'),
+    makeToggle('btn-trtcl-deep',   30.2, 19.5, 'trTclDeepSw', 'Deep Shift'),
   ];
 
   const knobDefs = [
@@ -92,12 +92,12 @@ export function renderTrTclFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     { id: 'trTclPresence',  label: 'Presence',      u: 71.2, def: 8.0 },
   ];
   for (const kd of knobDefs) {
-    const host = placeAt(plateOverlay, kd.u, 61.0, 'tr-abs-control tr-knob-host');
+    const host = placeAt(plateOverlay, kd.u, 65.0, 'tr-abs-control tr-knob-host');
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
       sprite: 'assets/knobs/chicken_black.webp',
-      sizePx: 32,
+      sizePx: 40,
       showTicks: false,
       hideLabel: true,
       min: 0,

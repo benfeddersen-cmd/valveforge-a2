@@ -8,10 +8,10 @@ import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js';
 import { MTCH_PEDAL_PROFILES, MTCH_PEDAL_LABELS, MTCH_PEDAL_COLORS } from '../mtchMatrix.js';
 
 export const MTCH_PLATE = {
-  left: 29.2,
-  top: 28.0,
-  width: 41.6,
-  height: 8.6,
+  left: 19.63,
+  top: 20.73,
+  width: 60.74,
+  height: 12.55,
 };
 
 const BTN_SPRITES = {
@@ -130,7 +130,7 @@ export function renderMtchFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
       id: kd.id,
       label: kd.label,
       sprite: 'assets/knobs/matchless_cream.webp',
-      sizePx: 33,
+      sizePx: 44,
       showTicks: false,
       hideLabel: true,
       min: kd.min,

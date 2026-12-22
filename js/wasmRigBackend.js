@@ -437,6 +437,7 @@ const PRELOAD_SPRITE_URLS = [
   'assets/knobs/diezel_pointer.webp',
   'assets/knobs/fender_black_radio.webp',
   'assets/knobs/fender_skirted.webp',
+  'assets/knobs/fender_ss22_ivory.webp',
   'assets/knobs/ivory_radio.webp',
   'assets/knobs/knurled_chrome.webp',
   'assets/knobs/marshall_gold.webp',

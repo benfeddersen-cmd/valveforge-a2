@@ -959,6 +959,15 @@
   display: block;
 }
 
+.amp-stage-canvas.amp-zoomed-stage .amp-jack-socket {
+  width: calc(27px * var(--amp-scale));
+  height: calc(27px * var(--amp-scale));
+}
+
+.amp-stage-canvas.amp-zoomed-stage .amp-cable-overlay {
+  width: calc(55px * var(--amp-scale));
+}
+
 /* Bottom 11-Column Strict Symmetrical Architectural Selector Bar */
 .amp-archetype-bar {
   position: absolute;
@@ -2680,8 +2689,8 @@ button.amp-jack-socket.vh4-jack-btn:hover {
 }
 
 .mtch-boost-btn {
-  width: calc(16px * var(--amp-scale));
-  height: calc(16px * var(--amp-scale));
+  width: calc(22px * var(--amp-scale));
+  height: calc(22px * var(--amp-scale));
 }
 
 .mtch-mv-byp-host {
@@ -2689,8 +2698,8 @@ button.amp-jack-socket.vh4-jack-btn:hover {
 }
 
 .mtch-mv-byp-btn {
-  width: calc(8px * var(--amp-scale));
-  height: calc(8px * var(--amp-scale));
+  width: calc(11px * var(--amp-scale));
+  height: calc(11px * var(--amp-scale));
   border-radius: 50%;
   border: 1px solid rgba(130, 142, 160, 0.72);
   background: radial-gradient(circle at 38% 35%, #2a303a 0%, #14171c 100%);
@@ -2711,16 +2720,16 @@ button.amp-jack-socket.vh4-jack-btn:hover {
 }
 
 .mtch-jewel-host .pilot-jewel-sprite {
-  width: calc(18px * var(--amp-scale));
-  height: calc(18px * var(--amp-scale));
+  width: calc(25px * var(--amp-scale));
+  height: calc(25px * var(--amp-scale));
   display: block;
   pointer-events: none;
 }
 
 .mtch-toggle-host .hw-sprite-switch.toggle img,
 .mtch-toggle-btn img {
-  width: calc(14px * var(--amp-scale));
-  height: calc(19px * var(--amp-scale));
+  width: calc(20px * var(--amp-scale));
+  height: calc(27px * var(--amp-scale));
 }
 
 button.amp-jack-socket.mtch-jack-btn {
@@ -2856,7 +2865,7 @@ button.amp-jack-socket.mtch-jack-btn:hover {
   position: absolute;
   inset: -8%;
   border-radius: 50%;
-  border: 1px solid rgba(110, 185, 255, 0.48);
+  border: 1px solid rgba(232, 222, 200, 0.56);
   pointer-events: none;
 }
 
@@ -2865,28 +2874,62 @@ button.amp-jack-socket.mtch-jack-btn:hover {
   font-size: calc(8px * var(--amp-scale));
 }
 
-.fndr-toggle-host .hw-sprite-switch.toggle img,
-.fndr-toggle-btn img {
-  width: calc(11.5px * var(--amp-scale));
-  height: calc(15.5px * var(--amp-scale));
+.fndr-push-btn {
+  width: calc(9.5px * var(--amp-scale));
+  height: calc(9.5px * var(--amp-scale));
+  padding: 0;
+  border-radius: calc(1.5px * var(--amp-scale));
+  border: 1px solid #8a7d68;
+  background: linear-gradient(145deg, #f7f0e2 0%, #e5dac3 60%, #cfc1a5 100%);
+  box-shadow:
+    0 calc(1.8px * var(--amp-scale)) calc(2.4px * var(--amp-scale)) rgba(0, 0, 0, 0.85),
+    inset 0 calc(1px * var(--amp-scale)) 0 rgba(255, 255, 255, 0.72),
+    inset 0 calc(-1px * var(--amp-scale)) calc(1px * var(--amp-scale)) rgba(110, 96, 72, 0.45);
+  cursor: pointer;
+  display: block;
+  transition: transform 0.08s ease, box-shadow 0.1s ease, background 0.1s ease;
+}
+
+.fndr-push-btn.pressed,
+.fndr-push-btn:active {
+  transform: translateY(calc(0.9px * var(--amp-scale))) scale(0.93);
+  background: linear-gradient(145deg, #ddd0b7 0%, #cfc1a4 60%, #b9aa8b 100%);
+  box-shadow:
+    0 calc(0.6px * var(--amp-scale)) calc(1px * var(--amp-scale)) rgba(0, 0, 0, 0.9),
+    inset 0 calc(1.2px * var(--amp-scale)) calc(1.8px * var(--amp-scale)) rgba(62, 52, 36, 0.55);
+}
+
+.fndr-jewel-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .fndr-jewel-host .pilot-jewel-sprite {
-  width: calc(16px * var(--amp-scale));
-  height: calc(16px * var(--amp-scale));
+  width: calc(22px * var(--amp-scale));
+  height: calc(22px * var(--amp-scale));
   display: block;
-  pointer-events: none;
+  transition: filter 0.14s ease, opacity 0.14s ease;
+}
+
+.fndr-jewel-btn.is-lite .pilot-jewel-sprite {
+  opacity: 0.54;
+  filter: saturate(0.55) brightness(0.75);
 }
 
 .fndr-micro-led {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: calc(4.2px * var(--amp-scale));
-  height: calc(4.2px * var(--amp-scale));
+  width: calc(4.8px * var(--amp-scale));
+  height: calc(4.8px * var(--amp-scale));
   border-radius: 50%;
-  background: #1a2130;
-  border: 1px solid rgba(85, 95, 112, 0.8);
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.75);
+  background: #1a1b20;
+  border: 1px solid rgba(92, 96, 106, 0.85);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.8);
   pointer-events: none;
   z-index: 11;
 }
@@ -2894,19 +2937,19 @@ button.amp-jack-socket.mtch-jack-btn:hover {
 .fndr-micro-led.blue.on {
   background: radial-gradient(circle at 38% 35%, #d6f0ff 0%, #3d9eff 48%, #0f4db8 100%);
   border-color: #79c8ff;
-  box-shadow: 0 0 calc(6px * var(--amp-scale)) rgba(64, 158, 255, 0.95);
+  box-shadow: 0 0 calc(6.5px * var(--amp-scale)) rgba(64, 158, 255, 0.95);
 }
 
 .fndr-micro-led.amber.on {
-  background: radial-gradient(circle at 38% 35%, #fff3cf 0%, #f5b43c 50%, #a85e0a 100%);
-  border-color: #ffd378;
-  box-shadow: 0 0 calc(6px * var(--amp-scale)) rgba(245, 180, 60, 0.95);
+  background: radial-gradient(circle at 38% 35%, #fff5d6 0%, #f7be4a 48%, #b3660c 100%);
+  border-color: #ffd885;
+  box-shadow: 0 0 calc(6.5px * var(--amp-scale)) rgba(247, 190, 74, 0.95);
 }
 
 .fndr-micro-led.red.on {
-  background: radial-gradient(circle at 38% 35%, #ffd6d4 0%, #ff4742 50%, #991310 100%);
-  border-color: #ff8783;
-  box-shadow: 0 0 calc(6px * var(--amp-scale)) rgba(255, 71, 66, 0.95);
+  background: radial-gradient(circle at 38% 35%, #ffd9d6 0%, #ff4742 50%, #991310 100%);
+  border-color: #ff8a86;
+  box-shadow: 0 0 calc(6.5px * var(--amp-scale)) rgba(255, 71, 66, 0.95);
 }
 
 /* ==========================================================================
@@ -2943,8 +2986,8 @@ button.amp-jack-socket.mtch-jack-btn:hover {
 
 .morg-toggle-host .hw-sprite-switch.toggle img,
 .morg-power-static img {
-  width: calc(13px * var(--amp-scale));
-  height: calc(18px * var(--amp-scale));
+  width: calc(21px * var(--amp-scale));
+  height: calc(29px * var(--amp-scale));
 }
 
 .morg-power-static {
@@ -2956,8 +2999,8 @@ button.amp-jack-socket.mtch-jack-btn:hover {
 
 .morg-mini-toggle-host .hw-sprite-switch.toggle img,
 .morg-mini-toggle-btn img {
-  width: calc(9.5px * var(--amp-scale));
-  height: calc(13px * var(--amp-scale));
+  width: calc(15px * var(--amp-scale));
+  height: calc(21px * var(--amp-scale));
 }
 
 /* ==========================================================================
@@ -3355,8 +3398,8 @@ button.amp-jack-socket.mtch-jack-btn:hover {
 }
 
 .tr-mini-toggle-btn {
-  width: calc(10.5px * var(--amp-scale));
-  height: calc(16px * var(--amp-scale));
+  width: calc(15px * var(--amp-scale));
+  height: calc(23px * var(--amp-scale));
   padding: 0;
   background: transparent;
   border: none;
@@ -3375,8 +3418,8 @@ button.amp-jack-socket.mtch-jack-btn:hover {
 }
 
 .tr-power-toggle-btn {
-  width: calc(15px * var(--amp-scale));
-  height: calc(24px * var(--amp-scale));
+  width: calc(21px * var(--amp-scale));
+  height: calc(33px * var(--amp-scale));
   padding: 0;
   background: transparent;
   border: none;
@@ -3410,8 +3453,8 @@ button.amp-jack-socket.mtch-jack-btn:hover {
 }
 
 .tr-jewel-btn .pilot-jewel-sprite {
-  width: calc(18px * var(--amp-scale));
-  height: calc(18px * var(--amp-scale));
+  width: calc(25px * var(--amp-scale));
+  height: calc(25px * var(--amp-scale));
   display: block;
   transition: filter 0.14s ease, opacity 0.14s ease;
 }

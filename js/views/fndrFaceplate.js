@@ -1,14 +1,14 @@
-// Authentic Fender Super-Sonic 60 Head 2-Channel Front-Panel Interactive Overlay
-// Single 1/4" input jack + plugged Switchcraft cable, 3 Vintage knobs + VIBROLUX/BASSMAN toggle & dual micro-LEDs,
-// VINTAGE/BURN channel toggle & dual micro-LEDs, 6 Burn knobs, ON/LITE A2 toggle, and sapphire blue pilot jewel.
+// Authentic Fender Super-Sonic Head 2-Channel Front-Panel Interactive Overlay
+// Single 1/4" input jack + plugged Switchcraft cable, 3 Vintage + 6 Burn round SS22 ivory knobs (1..10),
+// VIBROLUX/BASSMAN & VINTAGE/BURN cream square push-buttons w/ micro-LEDs, and clickable red pilot jewel.
 
 import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js';
 
 export const FNDR_PLATE = {
-  left: 17.1,
-  top: 25.6,
-  width: 65.8,
-  height: 7.7,
+  left: 12.4,
+  top: 19.44,
+  width: 75.11,
+  height: 9.07,
 };
 
 export function fndrPlateToStage(uPct, vPct) {
@@ -39,7 +39,7 @@ export function renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
   plateOverlay.innerHTML = '';
 
   // Single 1/4" hex jack socket + plugged Switchcraft cable
-  const jackPt = fndrPlateToStage(3.8, 46.0);
+  const jackPt = fndrPlateToStage(3.6, 45.0);
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
     <div class="amp-jack-socket active" style="left:${jackPt.leftPct.toFixed(2)}%;top:${jackPt.topPct.toFixed(2)}%;">
@@ -55,28 +55,28 @@ export function renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
   cableEl.classList.remove('flip-x');
   cableEl.style.transform = 'translate(-49.9%, -5.04%)';
 
-  // 3 Vintage + 6 Burn Fender black radio knobs (0..10 scale)
+  // 3 Vintage + 6 Burn round SS22 fluted ivory knobs (1..10 scale)
   const knobHosts = [];
   const knobDefs = [
-    { id: 'fndrVintageVol',    label: 'Vintage Volume', u: 9.2,  ch: '0', def: 4.5 },
-    { id: 'fndrVintageTreble', label: 'Vintage Treble', u: 21.2, ch: '0', def: 9.0 },
-    { id: 'fndrVintageBass',   label: 'Vintage Bass',   u: 27.2, ch: '0', def: 3.0 },
-    { id: 'fndrBurnGain1',     label: 'Burn Gain 1',    u: 38.4, ch: '1', def: 6.5 },
-    { id: 'fndrBurnGain2',     label: 'Burn Gain 2',    u: 44.2, ch: '1', def: 6.0 },
-    { id: 'fndrBurnTreble',    label: 'Burn Treble',    u: 50.0, ch: '1', def: 5.5 },
-    { id: 'fndrBurnBass',      label: 'Burn Bass',      u: 55.8, ch: '1', def: 5.0 },
-    { id: 'fndrBurnMid',       label: 'Burn Middle',    u: 61.6, ch: '1', def: 5.5 },
-    { id: 'fndrBurnVol',       label: 'Burn Volume',    u: 67.4, ch: '1', def: 6.0 },
+    { id: 'fndrVintageVol',    label: 'Vintage Volume', u: 8.8,  ch: '0', def: 4.5 },
+    { id: 'fndrVintageTreble', label: 'Vintage Treble', u: 19.8, ch: '0', def: 9.0 },
+    { id: 'fndrVintageBass',   label: 'Vintage Bass',   u: 25.6, ch: '0', def: 3.0 },
+    { id: 'fndrBurnGain1',     label: 'Burn Gain 1',    u: 37.2, ch: '1', def: 6.5 },
+    { id: 'fndrBurnGain2',     label: 'Burn Gain 2',    u: 43.1, ch: '1', def: 6.0 },
+    { id: 'fndrBurnTreble',    label: 'Burn Treble',    u: 49.0, ch: '1', def: 5.5 },
+    { id: 'fndrBurnBass',      label: 'Burn Bass',      u: 54.9, ch: '1', def: 5.0 },
+    { id: 'fndrBurnMid',       label: 'Burn Middle',    u: 60.8, ch: '1', def: 5.5 },
+    { id: 'fndrBurnVol',       label: 'Burn Volume',    u: 66.7, ch: '1', def: 6.0 },
   ];
 
   for (const kd of knobDefs) {
-    const host = placeAt(plateOverlay, kd.u, 44.0, 'fndr-abs-control fndr-knob-host');
+    const host = placeAt(plateOverlay, kd.u, 45.0, 'fndr-abs-control fndr-knob-host');
     host.dataset.ch = kd.ch;
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/fender_black_radio.webp',
-      sizePx: 29,
+      sprite: 'assets/knobs/fender_ss22_ivory.webp',
+      sizePx: 30,
       showTicks: false,
       hideLabel: true,
       min: 0,
@@ -88,30 +88,25 @@ export function renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     knobHosts.push(host);
   }
 
-  // VIBROLUX / BASSMAN toggle (u=15.2, v=54.0) + dual micro-LEDs
+  // VIBROLUX / BASSMAN cream square push-button (u=14.3, v=40.0) + left/right micro-LEDs
   const vblLed = document.createElement('span');
-  vblLed.className = 'fndr-micro-led blue';
-  vblLed.style.left = '15.20%';
-  vblLed.style.top = '34.50%';
+  vblLed.className = 'fndr-micro-led amber';
+  vblLed.style.left = '12.60%';
+  vblLed.style.top = '40.00%';
   plateOverlay.appendChild(vblLed);
 
   const bsmLed = document.createElement('span');
   bsmLed.className = 'fndr-micro-led amber';
-  bsmLed.style.left = '15.20%';
-  bsmLed.style.top = '72.00%';
+  bsmLed.style.left = '16.00%';
+  bsmLed.style.top = '40.00%';
   plateOverlay.appendChild(bsmLed);
 
-  const voiceHost = placeAt(plateOverlay, 15.2, 54.0, 'fndr-abs-control fndr-toggle-host');
+  const voiceHost = placeAt(plateOverlay, 14.3, 40.0, 'fndr-abs-control fndr-btn-host');
   const voiceBtn = document.createElement('button');
   voiceBtn.type = 'button';
   voiceBtn.id = 'btn-fndr-voicing';
-  voiceBtn.className = 'hw-sprite-switch toggle fndr-toggle-btn';
+  voiceBtn.className = 'fndr-push-btn';
   voiceBtn.setAttribute('aria-label', 'Vintage Voicing (Vibrolux / Bassman)');
-  const voiceImg = document.createElement('img');
-  voiceImg.src = 'assets/hw/toggle_up.webp';
-  voiceImg.alt = 'Voicing';
-  voiceImg.draggable = false;
-  voiceBtn.appendChild(voiceImg);
   voiceHost.appendChild(voiceBtn);
 
   voiceBtn.addEventListener('click', () => {
@@ -122,30 +117,25 @@ export function renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     syncFndrIndicators();
   });
 
-  // VINTAGE / BURN toggle (u=33.8, v=54.0) + dual micro-LEDs
+  // VINTAGE / BURN cream square push-button (u=32.2, v=40.0) + upper micro-LEDs
   const vintLed = document.createElement('span');
-  vintLed.className = 'fndr-micro-led blue';
-  vintLed.style.left = '33.80%';
-  vintLed.style.top = '34.50%';
+  vintLed.className = 'fndr-micro-led amber';
+  vintLed.style.left = '31.30%';
+  vintLed.style.top = '23.00%';
   plateOverlay.appendChild(vintLed);
 
   const burnLed = document.createElement('span');
   burnLed.className = 'fndr-micro-led red';
-  burnLed.style.left = '33.80%';
-  burnLed.style.top = '72.00%';
+  burnLed.style.left = '33.10%';
+  burnLed.style.top = '23.00%';
   plateOverlay.appendChild(burnLed);
 
-  const chHost = placeAt(plateOverlay, 33.8, 54.0, 'fndr-abs-control fndr-toggle-host');
+  const chHost = placeAt(plateOverlay, 32.2, 40.0, 'fndr-abs-control fndr-btn-host');
   const chBtn = document.createElement('button');
   chBtn.type = 'button';
   chBtn.id = 'btn-fndr-channel';
-  chBtn.className = 'hw-sprite-switch toggle fndr-toggle-btn';
+  chBtn.className = 'fndr-push-btn';
   chBtn.setAttribute('aria-label', 'Super-Sonic Channel (Vintage / Burn)');
-  const chImg = document.createElement('img');
-  chImg.src = 'assets/hw/toggle_up.webp';
-  chImg.alt = 'Channel';
-  chImg.draggable = false;
-  chBtn.appendChild(chImg);
   chHost.appendChild(chBtn);
 
   chBtn.addEventListener('click', () => {
@@ -154,27 +144,29 @@ export function renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     syncFndrIndicators();
   });
 
-  // ON / LITE toggle (controls A2 FULL / LITE)
-  const a2Host = placeAt(plateOverlay, 91.8, 50.0, 'fndr-abs-control fndr-toggle-host');
-  k.createHardwareSwitch(a2Host, {
-    id: `${prefix}A2Full`,
-    label: 'ON (A2 FULL) / LITE',
-    variant: 'toggle',
-    defaultVal: ctx.state.params[`${prefix}A2Full`] ?? 1,
-    hideCaption: true,
+  // Clickable red pilot jewel (toggles A2 FULL / LITE)
+  const jewelHost = placeAt(plateOverlay, 95.8, 47.0, 'fndr-abs-control fndr-jewel-host');
+  const jewelBtn = document.createElement('button');
+  jewelBtn.type = 'button';
+  jewelBtn.id = 'btn-fndr-jewel';
+  jewelBtn.className = 'fndr-jewel-btn';
+  jewelBtn.setAttribute('aria-label', 'Power Jewel (Toggle NAM A2 Full / Lite)');
+  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-red" src="assets/hw/jewel_red.webp" alt="Power" draggable="false" />`;
+  jewelHost.appendChild(jewelBtn);
+  jewelBtn.addEventListener('click', () => {
+    const key = `${prefix}A2Full`;
+    const next = (ctx.state.params[key] ?? 1) >= 0.5 ? 0 : 1;
+    ctx.setParam(key, next);
+    syncFndrIndicators();
   });
 
-  // Sapphire blue pilot jewel
-  const jewelHost = placeAt(plateOverlay, 96.0, 48.0, 'fndr-abs-control fndr-jewel-host');
-  jewelHost.innerHTML = `<img class="pilot-jewel-sprite jewel-blue" src="assets/hw/jewel_blue.webp" alt="Power" draggable="false" />`;
-
-  // Optional dual-chain mini PAN knob (placed in clear panel corner below jewel)
+  // Optional dual-chain mini PAN knob (placed neatly in lower clear region)
   if (isDual) {
-    const panHost = placeAt(plateOverlay, 96.0, 82.0, 'fndr-abs-control fndr-knob-host');
+    const panHost = placeAt(plateOverlay, 91.0, 82.0, 'fndr-abs-control fndr-knob-host');
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/fender_black_radio.webp',
+      sprite: 'assets/knobs/fender_ss22_ivory.webp',
       sizePx: 15,
       showTicks: false,
       hideLabel: true,
@@ -187,20 +179,25 @@ export function renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
   }
 
   function syncFndrIndicators() {
+    if (!plateOverlay.classList.contains('fndr-custom-plate')) return;
     const ch = Math.max(0, Math.min(1, Math.round(ctx.state.params.fndrChannel ?? 0)));
     const isBm = (ctx.state.params.fndrBassman ?? 0) >= 0.5;
+    const isFull = (ctx.state.params[`${prefix}A2Full`] ?? 1) >= 0.5;
 
-    voiceImg.src = isBm ? 'assets/hw/toggle_down.webp' : 'assets/hw/toggle_up.webp';
+    voiceBtn.classList.toggle('pressed', isBm);
     voiceBtn.setAttribute('aria-pressed', isBm ? 'true' : 'false');
-    voiceBtn.title = isBm ? 'Vintage Voicing: BASSMAN (Down)' : 'Vintage Voicing: VIBROLUX (Up)';
+    voiceBtn.title = isBm ? 'Vintage Voicing: BASSMAN (In)' : 'Vintage Voicing: VIBROLUX (Out)';
     vblLed.classList.toggle('on', ch === 0 && !isBm);
     bsmLed.classList.toggle('on', ch === 0 && isBm);
 
-    chImg.src = ch === 1 ? 'assets/hw/toggle_down.webp' : 'assets/hw/toggle_up.webp';
+    chBtn.classList.toggle('pressed', ch === 1);
     chBtn.setAttribute('aria-pressed', ch === 1 ? 'true' : 'false');
-    chBtn.title = ch === 1 ? 'Channel: BURN Cascaded Lead (Down)' : 'Channel: VINTAGE (Up)';
+    chBtn.title = ch === 1 ? 'Channel: BURN Cascaded Lead (In)' : 'Channel: VINTAGE (Out)';
     vintLed.classList.toggle('on', ch === 0);
     burnLed.classList.toggle('on', ch === 1);
+
+    jewelBtn.classList.toggle('is-lite', !isFull);
+    jewelBtn.title = isFull ? 'Power: NAM A2 FULL (click for LITE)' : 'Power: NAM A2 LITE (click for FULL)';
 
     knobHosts.forEach((host) => {
       if (host.dataset.ch !== undefined) {
@@ -211,6 +208,7 @@ export function renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
 
   k.registerCustom('fndrChannel', () => syncFndrIndicators());
   k.registerCustom('fndrBassman', () => syncFndrIndicators());
+  k.registerCustom(`${prefix}A2Full`, () => syncFndrIndicators());
 
   k.applyAll(ctx.state.params);
   syncFndrIndicators();

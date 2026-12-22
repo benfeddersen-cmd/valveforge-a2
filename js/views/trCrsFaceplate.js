@@ -4,10 +4,10 @@
 import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js';
 
 export const TR_CRS_PLATE = {
-  left: 25.21,
-  top: 21.34,
-  width: 49.32,
-  height: 9.72,
+  left: 14.29,
+  top: 21.8,
+  width: 71.04,
+  height: 14.0,
 };
 
 function toStage(uPct, vPct) {
@@ -76,16 +76,16 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   };
 
   const toggles = [
-    makeToggle('btn-trcrs-fet',    12.6, 22.0, 'trCrsFet',    'FET Input Boost'),
-    makeToggle('btn-trcrs-bright', 20.1, 22.0, 'trCrsBright', 'Bright Switch'),
-    makeToggle('btn-trcrs-mid',    27.6, 22.0, 'trCrsMidSw',  'Mid Shift'),
-    makeToggle('btn-trcrs-deep',   35.1, 22.0, 'trCrsDeepSw', 'Deep Shift'),
-    makeToggle('btn-trcrs-eq',     42.6, 22.0, 'trCrsEqMode', 'EQ1 (Up) / EQ2 (Down)', true),
-    makeToggle('btn-trcrs-bypass', 57.6, 22.0, 'trCrsBypass', 'Tone Stack Bypass'),
+    makeToggle('btn-trcrs-fet',    12.6, 19.5, 'trCrsFet',    'FET Input Boost'),
+    makeToggle('btn-trcrs-bright', 20.1, 19.5, 'trCrsBright', 'Bright Switch'),
+    makeToggle('btn-trcrs-mid',    27.6, 19.5, 'trCrsMidSw',  'Mid Shift'),
+    makeToggle('btn-trcrs-deep',   35.1, 19.5, 'trCrsDeepSw', 'Deep Shift'),
+    makeToggle('btn-trcrs-eq',     42.6, 19.5, 'trCrsEqMode', 'EQ1 (Up) / EQ2 (Down)', true),
+    makeToggle('btn-trcrs-bypass', 57.6, 19.5, 'trCrsBypass', 'Tone Stack Bypass'),
   ];
 
   // 3-way GAIN ST toggle (0=Low, 1=Mid, 2=High)
-  const gsHost = placeAt(plateOverlay, 50.1, 22.0, 'tr-abs-control');
+  const gsHost = placeAt(plateOverlay, 50.1, 19.5, 'tr-abs-control');
   const gsBtn = document.createElement('button');
   gsBtn.type = 'button';
   gsBtn.id = 'btn-trcrs-gs';
@@ -116,13 +116,13 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     { id: 'trCrsContour',   label: 'Contour',       u: 72.6, def: 6.0 },
   ];
   for (const kd of knobDefs) {
-    const host = placeAt(plateOverlay, kd.u, 61.0, 'tr-abs-control tr-knob-host');
+    const host = placeAt(plateOverlay, kd.u, 65.0, 'tr-abs-control tr-knob-host');
     host.dataset.pid = kd.id;
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
       sprite: 'assets/knobs/tworock_silver.webp',
-      sizePx: 30,
+      sizePx: 38,
       showTicks: false,
       hideLabel: true,
       min: 0,

@@ -4,10 +4,10 @@
 import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js';
 
 export const TR_TS1_PLATE = {
-  left: 25.22,
-  top: 21.30,
-  width: 49.26,
-  height: 9.66,
+  left: 14.31,
+  top: 21.74,
+  width: 70.95,
+  height: 13.91,
 };
 
 function toStage(uPct, vPct) {
@@ -76,13 +76,13 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   };
 
   const toggles = [
-    makeToggle('btn-trts1-fet',    12.6, 22.0, 'trTs1Fet',     'FET Input Boost'),
-    makeToggle('btn-trts1-eq',     20.1, 22.0, 'trTs1EqMode',  'EQ1 (Up) / EQ2 (Down)', true),
-    makeToggle('btn-trts1-bright', 27.6, 22.0, 'trTs1Bright',  'Bright Switch'),
-    makeToggle('btn-trts1-mid',    35.1, 22.0, 'trTs1MidSw',   'Mid Shift'),
-    makeToggle('btn-trts1-deep',   42.6, 22.0, 'trTs1DeepSw',  'Deep Shift'),
-    makeToggle('btn-trts1-bypass', 50.1, 22.0, 'trTs1Bypass',  'Tone Stack Bypass'),
-    makeToggle('btn-trts1-lead',   57.6, 22.0, 'trTs1Channel', 'Clean / Lead Channel'),
+    makeToggle('btn-trts1-fet',    12.6, 19.5, 'trTs1Fet',     'FET Input Boost'),
+    makeToggle('btn-trts1-eq',     20.1, 19.5, 'trTs1EqMode',  'EQ1 (Up) / EQ2 (Down)', true),
+    makeToggle('btn-trts1-bright', 27.6, 19.5, 'trTs1Bright',  'Bright Switch'),
+    makeToggle('btn-trts1-mid',    35.1, 19.5, 'trTs1MidSw',   'Mid Shift'),
+    makeToggle('btn-trts1-deep',   42.6, 19.5, 'trTs1DeepSw',  'Deep Shift'),
+    makeToggle('btn-trts1-bypass', 50.1, 19.5, 'trTs1Bypass',  'Tone Stack Bypass'),
+    makeToggle('btn-trts1-lead',   57.6, 19.5, 'trTs1Channel', 'Clean / Lead Channel'),
   ];
 
   const knobHosts = [];
@@ -98,13 +98,13 @@ export function renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     { id: 'trTs1Presence',   label: 'Presence',    u: 72.6, def: 7.0 },
   ];
   for (const kd of knobDefs) {
-    const host = placeAt(plateOverlay, kd.u, 61.0, 'tr-abs-control tr-knob-host');
+    const host = placeAt(plateOverlay, kd.u, 65.0, 'tr-abs-control tr-knob-host');
     host.dataset.pid = kd.id;
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
       sprite: 'assets/knobs/tworock_silver.webp',
-      sizePx: 30,
+      sizePx: 38,
       showTicks: false,
       hideLabel: true,
       min: 0,

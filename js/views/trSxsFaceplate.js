@@ -4,10 +4,10 @@
 import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js';
 
 export const TR_SXS_PLATE = {
-  left: 25.22,
-  top: 21.30,
-  width: 49.26,
-  height: 9.66,
+  left: 14.31,
+  top: 21.74,
+  width: 70.95,
+  height: 13.91,
 };
 
 function toStage(uPct, vPct) {
@@ -76,12 +76,12 @@ export function renderTrSxsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   };
 
   const toggles = [
-    makeToggle('btn-trsxs-fet',    11.4, 22.0, 'trSxsFet',    'FET Input Boost'),
-    makeToggle('btn-trsxs-eq',     17.5, 22.0, 'trSxsEqMode', 'EQ1 (Up) / EQ2 (Down)', true),
-    makeToggle('btn-trsxs-bright', 23.6, 22.0, 'trSxsBright', 'Bright Switch'),
-    makeToggle('btn-trsxs-mid',    29.7, 22.0, 'trSxsMidSw',  'Mid Shift'),
-    makeToggle('btn-trsxs-deep',   35.8, 22.0, 'trSxsDeepSw', 'Deep Shift'),
-    makeToggle('btn-trsxs-bypass', 41.9, 22.0, 'trSxsBypass', 'Tone Stack Bypass'),
+    makeToggle('btn-trsxs-fet',    11.4, 19.5, 'trSxsFet',    'FET Input Boost'),
+    makeToggle('btn-trsxs-eq',     17.5, 19.5, 'trSxsEqMode', 'EQ1 (Up) / EQ2 (Down)', true),
+    makeToggle('btn-trsxs-bright', 23.6, 19.5, 'trSxsBright', 'Bright Switch'),
+    makeToggle('btn-trsxs-mid',    29.7, 19.5, 'trSxsMidSw',  'Mid Shift'),
+    makeToggle('btn-trsxs-deep',   35.8, 19.5, 'trSxsDeepSw', 'Deep Shift'),
+    makeToggle('btn-trsxs-bypass', 41.9, 19.5, 'trSxsBypass', 'Tone Stack Bypass'),
   ];
 
   const knobHosts = [];
@@ -99,13 +99,13 @@ export function renderTrSxsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     { id: 'trSxsPresence',  label: 'Presence',      u: 72.4, def: 0.0 },
   ];
   for (const kd of knobDefs) {
-    const host = placeAt(plateOverlay, kd.u, 61.5, 'tr-abs-control tr-knob-host');
+    const host = placeAt(plateOverlay, kd.u, 65.0, 'tr-abs-control tr-knob-host');
     host.dataset.pid = kd.id;
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
       sprite: 'assets/knobs/tworock_silver.webp',
-      sizePx: 25,
+      sizePx: 33,
       showTicks: false,
       hideLabel: true,
       min: 0,
