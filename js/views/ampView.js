@@ -2,7 +2,7 @@
 // opposite-side switches/jewel matching 12/12 real reference photos, Orange bay grid alignment,
 // centered in-tab OR 100 / OR 30 model selector, mounted hex jack sockets, flush Switchcraft plug, and 11-column bar.
 
-import { ARCHETYPE_ORDER, SKIN_CONFIGS, getOrangeGlyph } from './ampSkinLayouts.js';
+import { ARCHETYPE_ORDER, SKIN_CONFIGS, ALL_CUSTOM_PLATE_CLASSES, getOrangeGlyph } from './ampSkinLayouts.js';
 import { renderVh4Faceplate } from './vh4Faceplate.js';
 import { renderMtchFaceplate } from './mtchFaceplate.js';
 import { renderSloFaceplate } from './sloFaceplate.js';
@@ -11,12 +11,17 @@ import { renderMorgFaceplate } from './morgFaceplate.js';
 import { renderPrsFaceplate } from './prsFaceplate.js';
 import { renderPv5150Faceplate } from './pv5150Faceplate.js';
 import { renderEvhFaceplate } from './evhFaceplate.js';
+import { renderTrCrsFaceplate } from './trCrsFaceplate.js';
+import { renderTrSxsFaceplate } from './trSxsFaceplate.js';
+import { renderTrTs1Faceplate } from './trTs1Faceplate.js';
+import { renderTrTclFaceplate } from './trTclFaceplate.js';
 
 export function buildAmpView(root, ctx) {
   let editingSlot = 'A'; // 'A' or 'B'
   let activeRenderedSkin = '';
   let lastOrangeModelId = 'orange-or100';
   let last5150ModelId = 'peavey-5150';
+  let lastTwoRockModelId = 'tworock-classic-reverb';
   let vh4Handle = null;
   let mtchHandle = null;
   let sloHandle = null;
@@ -25,6 +30,10 @@ export function buildAmpView(root, ctx) {
   let prsHandle = null;
   let pv5150Handle = null;
   let evhHandle = null;
+  let trCrsHandle = null;
+  let trSxsHandle = null;
+  let trTs1Handle = null;
+  let trTclHandle = null;
 
   root.innerHTML = `
     <div class="amp-stage-canvas" id="amp-stage-canvas">
@@ -39,6 +48,38 @@ export function buildAmpView(root, ctx) {
             <span id="amp-capture-name">Morgan AC20 Deluxe</span>
             <span id="amp-capture-meta" class="hud-capture-sub">A2-FULL</span>
           </button>
+        </div>
+
+        <div class="amp-hud-pill amp-hud-variant-pill" id="tworock-variant-pill" hidden role="group" aria-label="Two-Rock Amplifier Model Selector">
+          <span class="hud-variant-title">TWO-ROCK</span>
+          <button id="btn-tr-crs" class="hud-slot-btn hud-variant-btn active" data-model-id="tworock-classic-reverb" type="button">CLASSIC REV</button>
+          <button id="btn-tr-sss" class="hud-slot-btn hud-variant-btn" data-model-id="tworock-sss" type="button">STERLING</button>
+          <button id="btn-tr-ts1" class="hud-slot-btn hud-variant-btn" data-model-id="tworock-ts1" type="button">TS1</button>
+          <button id="btn-tr-tcl" class="hud-slot-btn hud-variant-btn" data-model-id="tworock-trad-clean" type="button">TRAD CLEAN</button>
+          <select id="sel-tr-crs-boost" class="hud-variant-select" aria-label="Classic Reverb Front Boost" hidden>
+            <option value="0">BOOST: OFF</option>
+            <option value="1">BSB</option>
+            <option value="2">KLON</option>
+            <option value="3">OD808</option>
+          </select>
+          <select id="sel-tr-sxs-boost" class="hud-variant-select" aria-label="Silver Sterling Front Boost" hidden>
+            <option value="0">BOOST: OFF</option>
+            <option value="1">TIMMY</option>
+            <option value="2">TS9</option>
+            <option value="3">TMY+KLN</option>
+            <option value="4">KOT+KLN</option>
+            <option value="5">FUZZ GE</option>
+          </select>
+          <span id="tr-ts1-ch-group" hidden style="display:none;align-items:center;gap:4px;">
+            <button id="btn-tr-ts1-cl" class="hud-slot-btn hud-variant-btn" type="button">CLEAN</button>
+            <button id="btn-tr-ts1-od" class="hud-slot-btn hud-variant-btn active" type="button">LEAD</button>
+          </span>
+          <select id="sel-tr-tcl-boost" class="hud-variant-select" aria-label="Traditional Clean Front Boost" hidden>
+            <option value="0">BOOST: OFF</option>
+            <option value="1">BSB</option>
+            <option value="2">KLON</option>
+            <option value="3">OD808</option>
+          </select>
         </div>
 
         <div class="amp-hud-pill amp-hud-variant-pill" id="orange-variant-pill" hidden role="group" aria-label="Orange Amplifier Model Selector">
@@ -160,6 +201,17 @@ export function buildAmpView(root, ctx) {
   const jacksLayer = root.querySelector('#amp-jacks-layer');
   const plateOverlay = root.querySelector('#amp-faceplate-overlay');
   const cableEl = root.querySelector('#amp-cable-overlay');
+  const twoRockVariantPill = root.querySelector('#tworock-variant-pill');
+  const btnTrCrs = root.querySelector('#btn-tr-crs');
+  const btnTrSss = root.querySelector('#btn-tr-sss');
+  const btnTrTs1 = root.querySelector('#btn-tr-ts1');
+  const btnTrTcl = root.querySelector('#btn-tr-tcl');
+  const selTrCrsBoost = root.querySelector('#sel-tr-crs-boost');
+  const selTrSxsBoost = root.querySelector('#sel-tr-sxs-boost');
+  const trTs1ChGroup = root.querySelector('#tr-ts1-ch-group');
+  const btnTrTs1Cl = root.querySelector('#btn-tr-ts1-cl');
+  const btnTrTs1Od = root.querySelector('#btn-tr-ts1-od');
+  const selTrTclBoost = root.querySelector('#sel-tr-tcl-boost');
   const orangeVariantPill = root.querySelector('#orange-variant-pill');
   const btnOr100 = root.querySelector('#btn-orange-or100');
   const btnOr30 = root.querySelector('#btn-orange-or30');
@@ -339,16 +391,32 @@ export function buildAmpView(root, ctx) {
     }
   }
 
-  const CUSTOM_PLATE_CLASSES = [
-    'vh4-custom-plate',
-    'mtch-custom-plate',
-    'slo-custom-plate',
-    'fndr-custom-plate',
-    'morg-custom-plate',
-    'prs-custom-plate',
-    'pv5150-custom-plate',
-    'evh-custom-plate',
-  ];
+  function syncTwoRockHud(skin) {
+    const p = ctx.state.params;
+    const isCrs = skin === 'tworock_classic';
+    const isSxs = skin === 'tworock_sss';
+    const isTs1 = skin === 'tworock_ts1';
+    const isTcl = skin === 'tworock_trad_clean';
+    btnTrCrs.classList.toggle('active', isCrs);
+    btnTrSss.classList.toggle('active', isSxs);
+    btnTrTs1.classList.toggle('active', isTs1);
+    btnTrTcl.classList.toggle('active', isTcl);
+
+    selTrCrsBoost.hidden = !isCrs;
+    selTrSxsBoost.hidden = !isSxs;
+    trTs1ChGroup.hidden = !isTs1;
+    trTs1ChGroup.style.display = isTs1 ? 'inline-flex' : 'none';
+    selTrTclBoost.hidden = !isTcl;
+
+    if (isCrs) selTrCrsBoost.value = String(Math.max(0, Math.min(3, Math.round(p.trCrsBoost ?? 0))));
+    if (isSxs) selTrSxsBoost.value = String(Math.max(0, Math.min(5, Math.round(p.trSxsBoost ?? 0))));
+    if (isTs1) {
+      const ch = Math.round(p.trTs1Channel ?? 1) === 1 ? 1 : 0;
+      btnTrTs1Cl.classList.toggle('active', ch === 0);
+      btnTrTs1Od.classList.toggle('active', ch === 1);
+    }
+    if (isTcl) selTrTclBoost.value = String(Math.max(0, Math.min(3, Math.round(p.trTclBoost ?? 0))));
+  }
 
   function clearCustomHandles() {
     vh4Handle = null;
@@ -359,6 +427,10 @@ export function buildAmpView(root, ctx) {
     prsHandle = null;
     pv5150Handle = null;
     evhHandle = null;
+    trCrsHandle = null;
+    trSxsHandle = null;
+    trTs1Handle = null;
+    trTclHandle = null;
   }
 
   function resolveActiveSkin(tel) {
@@ -380,7 +452,7 @@ export function buildAmpView(root, ctx) {
     const prefix = editingSlot === 'B' ? 'ampB' : 'ampA';
     const isDual = (ctx.state.params.dualChainEnabled || 0) >= 0.5;
     clearCustomHandles();
-    plateOverlay.classList.remove(...CUSTOM_PLATE_CLASSES);
+    plateOverlay.classList.remove(...ALL_CUSTOM_PLATE_CLASSES);
 
     if (cfg.isVh4Custom) {
       vh4Handle = renderVh4Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
@@ -426,6 +498,30 @@ export function buildAmpView(root, ctx) {
     if (cfg.isEvhCustom) {
       evhHandle = renderEvhFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
       sync5150Hud(normalizedSkin);
+      return;
+    }
+
+    if (cfg.isTrCrsCustom) {
+      trCrsHandle = renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
+      syncTwoRockHud(normalizedSkin);
+      return;
+    }
+
+    if (cfg.isTrSxsCustom) {
+      trSxsHandle = renderTrSxsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
+      syncTwoRockHud(normalizedSkin);
+      return;
+    }
+
+    if (cfg.isTrTs1Custom) {
+      trTs1Handle = renderTrTs1Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
+      syncTwoRockHud(normalizedSkin);
+      return;
+    }
+
+    if (cfg.isTrTclCustom) {
+      trTclHandle = renderTrTclFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual });
+      syncTwoRockHud(normalizedSkin);
       return;
     }
 
@@ -800,11 +896,48 @@ export function buildAmpView(root, ctx) {
     if (activeRenderedSkin === 'evh_5150iii_stealth') sync5150Hud(activeRenderedSkin);
   });
 
+  const selectTwoRockVariant = async (modelId) => {
+    lastTwoRockModelId = modelId;
+    const matchCab = document.getElementById('btn-match-cab')?.classList.contains('active') ?? true;
+    await ctx.selectArchetype(editingSlot === 'B' ? 'ampB' : 'ampA', modelId, matchCab);
+  };
+  btnTrCrs.addEventListener('click', () => selectTwoRockVariant('tworock-classic-reverb'));
+  btnTrSss.addEventListener('click', () => selectTwoRockVariant('tworock-sss'));
+  btnTrTs1.addEventListener('click', () => selectTwoRockVariant('tworock-ts1'));
+  btnTrTcl.addEventListener('click', () => selectTwoRockVariant('tworock-trad-clean'));
+  selTrCrsBoost.addEventListener('change', () => {
+    ctx.setParam('trCrsBoost', Number(selTrCrsBoost.value));
+    trCrsHandle?.syncTrCrsIndicators?.();
+    syncTwoRockHud(activeRenderedSkin);
+  });
+  selTrSxsBoost.addEventListener('change', () => {
+    ctx.setParam('trSxsBoost', Number(selTrSxsBoost.value));
+    trSxsHandle?.syncTrSxsIndicators?.();
+    syncTwoRockHud(activeRenderedSkin);
+  });
+  btnTrTs1Cl.addEventListener('click', () => {
+    ctx.setParam('trTs1Channel', 0);
+    trTs1Handle?.syncTrTs1Indicators?.();
+    syncTwoRockHud(activeRenderedSkin);
+  });
+  btnTrTs1Od.addEventListener('click', () => {
+    ctx.setParam('trTs1Channel', 1);
+    trTs1Handle?.syncTrTs1Indicators?.();
+    syncTwoRockHud(activeRenderedSkin);
+  });
+  selTrTclBoost.addEventListener('change', () => {
+    ctx.setParam('trTclBoost', Number(selTrTclBoost.value));
+    trTclHandle?.syncTrTclIndicators?.();
+    syncTwoRockHud(activeRenderedSkin);
+  });
+
   root.querySelectorAll('.arch-badge-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const modelId = btn.dataset.skin === 'orange_or100'
         ? lastOrangeModelId
-        : (btn.dataset.skin === 'peavey_5150' ? last5150ModelId : btn.dataset.modelId);
+        : (btn.dataset.skin === 'peavey_5150'
+            ? last5150ModelId
+            : (btn.dataset.skin === 'tworock_classic' ? lastTwoRockModelId : btn.dataset.modelId));
       const matchCab = document.getElementById('btn-match-cab')?.classList.contains('active') ?? true;
       await ctx.selectArchetype(editingSlot === 'B' ? 'ampB' : 'ampA', modelId, matchCab);
     });
@@ -843,7 +976,30 @@ export function buildAmpView(root, ctx) {
     } else if (evhHandle) {
       evhHandle.syncEvhIndicators();
       sync5150Hud(skin);
+    } else if (trCrsHandle) {
+      trCrsHandle.syncTrCrsIndicators();
+      syncTwoRockHud(skin);
+    } else if (trSxsHandle) {
+      trSxsHandle.syncTrSxsIndicators();
+      syncTwoRockHud(skin);
+    } else if (trTs1Handle) {
+      trTs1Handle.syncTrTs1Indicators();
+      syncTwoRockHud(skin);
+    } else if (trTclHandle) {
+      trTclHandle.syncTrTclIndicators();
+      syncTwoRockHud(skin);
     }
+
+    const isTwoRock = skin === 'tworock_classic' || skin === 'tworock_sss' || skin === 'tworock_ts1' || skin === 'tworock_trad_clean';
+    if (isTwoRock) {
+      lastTwoRockModelId = skin === 'tworock_sss'
+        ? 'tworock-sss'
+        : (skin === 'tworock_ts1'
+            ? 'tworock-ts1'
+            : (skin === 'tworock_trad_clean' ? 'tworock-trad-clean' : 'tworock-classic-reverb'));
+    }
+    twoRockVariantPill.hidden = !isTwoRock;
+    if (isTwoRock) syncTwoRockHud(skin);
 
     const isOrange = skin === 'orange_or100' || skin === 'orange_or30';
     if (isOrange) {
@@ -888,7 +1044,7 @@ export function buildAmpView(root, ctx) {
       nameEl.textContent = model.name;
       metaEl.textContent = model.slimmable
         ? (model.a2Full ? 'NAM A2 · FULL' : 'NAM A2 · LITE')
-        : model.architecture;
+        : (model.architecture || 'WAVENET');
     } else {
       nameEl.textContent = `No Model (${editingSlot})`;
       metaEl.textContent = 'Select .NAM';
@@ -898,7 +1054,14 @@ export function buildAmpView(root, ctx) {
       const skinList = b.dataset.skins ? b.dataset.skins.split(',') : [b.dataset.skin];
       const isActive = skinList.includes(skin);
       b.classList.toggle('active', isActive);
-      if (b.dataset.skin === 'orange_or100') {
+      if (b.dataset.skin === 'tworock_classic') {
+        const codeEl = b.querySelector('.arch-badge-code');
+        if (codeEl) {
+          codeEl.textContent = isActive
+            ? (skin === 'tworock_sss' ? 'STERLING' : (skin === 'tworock_ts1' ? 'TS1' : (skin === 'tworock_trad_clean' ? 'TRAD CLEAN' : 'CLASSIC REV')))
+            : '4 MODELS';
+        }
+      } else if (b.dataset.skin === 'orange_or100') {
         const codeEl = b.querySelector('.arch-badge-code');
         if (codeEl) {
           codeEl.textContent = isActive ? (skin === 'orange_or30' ? 'OR 30' : 'OR 100') : 'OR 100 / 30';

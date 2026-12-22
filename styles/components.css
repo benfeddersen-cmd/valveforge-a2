@@ -1970,8 +1970,8 @@
   position: absolute;
   z-index: 8;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: calc(3px * var(--amp-scale));
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(2px * var(--amp-scale));
   padding: calc(1px * var(--amp-scale)) calc(2px * var(--amp-scale));
   transform: translate(-50%, -50%);
 }
@@ -3319,4 +3319,129 @@ button.amp-jack-socket.mtch-jack-btn:hover {
   color: #edf2f7;
 }
 
+/* ==========================================================================
+   TWO-ROCK 4-MODEL FACEPLATES (CLASSIC REV, SILVER STERLING, TS1, TRAD CLEAN)
+   ========================================================================== */
+.amp-faceplate-overlay.trcrs-custom-plate,
+.amp-faceplate-overlay.trsxs-custom-plate,
+.amp-faceplate-overlay.trts1-custom-plate,
+.amp-faceplate-overlay.trtcl-custom-plate {
+  display: block;
+  padding: 0;
+}
 
+.tr-abs-control {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.tr-knob-host:hover,
+.tr-knob-host:focus-within {
+  z-index: 25;
+}
+
+.tr-knob-host .sprite-knob-unit {
+  gap: 0;
+}
+
+.tr-knob-host .sprite-knob-dial {
+  filter: drop-shadow(0 calc(2px * var(--amp-scale)) calc(3px * var(--amp-scale)) rgba(0, 0, 0, 0.72));
+}
+
+.tr-knob-host .sprite-knob-tooltip {
+  top: calc(-20px * var(--amp-scale));
+  font-size: calc(8px * var(--amp-scale));
+}
+
+.tr-mini-toggle-btn {
+  width: calc(10.5px * var(--amp-scale));
+  height: calc(16px * var(--amp-scale));
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tr-mini-toggle-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 calc(1.2px * var(--amp-scale)) calc(1.8px * var(--amp-scale)) rgba(0, 0, 0, 0.72));
+}
+
+.tr-power-toggle-btn {
+  width: calc(15px * var(--amp-scale));
+  height: calc(24px * var(--amp-scale));
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tr-power-toggle-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 calc(1.5px * var(--amp-scale)) calc(2.2px * var(--amp-scale)) rgba(0, 0, 0, 0.78));
+}
+
+.tr-gs-mid img {
+  transform: scaleY(0.55);
+  filter: drop-shadow(0 0 calc(2px * var(--amp-scale)) rgba(90, 175, 255, 0.65));
+}
+
+.tr-jewel-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tr-jewel-btn .pilot-jewel-sprite {
+  width: calc(18px * var(--amp-scale));
+  height: calc(18px * var(--amp-scale));
+  display: block;
+  transition: filter 0.14s ease, opacity 0.14s ease;
+}
+
+.tr-jewel-btn.is-lite .pilot-jewel-sprite {
+  opacity: 0.56;
+  filter: saturate(0.55) brightness(0.76);
+}
+
+.tr-knob-host.tr-knob-muted {
+  opacity: 0.42;
+}
+
+.tr-knob-host.tr-knob-accent .sprite-knob-dial::after {
+  content: '';
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  border: 1px solid rgba(116, 192, 252, 0.58);
+  pointer-events: none;
+}
+
+.tr-var-badge {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top: 7.5%;
+  font-size: calc(6px * var(--amp-scale));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(18, 22, 28, 0.7);
+  pointer-events: none;
+  z-index: 9;
+}

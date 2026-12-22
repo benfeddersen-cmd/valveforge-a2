@@ -40,20 +40,74 @@
     {
       "id": "tworock-classic-reverb",
       "file": "tworock-classic-reverb.nam",
-      "name": "Two-Rock Classic Reverb Signature",
+      "name": "Two-Rock Classic Reverb Signature Dynamic",
       "make": "Two-Rock",
-      "model": "Classic Reverb",
+      "model": "Classic Reverb Signature",
       "badge": "CLASSIC REV",
       "gearType": "amp",
       "skin": "tworock_classic",
       "knobStyle": "tworock_silver",
       "cabSkin": "cab_boutique_weave",
+      "architecture": "NAM WaveNet (DI)",
+      "defaultIr": "ya-york-212-m65.vfcab",
+      "isArchetype": true,
+      "description": "22-capture Amalgam Audio WaveNet DI dynamic matrix (NR + FET Crunch + BSB/Klon/808 boosts, EQ2, GS1-3).",
+      "sourceUrl": "https://drive.google.com/file/d/1IeWpHMt5kDBg7_RdUksqmD5A99JXkzQ1/view?usp=drivesdk",
+      "license": "User Supplied (Amalgam Audio)"
+    },
+    {
+      "id": "tworock-sss",
+      "file": "tworock-sss.nam",
+      "name": "Two-Rock Silver Sterling Signature Dynamic",
+      "make": "Two-Rock",
+      "model": "Silver Sterling Signature",
+      "badge": "STERLING",
+      "gearType": "amp",
+      "skin": "tworock_sss",
+      "knobStyle": "tworock_silver",
+      "cabSkin": "cab_boutique_weave",
       "architecture": "NAM A2 (Slimmable)",
       "defaultIr": "ya-york-212-m65.vfcab",
       "isArchetype": true,
-      "description": "NAM A2 Slimmable DI capture of a boutique high-headroom Two-Rock 6L6 clean/edge platform.",
-      "sourceUrl": "https://raw.githubusercontent.com/pawelKapl/Casette/master/models/Two%20Rock%20Studio%20Pro%2035%20All%20frat_A2.nam",
-      "license": "Public NAM"
+      "description": "44-capture Amalgam Audio NAM A2 dynamic matrix (Clean/Edge/Crunch/Drive/Lead/Fuzz + FET + EQ1/EQ2 + 5 pedal boosts).",
+      "sourceUrl": "https://drive.google.com/file/d/14vZPosFaoG9LpW640tkt1MIXNx-WdPhY/view?usp=drivesdk",
+      "license": "User Supplied (Amalgam Audio)"
+    },
+    {
+      "id": "tworock-ts1",
+      "file": "tworock-ts1.nam",
+      "name": "Two-Rock TS1 / OD50 2-Channel Dynamic",
+      "make": "Two-Rock",
+      "model": "TS1 / OD50",
+      "badge": "TS1",
+      "gearType": "amp",
+      "skin": "tworock_ts1",
+      "knobStyle": "tworock_silver",
+      "cabSkin": "cab_boutique_weave",
+      "architecture": "NAM WaveNet (DI)",
+      "defaultIr": "ya-york-212-m65.vfcab",
+      "isArchetype": true,
+      "description": "25-capture Amalgam Audio WaveNet DI dynamic 2-channel matrix (12 Clean + 13 singing D-style Overdrive/Lead captures).",
+      "sourceUrl": "https://drive.google.com/file/d/1tJJBfc4xj4xkPai--tnuyXmRLfLK06l6/view?usp=drivesdk",
+      "license": "User Supplied (Amalgam Audio)"
+    },
+    {
+      "id": "tworock-trad-clean",
+      "file": "tworock-trad-clean.nam",
+      "name": "Two-Rock Traditional Clean Dynamic",
+      "make": "Two-Rock",
+      "model": "Traditional Clean",
+      "badge": "TRAD CLEAN",
+      "gearType": "amp",
+      "skin": "tworock_trad_clean",
+      "knobStyle": "chicken_black",
+      "cabSkin": "cab_boutique_weave",
+      "architecture": "NAM WaveNet (DI)",
+      "defaultIr": "ya-york-212-m65.vfcab",
+      "isArchetype": true,
+      "description": "20-capture Amalgam Audio WaveNet DI dynamic matrix (Clean/Edge/Crunch + BSB/Klon/808 boosts).",
+      "sourceUrl": "https://drive.google.com/file/d/1uvhgV6JLHjZZ3iB6tG6cvbpH3SUP7eTs/view?usp=drivesdk",
+      "license": "User Supplied (Amalgam Audio)"
     },
     {
       "id": "morgan-ac20",
@@ -710,6 +764,54 @@
       "cabSkin": "cab_highgain_4x12",
       "speaker": "4x12 Celestion V30",
       "source": "Amalgam Audio EV 5050IIIS Pack (48 kHz)"
+    },
+    {
+      "id": "aatr-2x12-tr12",
+      "file": "aatr-2x12-tr12.wav",
+      "name": "Amalgam Two-Rock 2x12 TR12",
+      "cabSkin": "cab_boutique_weave",
+      "speaker": "2x12 Two-Rock TR12",
+      "source": "Amalgam Audio AATR SX3 Pack (48 kHz)"
+    },
+    {
+      "id": "aatr-2x12-tr12-6k",
+      "file": "aatr-2x12-tr12-6k.wav",
+      "name": "Amalgam Two-Rock 2x12 TR12 6K",
+      "cabSkin": "cab_boutique_weave",
+      "speaker": "2x12 Two-Rock TR12",
+      "source": "Amalgam Audio AATR SX3 Pack (48 kHz)"
+    },
+    {
+      "id": "trck-2x12-wgs-12-65b",
+      "file": "trck-2x12-wgs-12-65b.wav",
+      "name": "Amalgam Two-Rock 2x12 WGS 12-65B",
+      "cabSkin": "cab_boutique_weave",
+      "speaker": "2x12 WGS 12-65B",
+      "source": "Amalgam Audio TRCK CRS/TCL Pack (48 kHz)"
+    },
+    {
+      "id": "fndr-2x12-1965-ev12l-bri",
+      "file": "fndr-2x12-1965-ev12l-bri.wav",
+      "name": "Amalgam Fender 2x12 EV12L BRI",
+      "cabSkin": "cab_fender_silver",
+      "speaker": "2x12 1965 EV-12L",
+      "source": "Amalgam Audio TRCK CRS/TCL Pack (48 kHz)"
+    },
+    {
+      "id": "fndr-2x12-1965-ev12l-bri-room1",
+      "file": "fndr-2x12-1965-ev12l-bri-room1.wav",
+      "name": "Amalgam Fender 2x12 EV12L Room1",
+      "cabSkin": "cab_fender_silver",
+      "speaker": "2x12 1965 EV-12L (Room)",
+      "source": "Amalgam Audio TRCK OD50 Pack (48 kHz)"
+    },
+    {
+      "id": "mrsh-1960a-1968-g12m75-room1",
+      "file": "mrsh-1960a-1968-g12m75-room1.wav",
+      "name": "Amalgam Marshall 1960A G12M75 R1",
+      "cabSkin": "cab_marshall_4x12",
+      "speaker": "4x12 1968 G12M-25 (Room)",
+      "source": "Amalgam Audio TRCK OD50 Pack (48 kHz)"
     }
   ]
 }

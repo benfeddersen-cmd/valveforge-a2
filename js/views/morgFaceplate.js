@@ -2,24 +2,14 @@
 // Static ON chrome toggle, A2 Full/Lite Standby toggle, POWER / CUT / VOL (cream) chicken-head knobs,
 // stacked BRT/NRM and EF86/12AX7 mini toggles, and right-side 1/4" input jack + Switchcraft cable.
 
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js';
+
 export const MORG_PLATE = {
   left: 34.6,
   top: 44.3,
   width: 30.8,
   height: 9.0,
 };
-
-const ALL_PLATE_CLASSES = [
-  'compact-plate',
-  'vh4-custom-plate',
-  'mtch-custom-plate',
-  'slo-custom-plate',
-  'fndr-custom-plate',
-  'morg-custom-plate',
-  'prs-custom-plate',
-  'pv5150-custom-plate',
-  'evh-custom-plate',
-];
 
 export function morgPlateToStage(uPct, vPct) {
   return {
@@ -38,7 +28,7 @@ function placeAt(parent, uPct, vPct, className = 'morg-abs-control') {
 }
 
 export function renderMorgFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual }) {
-  plateOverlay.classList.remove(...ALL_PLATE_CLASSES);
+  plateOverlay.classList.remove(...ALL_CUSTOM_PLATE_CLASSES);
   plateOverlay.classList.add('morg-custom-plate');
   plateOverlay.style.left = `${MORG_PLATE.left}%`;
   plateOverlay.style.top = `${MORG_PLATE.top}%`;

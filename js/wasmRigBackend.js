@@ -9,6 +9,10 @@ import { MORG_CAPTURES, resolveMorgCaptureJs } from './morgMatrix.js';
 import { PRS_CAPTURES, resolvePrsCaptureJs } from './prsMatrix.js';
 import { PV5150_CAPTURES, resolvePv5150CaptureJs } from './pv5150Matrix.js';
 import { EV5153_CAPTURES, resolveEv5153CaptureJs } from './ev5153Matrix.js';
+import { TR_CRS_CAPTURES, resolveTrCrsCaptureJs } from './trCrsMatrix.js';
+import { TR_SXS_CAPTURES, resolveTrSxsCaptureJs } from './trSxsMatrix.js';
+import { TR_OD50_CAPTURES, resolveTrOd50CaptureJs } from './trOd50Matrix.js';
+import { TR_TCL_CAPTURES, resolveTrTclCaptureJs } from './trTclMatrix.js';
 
 const DEFAULT_PARAMS = {
   inputGainDb: 0.0,
@@ -231,6 +235,69 @@ const DEFAULT_PARAMS = {
   evhCh3Vol: 3.0,
   evhCh3Pres: 6.0,
   evhResonance: 6.0,
+  trCrsFet: 0.0,
+  trCrsBoost: 0.0,
+  trCrsBright: 1.0,
+  trCrsMidSw: 0.0,
+  trCrsDeepSw: 1.0,
+  trCrsEqMode: 1.0,
+  trCrsGainStruct: 1.0,
+  trCrsBypass: 0.0,
+  trCrsFetGain: 6.5,
+  trCrsTreble: 6.5,
+  trCrsMiddle: 6.0,
+  trCrsBass: 3.0,
+  trCrsGain: 4.0,
+  trCrsMaster: 6.0,
+  trCrsRevSend: 0.0,
+  trCrsRevReturn: 4.0,
+  trCrsContour: 6.0,
+  trSxsFet: 0.0,
+  trSxsBoost: 0.0,
+  trSxsEqMode: 0.0,
+  trSxsBright: 0.0,
+  trSxsMidSw: 0.0,
+  trSxsDeepSw: 1.0,
+  trSxsBypass: 0.0,
+  trSxsFetLevel: 6.0,
+  trSxsGain: 3.5,
+  trSxsTreble: 6.0,
+  trSxsMiddle: 4.0,
+  trSxsBass: 4.0,
+  trSxsHighCut: 0.0,
+  trSxsLowCut: 0.0,
+  trSxsRevSend: 0.0,
+  trSxsRevReturn: 4.0,
+  trSxsMaster: 8.0,
+  trSxsPresence: 0.0,
+  trTs1Channel: 1.0,
+  trTs1Fet: 0.0,
+  trTs1EqMode: 1.0,
+  trTs1Bright: 0.0,
+  trTs1MidSw: 0.0,
+  trTs1DeepSw: 0.0,
+  trTs1Bypass: 0.0,
+  trTs1FetGain: 5.0,
+  trTs1Gain: 6.0,
+  trTs1Treble: 8.0,
+  trTs1Middle: 7.5,
+  trTs1Bass: 3.0,
+  trTs1LeadGain: 6.2,
+  trTs1LeadMaster: 7.0,
+  trTs1Master: 8.0,
+  trTs1Presence: 7.0,
+  trTclBoost: 0.0,
+  trTclBright: 1.0,
+  trTclMidSw: 1.0,
+  trTclDeepSw: 1.0,
+  trTclTreble: 6.0,
+  trTclMiddle: 4.0,
+  trTclBass: 6.0,
+  trTclGain: 6.0,
+  trTclMaster: 5.5,
+  trTclRevSend: 0.0,
+  trTclRevReturn: 4.0,
+  trTclPresence: 8.0,
 };
 
 const USER_PRESETS_KEY = 'valveforge_a2_user_presets_v1';
@@ -298,6 +365,14 @@ let pv5150BankPromise = null;
 let lastMirroredPv5150Idx = -1;
 let ev5153BankPromise = null;
 let lastMirroredEv5153Idx = -1;
+let trCrsBankPromise = null;
+let lastMirroredTrCrsIdx = -1;
+let trSxsBankPromise = null;
+let lastMirroredTrSxsIdx = -1;
+let trOd50BankPromise = null;
+let lastMirroredTrOd50Idx = -1;
+let trTclBankPromise = null;
+let lastMirroredTrTclIdx = -1;
 let wasmBinaryPromise = null;
 let workletScriptPromise = null;
 const preloadedSprites = [];
@@ -318,6 +393,13 @@ const PRELOAD_SPRITE_URLS = [
   'assets/amps/prs_mt15.webp',
   'assets/amps/soldano_slo100.webp',
   'assets/amps/tworock_classic.webp',
+  'assets/amps/tworock_sss.webp',
+  'assets/amps/tworock_ts1.webp',
+  'assets/amps/tworock_trad_clean.webp',
+  'assets/amp_heads/tworock_classic_head.webp',
+  'assets/amp_heads/tworock_sss_head.webp',
+  'assets/amp_heads/tworock_ts1_head.webp',
+  'assets/amp_heads/tworock_trad_clean_head.webp',
   'assets/cabs/cab_boutique_weave.webp',
   'assets/cabs/cab_fender_silver.webp',
   'assets/cabs/cab_highgain_4x12.webp',
@@ -616,14 +698,43 @@ function applyMirrorPreset(presetId) {
         ampAPath = `/assets/models/pv5150/${cap.file}`;
         ampAName = `Peavey 5150 · ${cap.tag}`;
       }
+    } else if (ampA.id === 'tworock-classic-reverb' || ampA.skin === 'tworock_classic' || ampAPath.includes('/trcrs/')) {
+      const cap = resolveTrCrsCaptureJs(state.params, -1);
+      if (cap) {
+        lastMirroredTrCrsIdx = cap.index;
+        ampAPath = `/assets/models/trcrs/${cap.file}`;
+        ampAName = `Two-Rock Classic Reverb · ${cap.tag}`;
+      }
+    } else if (ampA.id === 'tworock-sss' || ampA.skin === 'tworock_sss' || ampAPath.includes('/trsxs/')) {
+      const cap = resolveTrSxsCaptureJs(state.params, -1);
+      if (cap) {
+        lastMirroredTrSxsIdx = cap.index;
+        ampAPath = `/assets/models/trsxs/${cap.file}`;
+        ampAName = `Two-Rock Silver Sterling · ${cap.tag}`;
+      }
+    } else if (ampA.id === 'tworock-ts1' || ampA.skin === 'tworock_ts1' || ampAPath.includes('/trod50/')) {
+      const cap = resolveTrOd50CaptureJs(state.params, -1);
+      if (cap) {
+        lastMirroredTrOd50Idx = cap.index;
+        ampAPath = `/assets/models/trod50/${cap.file}`;
+        ampAName = `Two-Rock TS1 · ${cap.tag}`;
+      }
+    } else if (ampA.id === 'tworock-trad-clean' || ampA.skin === 'tworock_trad_clean' || ampAPath.includes('/trtcl/')) {
+      const cap = resolveTrTclCaptureJs(state.params, -1);
+      if (cap) {
+        lastMirroredTrTclIdx = cap.index;
+        ampAPath = `/assets/models/trtcl/${cap.file}`;
+        ampAName = `Two-Rock Traditional Clean · ${cap.tag}`;
+      }
     }
+    const isNonSlimTwoRock = ampA.skin === 'tworock_classic' || ampA.skin === 'tworock_ts1' || ampA.skin === 'tworock_trad_clean';
     state.telemetry.ampA = {
       ...state.telemetry.ampA,
       loaded: true,
       path: ampAPath,
       name: ampAName,
-      architecture: ampA.architecture,
-      slimmable: true,
+      architecture: isNonSlimTwoRock ? 'WaveNet' : ampA.architecture,
+      slimmable: !isNonSlimTwoRock,
       a2Full: (state.params.ampAA2Full ?? 1) >= 0.5,
       skinHint: ampA.skin,
     };
@@ -839,6 +950,10 @@ async function ensureAudioEngineReady() {
       if (p.startsWith('/assets/models/prs/')) return 'dsp-assets' + p.slice('/assets'.length);
       if (p.startsWith('/assets/models/pv5150/')) return 'dsp-assets' + p.slice('/assets'.length);
       if (p.startsWith('/assets/models/ev5153/')) return 'dsp-assets' + p.slice('/assets'.length);
+      if (p.startsWith('/assets/models/trcrs/')) return 'dsp-assets' + p.slice('/assets'.length);
+      if (p.startsWith('/assets/models/trsxs/')) return 'dsp-assets' + p.slice('/assets'.length);
+      if (p.startsWith('/assets/models/trod50/')) return 'dsp-assets' + p.slice('/assets'.length);
+      if (p.startsWith('/assets/models/trtcl/')) return 'dsp-assets' + p.slice('/assets'.length);
       return null;
     };
     for (const c of candidates) {
@@ -907,6 +1022,10 @@ async function ensureAudioEngineReady() {
           if (state.effectiveSkin === 'prs_mt15') ensurePrsBankLoaded().catch(() => {});
           if (state.effectiveSkin === 'peavey_5150') ensurePv5150BankLoaded().catch(() => {});
           if (state.effectiveSkin === 'evh_5150iii_stealth') ensureEv5153BankLoaded().catch(() => {});
+          if (state.effectiveSkin === 'tworock_classic') ensureTrCrsBankLoaded().catch(() => {});
+          if (state.effectiveSkin === 'tworock_sss') ensureTrSxsBankLoaded().catch(() => {});
+          if (state.effectiveSkin === 'tworock_ts1') ensureTrOd50BankLoaded().catch(() => {});
+          if (state.effectiveSkin === 'tworock_trad_clean') ensureTrTclBankLoaded().catch(() => {});
           emitIoChange();
           resolve();
           return;
@@ -1261,6 +1380,66 @@ async function ensureEv5153BankLoaded() {
   return ev5153BankPromise;
 }
 
+async function ensureTrCrsBankLoaded() {
+  if (trCrsBankPromise) return trCrsBankPromise;
+  if (!workletNode || !ioState.workletReady) return;
+  trCrsBankPromise = (async () => {
+    for (let i = 0; i < TR_CRS_CAPTURES.length; i += 8) {
+      await Promise.all(
+        TR_CRS_CAPTURES.slice(i, i + 8).map((cap) =>
+          ensureVfsFile(`/assets/models/trcrs/${cap.file}`, `dsp-assets/models/trcrs/${cap.file}`).catch(() => {}),
+        ),
+      );
+    }
+  })().catch(() => { trCrsBankPromise = null; });
+  return trCrsBankPromise;
+}
+
+async function ensureTrSxsBankLoaded() {
+  if (trSxsBankPromise) return trSxsBankPromise;
+  if (!workletNode || !ioState.workletReady) return;
+  trSxsBankPromise = (async () => {
+    for (let i = 0; i < TR_SXS_CAPTURES.length; i += 8) {
+      await Promise.all(
+        TR_SXS_CAPTURES.slice(i, i + 8).map((cap) =>
+          ensureVfsFile(`/assets/models/trsxs/${cap.file}`, `dsp-assets/models/trsxs/${cap.file}`).catch(() => {}),
+        ),
+      );
+    }
+  })().catch(() => { trSxsBankPromise = null; });
+  return trSxsBankPromise;
+}
+
+async function ensureTrOd50BankLoaded() {
+  if (trOd50BankPromise) return trOd50BankPromise;
+  if (!workletNode || !ioState.workletReady) return;
+  trOd50BankPromise = (async () => {
+    for (let i = 0; i < TR_OD50_CAPTURES.length; i += 8) {
+      await Promise.all(
+        TR_OD50_CAPTURES.slice(i, i + 8).map((cap) =>
+          ensureVfsFile(`/assets/models/trod50/${cap.file}`, `dsp-assets/models/trod50/${cap.file}`).catch(() => {}),
+        ),
+      );
+    }
+  })().catch(() => { trOd50BankPromise = null; });
+  return trOd50BankPromise;
+}
+
+async function ensureTrTclBankLoaded() {
+  if (trTclBankPromise) return trTclBankPromise;
+  if (!workletNode || !ioState.workletReady) return;
+  trTclBankPromise = (async () => {
+    for (let i = 0; i < TR_TCL_CAPTURES.length; i += 8) {
+      await Promise.all(
+        TR_TCL_CAPTURES.slice(i, i + 8).map((cap) =>
+          ensureVfsFile(`/assets/models/trtcl/${cap.file}`, `dsp-assets/models/trtcl/${cap.file}`).catch(() => {}),
+        ),
+      );
+    }
+  })().catch(() => { trTclBankPromise = null; });
+  return trTclBankPromise;
+}
+
 export async function wasmRpc(method, args = {}) {
   await initCatalogIfNeeded();
 
@@ -1452,6 +1631,42 @@ export async function wasmRpc(method, args = {}) {
           }
         }
       }
+      if (id.startsWith('trCrs') && state.effectiveSkin === 'tworock_classic') {
+        const cap = resolveTrCrsCaptureJs(state.params, lastMirroredTrCrsIdx);
+        if (cap) {
+          lastMirroredTrCrsIdx = cap.index;
+          state.telemetry.ampA = { ...state.telemetry.ampA, loaded: true, path: `/assets/models/trcrs/${cap.file}`, name: `Two-Rock Classic Reverb · ${cap.tag}`, architecture: 'WaveNet', slimmable: false, a2Full: (state.params.ampAA2Full ?? 1) >= 0.5, skinHint: 'tworock_classic' };
+          emitTelemetry(state.telemetry);
+          if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/trcrs/${cap.file}`, `dsp-assets/models/trcrs/${cap.file}`).catch(() => {});
+        }
+      }
+      if (id.startsWith('trSxs') && state.effectiveSkin === 'tworock_sss') {
+        const cap = resolveTrSxsCaptureJs(state.params, lastMirroredTrSxsIdx);
+        if (cap) {
+          lastMirroredTrSxsIdx = cap.index;
+          state.telemetry.ampA = { ...state.telemetry.ampA, loaded: true, path: `/assets/models/trsxs/${cap.file}`, name: `Two-Rock Silver Sterling · ${cap.tag}`, architecture: 'SlimmableContainer', slimmable: true, a2Full: (state.params.ampAA2Full ?? 1) >= 0.5, skinHint: 'tworock_sss' };
+          emitTelemetry(state.telemetry);
+          if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/trsxs/${cap.file}`, `dsp-assets/models/trsxs/${cap.file}`).catch(() => {});
+        }
+      }
+      if (id.startsWith('trTs1') && state.effectiveSkin === 'tworock_ts1') {
+        const cap = resolveTrOd50CaptureJs(state.params, lastMirroredTrOd50Idx);
+        if (cap) {
+          lastMirroredTrOd50Idx = cap.index;
+          state.telemetry.ampA = { ...state.telemetry.ampA, loaded: true, path: `/assets/models/trod50/${cap.file}`, name: `Two-Rock TS1 · ${cap.tag}`, architecture: 'WaveNet', slimmable: false, a2Full: (state.params.ampAA2Full ?? 1) >= 0.5, skinHint: 'tworock_ts1' };
+          emitTelemetry(state.telemetry);
+          if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/trod50/${cap.file}`, `dsp-assets/models/trod50/${cap.file}`).catch(() => {});
+        }
+      }
+      if (id.startsWith('trTcl') && state.effectiveSkin === 'tworock_trad_clean') {
+        const cap = resolveTrTclCaptureJs(state.params, lastMirroredTrTclIdx);
+        if (cap) {
+          lastMirroredTrTclIdx = cap.index;
+          state.telemetry.ampA = { ...state.telemetry.ampA, loaded: true, path: `/assets/models/trtcl/${cap.file}`, name: `Two-Rock Traditional Clean · ${cap.tag}`, architecture: 'WaveNet', slimmable: false, a2Full: (state.params.ampAA2Full ?? 1) >= 0.5, skinHint: 'tworock_trad_clean' };
+          emitTelemetry(state.telemetry);
+          if (workletNode && ioState.workletReady) ensureVfsFile(`/assets/models/trtcl/${cap.file}`, `dsp-assets/models/trtcl/${cap.file}`).catch(() => {});
+        }
+      }
       return { ok: true };
     }
 
@@ -1499,6 +1714,22 @@ export async function wasmRpc(method, args = {}) {
       const isPv = !isEvh && (m.id === 'peavey-5150' || m.skin === 'peavey_5150');
       const initialPvCap = isPv ? resolvePv5150CaptureJs(state.params, -1) : null;
       if (initialPvCap) lastMirroredPv5150Idx = initialPvCap.index;
+
+      const isTrCrs = m.id === 'tworock-classic-reverb' || m.skin === 'tworock_classic';
+      const initialTrCrsCap = isTrCrs ? resolveTrCrsCaptureJs(state.params, -1) : null;
+      if (initialTrCrsCap) lastMirroredTrCrsIdx = initialTrCrsCap.index;
+
+      const isTrSxs = m.id === 'tworock-sss' || m.skin === 'tworock_sss';
+      const initialTrSxsCap = isTrSxs ? resolveTrSxsCaptureJs(state.params, -1) : null;
+      if (initialTrSxsCap) lastMirroredTrSxsIdx = initialTrSxsCap.index;
+
+      const isTrOd50 = m.id === 'tworock-ts1' || m.skin === 'tworock_ts1';
+      const initialTrOd50Cap = isTrOd50 ? resolveTrOd50CaptureJs(state.params, -1) : null;
+      if (initialTrOd50Cap) lastMirroredTrOd50Idx = initialTrOd50Cap.index;
+
+      const isTrTcl = m.id === 'tworock-trad-clean' || m.skin === 'tworock_trad_clean';
+      const initialTrTclCap = isTrTcl ? resolveTrTclCaptureJs(state.params, -1) : null;
+      if (initialTrTclCap) lastMirroredTrTclIdx = initialTrTclCap.index;
 
       if (workletInitPromise && !ioState.workletReady) {
         await workletInitPromise.catch(() => {});
@@ -1554,6 +1785,10 @@ export async function wasmRpc(method, args = {}) {
             `dsp-assets/models/ev5153/${initialEvhCap.file}`,
           ).catch(() => {});
         }
+        if (initialTrCrsCap) await ensureVfsFile(`/assets/models/trcrs/${initialTrCrsCap.file}`, `dsp-assets/models/trcrs/${initialTrCrsCap.file}`).catch(() => {});
+        if (initialTrSxsCap) await ensureVfsFile(`/assets/models/trsxs/${initialTrSxsCap.file}`, `dsp-assets/models/trsxs/${initialTrSxsCap.file}`).catch(() => {});
+        if (initialTrOd50Cap) await ensureVfsFile(`/assets/models/trod50/${initialTrOd50Cap.file}`, `dsp-assets/models/trod50/${initialTrOd50Cap.file}`).catch(() => {});
+        if (initialTrTclCap) await ensureVfsFile(`/assets/models/trtcl/${initialTrTclCap.file}`, `dsp-assets/models/trtcl/${initialTrTclCap.file}`).catch(() => {});
         if (slot === 'ampA' && m.skin) {
           await sendWorkletCmd('setSkinMode', { mode: m.skin });
         }
@@ -1561,30 +1796,18 @@ export async function wasmRpc(method, args = {}) {
           slot: slot === 'ampB' ? 1 : 0,
           path: m.fullPath,
         });
-        if (isVh4) {
-          ensureVh4BankLoaded().catch(() => {});
-        }
-        if (isMtch) {
-          ensureMtchBankLoaded().catch(() => {});
-        }
-        if (isSlo) {
-          ensureSloBankLoaded().catch(() => {});
-        }
-        if (isFndr) {
-          ensureFndrBankLoaded().catch(() => {});
-        }
-        if (isMorg) {
-          ensureMorgBankLoaded().catch(() => {});
-        }
-        if (isPrs) {
-          ensurePrsBankLoaded().catch(() => {});
-        }
-        if (isPv) {
-          ensurePv5150BankLoaded().catch(() => {});
-        }
-        if (isEvh) {
-          ensureEv5153BankLoaded().catch(() => {});
-        }
+        if (isVh4) ensureVh4BankLoaded().catch(() => {});
+        if (isMtch) ensureMtchBankLoaded().catch(() => {});
+        if (isSlo) ensureSloBankLoaded().catch(() => {});
+        if (isFndr) ensureFndrBankLoaded().catch(() => {});
+        if (isMorg) ensureMorgBankLoaded().catch(() => {});
+        if (isPrs) ensurePrsBankLoaded().catch(() => {});
+        if (isPv) ensurePv5150BankLoaded().catch(() => {});
+        if (isEvh) ensureEv5153BankLoaded().catch(() => {});
+        if (isTrCrs) ensureTrCrsBankLoaded().catch(() => {});
+        if (isTrSxs) ensureTrSxsBankLoaded().catch(() => {});
+        if (isTrOd50) ensureTrOd50BankLoaded().catch(() => {});
+        if (isTrTcl) ensureTrTclBankLoaded().catch(() => {});
         if (matchCab && m.defaultIr) {
           const ir = findIr(m.defaultIr);
           if (ir) {
@@ -1601,43 +1824,40 @@ export async function wasmRpc(method, args = {}) {
           emitTelemetry(res.telemetry);
         }
       } else {
-        const offlinePath = initialVh4Cap
-          ? `/assets/models/vh4/${initialVh4Cap.file}`
-          : (initialMtchCap
-              ? `/assets/models/mtch/${initialMtchCap.file}`
-              : (initialSloCap
-                  ? `/assets/models/slo/${initialSloCap.file}`
-                  : (initialFndrCap
-                      ? `/assets/models/fndr/${initialFndrCap.file}`
-                      : (initialMorgCap
-                          ? `/assets/models/morg/${initialMorgCap.file}`
-                          : (initialPrsCap
-                              ? `/assets/models/prs/${initialPrsCap.file}`
-                              : (initialPvCap
-                                  ? `/assets/models/pv5150/${initialPvCap.file}`
-                                  : (initialEvhCap ? `/assets/models/ev5153/${initialEvhCap.file}` : m.fullPath)))))));
-        const offlineName = initialVh4Cap
-          ? `Diezel VH4 · ${initialVh4Cap.tag}`
-          : (initialMtchCap
-              ? `Matchless HC-30 · ${initialMtchCap.tag}`
-              : (initialSloCap
-                  ? `Soldano SLO-100 · ${initialSloCap.tag}`
-                  : (initialFndrCap
-                      ? `Fender Super-Sonic 60 · ${initialFndrCap.tag}`
-                      : (initialMorgCap
-                          ? `Morgan AC20 Deluxe · ${initialMorgCap.tag}`
-                          : (initialPrsCap
-                              ? `PRS MT 15 · ${initialPrsCap.tag}`
-                              : (initialPvCap
-                                  ? `Peavey 5150 · ${initialPvCap.tag}`
-                                  : (initialEvhCap ? `EVH 5150III Stealth · ${initialEvhCap.tag}` : m.name)))))));
+        const offlinePath = initialVh4Cap ? `/assets/models/vh4/${initialVh4Cap.file}`
+          : initialMtchCap ? `/assets/models/mtch/${initialMtchCap.file}`
+          : initialSloCap ? `/assets/models/slo/${initialSloCap.file}`
+          : initialFndrCap ? `/assets/models/fndr/${initialFndrCap.file}`
+          : initialMorgCap ? `/assets/models/morg/${initialMorgCap.file}`
+          : initialPrsCap ? `/assets/models/prs/${initialPrsCap.file}`
+          : initialPvCap ? `/assets/models/pv5150/${initialPvCap.file}`
+          : initialEvhCap ? `/assets/models/ev5153/${initialEvhCap.file}`
+          : initialTrCrsCap ? `/assets/models/trcrs/${initialTrCrsCap.file}`
+          : initialTrSxsCap ? `/assets/models/trsxs/${initialTrSxsCap.file}`
+          : initialTrOd50Cap ? `/assets/models/trod50/${initialTrOd50Cap.file}`
+          : initialTrTclCap ? `/assets/models/trtcl/${initialTrTclCap.file}`
+          : m.fullPath;
+        const offlineName = initialVh4Cap ? `Diezel VH4 · ${initialVh4Cap.tag}`
+          : initialMtchCap ? `Matchless HC-30 · ${initialMtchCap.tag}`
+          : initialSloCap ? `Soldano SLO-100 · ${initialSloCap.tag}`
+          : initialFndrCap ? `Fender Super-Sonic 60 · ${initialFndrCap.tag}`
+          : initialMorgCap ? `Morgan AC20 Deluxe · ${initialMorgCap.tag}`
+          : initialPrsCap ? `PRS MT 15 · ${initialPrsCap.tag}`
+          : initialPvCap ? `Peavey 5150 · ${initialPvCap.tag}`
+          : initialEvhCap ? `EVH 5150III Stealth · ${initialEvhCap.tag}`
+          : initialTrCrsCap ? `Two-Rock Classic Reverb · ${initialTrCrsCap.tag}`
+          : initialTrSxsCap ? `Two-Rock Silver Sterling · ${initialTrSxsCap.tag}`
+          : initialTrOd50Cap ? `Two-Rock TS1 · ${initialTrOd50Cap.tag}`
+          : initialTrTclCap ? `Two-Rock Traditional Clean · ${initialTrTclCap.tag}`
+          : m.name;
+        const isNonSlim = isTrCrs || isTrOd50 || isTrTcl;
         state.telemetry[slot] = {
           ...state.telemetry[slot],
           loaded: true,
           path: offlinePath,
           name: offlineName,
-          architecture: m.architecture,
-          slimmable: true,
+          architecture: isNonSlim ? 'WaveNet' : (isTrSxs ? 'SlimmableContainer' : m.architecture),
+          slimmable: !isNonSlim,
           a2Full: (state.params[slot === 'ampB' ? 'ampBA2Full' : 'ampAA2Full'] ?? 1) >= 0.5,
           skinHint: m.skin,
         };
@@ -1917,6 +2137,42 @@ export async function wasmRpc(method, args = {}) {
             await ensureVfsFile(`/assets/models/ev5153/${cap.file}`, `dsp-assets/models/ev5153/${cap.file}`).catch(() => {});
           }
           ensureEv5153BankLoaded().catch(() => {});
+        }
+        const usesTrCrs = aPath.includes('tworock-classic-reverb') || bPath.includes('tworock-classic-reverb') || aPath.includes('/trcrs/') || bPath.includes('/trcrs/');
+        if (usesTrCrs) {
+          const cap = resolveTrCrsCaptureJs(state.params, -1);
+          if (cap) {
+            lastMirroredTrCrsIdx = cap.index;
+            await ensureVfsFile(`/assets/models/trcrs/${cap.file}`, `dsp-assets/models/trcrs/${cap.file}`).catch(() => {});
+          }
+          ensureTrCrsBankLoaded().catch(() => {});
+        }
+        const usesTrSxs = aPath.includes('tworock-sss') || bPath.includes('tworock-sss') || aPath.includes('/trsxs/') || bPath.includes('/trsxs/');
+        if (usesTrSxs) {
+          const cap = resolveTrSxsCaptureJs(state.params, -1);
+          if (cap) {
+            lastMirroredTrSxsIdx = cap.index;
+            await ensureVfsFile(`/assets/models/trsxs/${cap.file}`, `dsp-assets/models/trsxs/${cap.file}`).catch(() => {});
+          }
+          ensureTrSxsBankLoaded().catch(() => {});
+        }
+        const usesTrOd50 = aPath.includes('tworock-ts1') || bPath.includes('tworock-ts1') || aPath.includes('/trod50/') || bPath.includes('/trod50/');
+        if (usesTrOd50) {
+          const cap = resolveTrOd50CaptureJs(state.params, -1);
+          if (cap) {
+            lastMirroredTrOd50Idx = cap.index;
+            await ensureVfsFile(`/assets/models/trod50/${cap.file}`, `dsp-assets/models/trod50/${cap.file}`).catch(() => {});
+          }
+          ensureTrOd50BankLoaded().catch(() => {});
+        }
+        const usesTrTcl = aPath.includes('tworock-trad-clean') || bPath.includes('tworock-trad-clean') || aPath.includes('/trtcl/') || bPath.includes('/trtcl/');
+        if (usesTrTcl) {
+          const cap = resolveTrTclCaptureJs(state.params, -1);
+          if (cap) {
+            lastMirroredTrTclIdx = cap.index;
+            await ensureVfsFile(`/assets/models/trtcl/${cap.file}`, `dsp-assets/models/trtcl/${cap.file}`).catch(() => {});
+          }
+          ensureTrTclBankLoaded().catch(() => {});
         }
 
         if (aPath) await sendWorkletCmd('loadAmpModel', { slot: 0, path: aPath });

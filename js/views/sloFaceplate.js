@@ -3,6 +3,8 @@
 // 9 authentic fluted black knobs on 0..11 scale (active Preamp/Master pair highlighted),
 // OD808 illuminated green boost button, ON/STANDBY A2 Full/Lite switch, POWER toggle, and blue pilot jewel.
 
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js';
+
 export const SLO_PLATE = {
   left: 21.3,
   top: 43.5,
@@ -32,7 +34,7 @@ function placeAt(parent, uPct, vPct, className = 'slo-abs-control') {
 }
 
 export function renderSloFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual }) {
-  plateOverlay.classList.remove('compact-plate', 'vh4-custom-plate', 'mtch-custom-plate', 'fndr-custom-plate');
+  plateOverlay.classList.remove(...ALL_CUSTOM_PLATE_CLASSES);
   plateOverlay.classList.add('slo-custom-plate');
   plateOverlay.style.left = `${SLO_PLATE.left}%`;
   plateOverlay.style.top = `${SLO_PLATE.top}%`;

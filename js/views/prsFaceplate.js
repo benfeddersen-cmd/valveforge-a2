@@ -2,24 +2,14 @@
 // A2 Full/Lite & 15W/7W toggles, PRESENCE/MASTER, [CLEAN] (BASS/MID/TREB + Pull-Boost/VOL),
 // [LEAD] (BASS/MID/TREB + Pull-Overdrive/GAIN), LEAD/CLEAN toggle + red/blue micro-LEDs, and right-side jack.
 
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js';
+
 export const PRS_PLATE = {
   left: 23.0,
   top: 50.8,
   width: 54.0,
   height: 15.4,
 };
-
-const ALL_PLATE_CLASSES = [
-  'compact-plate',
-  'vh4-custom-plate',
-  'mtch-custom-plate',
-  'slo-custom-plate',
-  'fndr-custom-plate',
-  'morg-custom-plate',
-  'prs-custom-plate',
-  'pv5150-custom-plate',
-  'evh-custom-plate',
-];
 
 export function prsPlateToStage(uPct, vPct) {
   return {
@@ -38,7 +28,7 @@ function placeAt(parent, uPct, vPct, className = 'prs-abs-control') {
 }
 
 export function renderPrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual }) {
-  plateOverlay.classList.remove(...ALL_PLATE_CLASSES);
+  plateOverlay.classList.remove(...ALL_CUSTOM_PLATE_CLASSES);
   plateOverlay.classList.add('prs-custom-plate');
   plateOverlay.style.left = `${PRS_PLATE.left}%`;
   plateOverlay.style.top = `${PRS_PLATE.top}%`;

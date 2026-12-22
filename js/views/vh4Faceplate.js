@@ -2,6 +2,7 @@
 // 4 staggered diagonal 5-knob preamp columns (CH 1-4) + 3-knob power amp column (Master/Presence/Deep)
 // + illuminated CH 1-4 / Mute / 3-profile Tool (AJ) push-buttons + CH 1/2 Bright toggles + High/Low dual jacks.
 
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js';
 import { VH4_TOOL_PROFILES, VH4_TOOL_LABELS, VH4_TOOL_COLORS } from '../vh4Matrix.js';
 
 export const VH4_PLATE = {
@@ -55,7 +56,7 @@ function placeAt(parent, uPct, vPct, className = 'vh4-abs-control') {
 }
 
 export function renderVh4Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual }) {
-  plateOverlay.classList.remove('compact-plate');
+  plateOverlay.classList.remove(...ALL_CUSTOM_PLATE_CLASSES);
   plateOverlay.classList.add('vh4-custom-plate');
   plateOverlay.style.left = `${VH4_PLATE.left}%`;
   plateOverlay.style.top = `${VH4_PLATE.top}%`;

@@ -7,6 +7,9 @@
 [data-skin="fender_deluxe"]      { --skin-accent: #9bbbd4; --badge-glow: rgba(155, 187, 212, 0.16); }
 [data-skin="fender_supersonic"]  { --skin-accent: #b8c6d4; --badge-glow: rgba(184, 198, 212, 0.16); }
 [data-skin="tworock_classic"]    { --skin-accent: #cfd6de; --badge-glow: rgba(207, 214, 222, 0.16); }
+[data-skin="tworock_sss"]        { --skin-accent: #8fb4d9; --badge-glow: rgba(143, 180, 217, 0.18); }
+[data-skin="tworock_ts1"]        { --skin-accent: #d4b88a; --badge-glow: rgba(212, 184, 138, 0.18); }
+[data-skin="tworock_trad_clean"] { --skin-accent: #e0e3e8; --badge-glow: rgba(224, 227, 232, 0.16); }
 [data-skin="matchless_ac30"]     { --skin-accent: #d4b97c; --badge-glow: rgba(212, 185, 124, 0.18); }
 [data-skin="marshall_jmp"]       { --skin-accent: #cfa85f; --badge-glow: rgba(207, 168, 95, 0.18); }
 [data-skin="marshall_jcm800"]    { --skin-accent: #d6b166; --badge-glow: rgba(214, 177, 102, 0.18); }

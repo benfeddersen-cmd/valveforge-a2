@@ -49,19 +49,21 @@ export function buildFxView(root, ctx) {
           <span class="vfd-badge">VERB</span>
           <span id="vfd-reverb-state" class="vfd-tag">ACTIVE</span>
         </div>
-        <div id="reverb-vfd-mode" class="vfd-main-readout">STUDIO PLATE</div>
+        <div id="reverb-vfd-mode" class="vfd-main-readout">PRISTINE PLATE</div>
       </div>
 
-      <!-- Tactile Mode Slot Selector Overlay Directly Inside Engraved Groove Above SPRING PLATE HALL -->
+      <!-- Tactile Mode Slot Selector Overlay Directly Inside Engraved Groove Above SPRING PLATE HALL CLOUD -->
       <div class="fx-reverb-slot-bar" id="reverb-mode-btns" style="left:50.70%;top:65.74%;width:9.85%;height:1.45%;">
         <button class="fx-slot-seg-btn" data-rev-mode="0" type="button" aria-label="Spring Reverb" title="Spring Tank"></button>
-        <button class="fx-slot-seg-btn active" data-rev-mode="1" type="button" aria-label="Plate Reverb" title="Studio Plate"></button>
+        <button class="fx-slot-seg-btn active" data-rev-mode="1" type="button" aria-label="Plate Reverb" title="Pristine Plate"></button>
         <button class="fx-slot-seg-btn" data-rev-mode="2" type="button" aria-label="Hall Reverb" title="Concert Hall"></button>
+        <button class="fx-slot-seg-btn" data-rev-mode="3" type="button" aria-label="Cloud Reverb" title="Ethereal Cloud"></button>
       </div>
       <select id="sel-reverb-mode" aria-label="Reverb Mode" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;">
         <option value="0">Spring Tank</option>
-        <option value="1">Studio Plate</option>
+        <option value="1">Pristine Plate</option>
         <option value="2">Concert Hall</option>
+        <option value="3">Ethereal Cloud</option>
       </select>
 
       <div class="fx-hole-ctrl" style="left:61.49%;top:65.16%;"><div id="ctrl-reverbDecay"></div></div>
@@ -181,11 +183,11 @@ export function buildFxView(root, ctx) {
   k.createSpriteKnob(root.querySelector('#ctrl-reverbPreDelayMs'), { id: 'reverbPreDelayMs', label: 'PRE-DLY', sprite: 'assets/knobs/knurled_chrome.webp', cssSize: knobSz, hideLabel: true, showTicks: false, min: 0,   max: 120,  defaultVal: 16,   step: 1,    decimals: 0, unit: 'ms', onUserAdjust: () => ensureUnitOn('reverbEnabled') });
   k.createSpriteKnob(root.querySelector('#ctrl-reverbMix'),        { id: 'reverbMix',        label: 'MIX',     sprite: 'assets/knobs/knurled_chrome.webp', cssSize: knobSz, hideLabel: true, showTicks: false, min: 0,   max: 1,    defaultVal: 0.16, step: 0.01, decimals: 2,            onUserAdjust: () => ensureUnitOn('reverbEnabled') });
 
-  const MODE_NAMES = ['SPRING TANK', 'STUDIO PLATE', 'CONCERT HALL'];
+  const MODE_NAMES = ['SPRING TANK', 'PRISTINE PLATE', 'CONCERT HALL', 'ETHEREAL CLOUD'];
   const revModeSel = root.querySelector('#sel-reverb-mode');
   const revBtns = root.querySelectorAll('[data-rev-mode]');
   const syncReverbMode = (modeVal) => {
-    const m = Math.max(0, Math.min(2, Math.round(Number(modeVal) || 0)));
+    const m = Math.max(0, Math.min(3, Math.round(Number(modeVal) || 0)));
     revModeSel.value = String(m);
     revBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.revMode) === m));
     vfdReverbMode.textContent = MODE_NAMES[m];

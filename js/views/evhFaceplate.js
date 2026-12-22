@@ -2,24 +2,14 @@
 // Left-side 1/4" input jack + Switchcraft cable, 15 channel knobs (CH I/II/III: Gain/Low/Mid/High/Volume),
 // 3 SELECT buttons + Green/Blue/Red LEDs, 3 independent PRESENCE knobs, and clickable red A2 Full/Lite jewel.
 
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js';
+
 export const EVH_PLATE = {
   left: 19.3,
   top: 51.8,
   width: 61.3,
   height: 8.6,
 };
-
-const ALL_PLATE_CLASSES = [
-  'compact-plate',
-  'vh4-custom-plate',
-  'mtch-custom-plate',
-  'slo-custom-plate',
-  'fndr-custom-plate',
-  'morg-custom-plate',
-  'prs-custom-plate',
-  'pv5150-custom-plate',
-  'evh-custom-plate',
-];
 
 const BTN_SPRITES = {
   off: 'assets/hw/vh4_btn_off.webp',
@@ -45,7 +35,7 @@ function placeAt(parent, uPct, vPct, className = 'evh-abs-control') {
 }
 
 export function renderEvhFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual }) {
-  plateOverlay.classList.remove(...ALL_PLATE_CLASSES);
+  plateOverlay.classList.remove(...ALL_CUSTOM_PLATE_CLASSES);
   plateOverlay.classList.add('evh-custom-plate');
   plateOverlay.style.left = `${EVH_PLATE.left}%`;
   plateOverlay.style.top = `${EVH_PLATE.top}%`;

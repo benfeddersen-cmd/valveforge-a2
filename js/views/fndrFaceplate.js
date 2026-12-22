@@ -2,6 +2,8 @@
 // Single 1/4" input jack + plugged Switchcraft cable, 3 Vintage knobs + VIBROLUX/BASSMAN toggle & dual micro-LEDs,
 // VINTAGE/BURN channel toggle & dual micro-LEDs, 6 Burn knobs, ON/LITE A2 toggle, and sapphire blue pilot jewel.
 
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js';
+
 export const FNDR_PLATE = {
   left: 17.1,
   top: 25.6,
@@ -26,7 +28,7 @@ function placeAt(parent, uPct, vPct, className = 'fndr-abs-control') {
 }
 
 export function renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual }) {
-  plateOverlay.classList.remove('compact-plate', 'vh4-custom-plate', 'mtch-custom-plate', 'slo-custom-plate');
+  plateOverlay.classList.remove(...ALL_CUSTOM_PLATE_CLASSES);
   plateOverlay.classList.add('fndr-custom-plate');
   plateOverlay.style.left = `${FNDR_PLATE.left}%`;
   plateOverlay.style.top = `${FNDR_PLATE.top}%`;

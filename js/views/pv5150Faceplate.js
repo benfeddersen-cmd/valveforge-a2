@@ -3,6 +3,7 @@
 // CHANNEL / BRIGHT / CRUNCH / BOOST illuminated push-buttons, 9 chicken-head knobs (0..10),
 // static red LED, A2 Full/Lite amber standby rocker, and static red power rocker.
 
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js';
 import { PV5150_BOOST_COLORS, PV5150_BOOST_LABELS } from '../pv5150Matrix.js';
 
 export const PV5150_PLATE = {
@@ -11,18 +12,6 @@ export const PV5150_PLATE = {
   width: 60.9,
   height: 8.9,
 };
-
-const ALL_PLATE_CLASSES = [
-  'compact-plate',
-  'vh4-custom-plate',
-  'mtch-custom-plate',
-  'slo-custom-plate',
-  'fndr-custom-plate',
-  'morg-custom-plate',
-  'prs-custom-plate',
-  'pv5150-custom-plate',
-  'evh-custom-plate',
-];
 
 const BTN_SPRITES = {
   off: 'assets/hw/vh4_btn_off.webp',
@@ -53,7 +42,7 @@ function placeAt(parent, uPct, vPct, className = 'pv5150-abs-control') {
 }
 
 export function renderPv5150Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual }) {
-  plateOverlay.classList.remove(...ALL_PLATE_CLASSES);
+  plateOverlay.classList.remove(...ALL_CUSTOM_PLATE_CLASSES);
   plateOverlay.classList.add('pv5150-custom-plate');
   plateOverlay.style.left = `${PV5150_PLATE.left}%`;
   plateOverlay.style.top = `${PV5150_PLATE.top}%`;

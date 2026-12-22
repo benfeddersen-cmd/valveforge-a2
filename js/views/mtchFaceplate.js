@@ -4,6 +4,7 @@
 // 4-mode Boutique Pedal BOOST illuminated push-button (Amber/Red/Blue/Green),
 // Master Push-Pull Bypass micro-button, Sapphire Jewel, 30W/15W toggle, and ON/LITE A2 toggle.
 
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js';
 import { MTCH_PEDAL_PROFILES, MTCH_PEDAL_LABELS, MTCH_PEDAL_COLORS } from '../mtchMatrix.js';
 
 export const MTCH_PLATE = {
@@ -45,7 +46,7 @@ function placeAt(parent, uPct, vPct, className = 'mtch-abs-control') {
 }
 
 export function renderMtchFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, prefix, isDual }) {
-  plateOverlay.classList.remove('compact-plate', 'vh4-custom-plate');
+  plateOverlay.classList.remove(...ALL_CUSTOM_PLATE_CLASSES);
   plateOverlay.classList.add('mtch-custom-plate');
   plateOverlay.style.left = `${MTCH_PLATE.left}%`;
   plateOverlay.style.top = `${MTCH_PLATE.top}%`;
