@@ -1910,6 +1910,98 @@
 /* ==========================================================================
    POST-FX STUDIO RACKS (UNIFIED 16:9 3U SCENE + LUMINOUS VFD WINDOWS)
    ========================================================================== */
+.nav-status-dot {
+  position: absolute;
+  top: calc(3px * var(--s));
+  right: calc(4px * var(--s));
+  width: calc(5px * var(--s));
+  height: calc(5px * var(--s));
+  border-radius: 50%;
+  background: #3a404c;
+  box-shadow: none;
+  transition: background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.nav-status-dot.active {
+  background: #4ade80;
+  box-shadow: 0 0 calc(6px * var(--s)) rgba(74, 222, 128, 0.72);
+}
+
+.nav-status-dot.bypassed {
+  background: #7f2d2d;
+  box-shadow: none;
+}
+
+.fx-master-bar {
+  position: absolute;
+  top: 16.5%;
+  right: 12.2%;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+}
+
+.fx-master-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(7px * var(--amp-scale));
+  padding: calc(5px * var(--amp-scale)) calc(12px * var(--amp-scale));
+  background: rgba(14, 17, 22, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: calc(4px * var(--amp-scale));
+  color: #e6ebf2;
+  font-family: var(--font-mono);
+  font-size: calc(8.5px * var(--amp-scale));
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  cursor: pointer;
+  box-shadow: 0 calc(4px * var(--amp-scale)) calc(14px * var(--amp-scale)) rgba(0, 0, 0, 0.55);
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.fx-master-pill:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(22, 26, 33, 0.94);
+}
+
+.fx-master-led {
+  width: calc(6.5px * var(--amp-scale));
+  height: calc(6.5px * var(--amp-scale));
+  border-radius: 50%;
+  background: #3d434f;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fx-master-pill.active {
+  border-color: rgba(74, 222, 128, 0.42);
+  color: #f0fdf4;
+}
+
+.fx-master-pill.active .fx-master-led {
+  background: #4ade80;
+  box-shadow: 0 0 calc(8px * var(--amp-scale)) rgba(74, 222, 128, 0.8);
+}
+
+.fx-master-pill.bypassed {
+  border-color: rgba(239, 68, 68, 0.38);
+  color: #9ba3b0;
+}
+
+.fx-master-pill.bypassed .fx-master-led {
+  background: #b91c1c;
+  box-shadow: 0 0 calc(6px * var(--amp-scale)) rgba(185, 28, 28, 0.45);
+}
+
+.fx-stage-canvas.fx-master-bypassed .fx-vfd-window {
+  opacity: 0.24;
+  filter: saturate(0.1) brightness(0.75);
+}
+
+.fx-stage-canvas.fx-master-bypassed .pedal-led-btn.rack-led {
+  opacity: 0.32;
+  filter: grayscale(0.9);
+}
+
 .fx-vfd-window {
   position: absolute;
   z-index: 7;

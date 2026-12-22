@@ -4,7 +4,7 @@
 // Dirty bay: Volume (large), Treble/Mid/Bass (small), Gain (large).
 // Clean bay: Treble/Bass (small), Volume (large) + Right black INPUT hex jack + Switchcraft cable.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=edd9093f54';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=272cc3aefc';
 
 export const ORNG_PLATE = {
   left: 17.20,
@@ -45,12 +45,12 @@ export function renderOrngFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
     <div class="amp-jack-socket active" style="left:${jackPt.leftPct.toFixed(2)}%;top:${jackPt.topPct.toFixed(2)}%;">
-      <img src="assets/hw/jack_socket.webp?v=edd9093f54" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=272cc3aefc" alt="" draggable="false" />
     </div>
   `;
   const cableImg = cableEl.querySelector('img');
-  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_right.webp?v=edd9093f54')) {
-    cableImg.src = 'assets/hw/cable_plug_right.webp?v=edd9093f54';
+  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_right.webp?v=272cc3aefc')) {
+    cableImg.src = 'assets/hw/cable_plug_right.webp?v=272cc3aefc';
   }
   cableEl.style.left = `${jackPt.leftPct.toFixed(2)}%`;
   cableEl.style.top = `${jackPt.topPct.toFixed(2)}%`;
@@ -65,7 +65,7 @@ export function renderOrngFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     btn.setAttribute('aria-label', aria);
     btn.title = aria;
     const img = document.createElement('img');
-    img.src = 'assets/hw/toggle_up.webp?v=edd9093f54';
+    img.src = 'assets/hw/toggle_up.webp?v=272cc3aefc';
     img.alt = '';
     img.draggable = false;
     btn.appendChild(img);
@@ -96,7 +96,7 @@ export function renderOrngFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
   jewelBtn.type = 'button';
   jewelBtn.className = 'orng-jewel-btn';
   jewelBtn.title = 'Orange Rockerverb 100 MKIII Power';
-  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-amber" src="assets/hw/jewel_amber.webp?v=edd9093f54" alt="Power" draggable="false" />`;
+  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-amber" src="assets/hw/jewel_amber.webp?v=272cc3aefc" alt="Power" draggable="false" />`;
   jewelHost.appendChild(jewelBtn);
   jewelBtn.addEventListener('click', () => {
     const next = (ctx.state.params.orngHalfPower ?? 0) >= 0.5 ? 0 : 1;
@@ -126,7 +126,7 @@ export function renderOrngFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/orange_rv_black.webp?v=edd9093f54',
+      sprite: 'assets/knobs/orange_rv_black.webp?v=272cc3aefc',
       sizePx: kd.size,
       showTicks: false,
       hideLabel: true,
@@ -145,7 +145,7 @@ export function renderOrngFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/orange_rv_black.webp?v=edd9093f54',
+      sprite: 'assets/knobs/orange_rv_black.webp?v=272cc3aefc',
       sizePx: 20,
       showTicks: false,
       hideLabel: true,
@@ -164,10 +164,10 @@ export function renderOrngFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     const isHalf = (p.orngHalfPower ?? 0) >= 0.5;
     const isFull = (p[`${prefix}A2Full`] ?? 1) >= 0.5;
 
-    pwrTog.img.src = isFull ? 'assets/hw/toggle_up.webp?v=edd9093f54' : 'assets/hw/toggle_down.webp?v=edd9093f54';
-    halfTog.img.src = isHalf ? 'assets/hw/toggle_down.webp?v=edd9093f54' : 'assets/hw/toggle_up.webp?v=edd9093f54';
+    pwrTog.img.src = isFull ? 'assets/hw/toggle_up.webp?v=272cc3aefc' : 'assets/hw/toggle_down.webp?v=272cc3aefc';
+    halfTog.img.src = isHalf ? 'assets/hw/toggle_down.webp?v=272cc3aefc' : 'assets/hw/toggle_up.webp?v=272cc3aefc';
     halfTog.btn.title = isHalf ? 'Half Power (50W)' : 'Full Power (100W)';
-    chTog.img.src = ch === 1 ? 'assets/hw/toggle_up.webp?v=edd9093f54' : 'assets/hw/toggle_down.webp?v=edd9093f54';
+    chTog.img.src = ch === 1 ? 'assets/hw/toggle_up.webp?v=272cc3aefc' : 'assets/hw/toggle_down.webp?v=272cc3aefc';
     chTog.btn.title = ch === 1 ? 'Dirty Channel' : 'Clean Channel';
     jewelBtn.classList.toggle('is-lite', isHalf);
 

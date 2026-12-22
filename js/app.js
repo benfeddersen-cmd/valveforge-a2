@@ -9,14 +9,14 @@ import {
   rpc,
   setLatestTelemetry,
   subscribeTelemetry,
-} from './bridge.js?v=edd9093f54';
-import { KnobRegistry, VerticalLedMeter } from './controls.js?v=edd9093f54';
-import { buildAmpView } from './views/ampView.js?v=edd9093f54';
-import { buildPedalsView } from './views/pedalsView.js?v=edd9093f54';
-import { buildCabsView } from './views/cabsView.js?v=edd9093f54';
-import { buildEqView } from './views/eqView.js?v=edd9093f54';
-import { buildFxView } from './views/fxView.js?v=edd9093f54';
-import { setupVaultModal } from './views/vaultModal.js?v=edd9093f54';
+} from './bridge.js?v=272cc3aefc';
+import { KnobRegistry, VerticalLedMeter } from './controls.js?v=272cc3aefc';
+import { buildAmpView } from './views/ampView.js?v=272cc3aefc';
+import { buildPedalsView } from './views/pedalsView.js?v=272cc3aefc';
+import { buildCabsView } from './views/cabsView.js?v=272cc3aefc';
+import { buildEqView } from './views/eqView.js?v=272cc3aefc';
+import { buildFxView } from './views/fxView.js?v=272cc3aefc';
+import { setupVaultModal } from './views/vaultModal.js?v=272cc3aefc';
 
 const RES_PRESETS = {
   auto: null,
@@ -441,6 +441,30 @@ function buildTopUtilityControls() {
     ampViewApi?.refreshLayout();
   });
   knobs.registerCustom('dualChainEnabled', syncModeRadio);
+
+  const fxDot = document.getElementById('tab-fx-dot');
+  const syncFxTabDot = () => {
+    if (!fxDot) return;
+    const masterOn = (state.params.fxEnabled ?? 1) >= 0.5;
+    const anyUnit = (state.params.chorusEnabled ?? 0) >= 0.5
+      || (state.params.delayEnabled ?? 0) >= 0.5
+      || (state.params.reverbEnabled ?? 1) >= 0.5;
+    fxDot.classList.toggle('active', masterOn && anyUnit);
+    fxDot.classList.toggle('bypassed', !masterOn);
+  };
+  ['fxEnabled', 'chorusEnabled', 'delayEnabled', 'reverbEnabled'].forEach((pid) => {
+    knobs.registerCustom(pid, syncFxTabDot);
+  });
+  syncFxTabDot();
+
+  const tabFx = document.getElementById('tab-fx');
+  tabFx?.addEventListener('dblclick', (e) => {
+    e.preventDefault();
+    const next = (state.params.fxEnabled ?? 1) >= 0.5 ? 0 : 1;
+    setParam('fxEnabled', next);
+    knobs.applyAll({ fxEnabled: next });
+    syncFxTabDot();
+  });
 
   document.querySelectorAll('.chain-icon-btn').forEach((tab) => {
     tab.addEventListener('click', () => {

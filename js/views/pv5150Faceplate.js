@@ -3,8 +3,8 @@
 // CHANNEL / BRIGHT / CRUNCH / BOOST illuminated push-buttons, 9 chicken-head knobs (0..10),
 // static red LED, A2 Full/Lite amber standby rocker, and static red power rocker.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=edd9093f54';
-import { PV5150_BOOST_COLORS, PV5150_BOOST_LABELS } from '../pv5150Matrix.js?v=edd9093f54';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=272cc3aefc';
+import { PV5150_BOOST_COLORS, PV5150_BOOST_LABELS } from '../pv5150Matrix.js?v=272cc3aefc';
 
 export const PV5150_PLATE = {
   left: 19.5,
@@ -14,10 +14,10 @@ export const PV5150_PLATE = {
 };
 
 const BTN_SPRITES = {
-  off: 'assets/hw/vh4_btn_off.webp?v=edd9093f54',
-  red: 'assets/hw/vh4_btn_red.webp?v=edd9093f54',
-  green: 'assets/hw/vh4_btn_green.webp?v=edd9093f54',
-  amber: 'assets/hw/vh4_btn_amber.webp?v=edd9093f54',
+  off: 'assets/hw/vh4_btn_off.webp?v=272cc3aefc',
+  red: 'assets/hw/vh4_btn_red.webp?v=272cc3aefc',
+  green: 'assets/hw/vh4_btn_green.webp?v=272cc3aefc',
+  amber: 'assets/hw/vh4_btn_amber.webp?v=272cc3aefc',
 };
 
 const JACK_DEFS = [
@@ -57,8 +57,8 @@ export function renderPv5150Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     const match = JACK_DEFS.find((j) => j.low === isLow) || JACK_DEFS[0];
     const pt = pv5150PlateToStage(match.u, match.v);
     const cableImg = cableEl.querySelector('img');
-    if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_left.webp?v=edd9093f54')) {
-      cableImg.src = 'assets/hw/cable_plug_left.webp?v=edd9093f54';
+    if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_left.webp?v=272cc3aefc')) {
+      cableImg.src = 'assets/hw/cable_plug_left.webp?v=272cc3aefc';
     }
     cableEl.style.left = `${pt.leftPct.toFixed(2)}%`;
     cableEl.style.top = `${pt.topPct.toFixed(2)}%`;
@@ -76,7 +76,7 @@ export function renderPv5150Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
       <button type="button" class="amp-jack-socket pv5150-jack-btn" id="${j.id}"
         style="left:${pt.leftPct.toFixed(2)}%;top:${pt.topPct.toFixed(2)}%;pointer-events:auto;"
         title="${j.title}" aria-label="${j.title}">
-        <img src="assets/hw/jack_socket.webp?v=edd9093f54" alt="" draggable="false" />
+        <img src="assets/hw/jack_socket.webp?v=272cc3aefc" alt="" draggable="false" />
       </button>
     `;
   }).join('');
@@ -149,7 +149,7 @@ export function renderPv5150Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/chicken_black.webp?v=edd9093f54',
+      sprite: 'assets/knobs/chicken_black.webp?v=272cc3aefc',
       sizePx: 27,
       showTicks: false,
       hideLabel: true,
@@ -164,7 +164,7 @@ export function renderPv5150Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
 
   // Static red LED
   const ledHost = placeAt(plateOverlay, 87.4, 52.0, 'pv5150-abs-control pv5150-led-host');
-  ledHost.innerHTML = `<img src="assets/hw/led_red_on.webp?v=edd9093f54" alt="Power LED" draggable="false" />`;
+  ledHost.innerHTML = `<img src="assets/hw/led_red_on.webp?v=272cc3aefc" alt="Power LED" draggable="false" />`;
 
   // Amber Standby / A2 Full-Lite rocker
   const a2Host = placeAt(plateOverlay, 91.6, 52.0, 'pv5150-abs-control pv5150-rocker-host');
@@ -178,14 +178,14 @@ export function renderPv5150Faceplate({ plateOverlay, jacksLayer, cableEl, k, ct
 
   // Static red Power rocker
   const pwrHost = placeAt(plateOverlay, 96.0, 52.0, 'pv5150-abs-control pv5150-rocker-host');
-  pwrHost.innerHTML = `<span class="hw-sprite-switch rocker pv5150-power-static" title="Mains Power: ON"><img src="assets/hw/rocker_red_on.webp?v=edd9093f54" alt="Power ON" draggable="false" /></span>`;
+  pwrHost.innerHTML = `<span class="hw-sprite-switch rocker pv5150-power-static" title="Mains Power: ON"><img src="assets/hw/rocker_red_on.webp?v=272cc3aefc" alt="Power ON" draggable="false" /></span>`;
 
   if (isDual) {
     const panHost = placeAt(plateOverlay, 87.4, 82.0, 'pv5150-abs-control pv5150-knob-host');
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/chicken_black.webp?v=edd9093f54',
+      sprite: 'assets/knobs/chicken_black.webp?v=272cc3aefc',
       sizePx: 14,
       showTicks: false,
       hideLabel: true,

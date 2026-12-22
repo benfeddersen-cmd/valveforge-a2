@@ -592,7 +592,10 @@
         "mesaCh3Pres": 3.5,
         "mesaCh3Master": 4.5,
         "mesaOutput": 5.5,
-        "mesaSolo": 7.0
+        "mesaSolo": 7.0,
+        "chorusEnabled": 0,
+        "delayEnabled": 0,
+        "reverbEnabled": 0
       }
     },
     {

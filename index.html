@@ -6,9 +6,9 @@
   <meta name="valveforge-runtime" content="wasm" />
   <title>ValveForge A2 — Neural Amp Modeler Studio Suite</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23070709'/><text x='16' y='22' font-size='15' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'>A2</text></svg>" />
-  <link rel="stylesheet" href="styles/tokens.css?v=edd9093f54" />
-  <link rel="stylesheet" href="styles/skins.css?v=edd9093f54" />
-  <link rel="stylesheet" href="styles/components.css?v=edd9093f54" />
+  <link rel="stylesheet" href="styles/tokens.css?v=272cc3aefc" />
+  <link rel="stylesheet" href="styles/skins.css?v=272cc3aefc" />
+  <link rel="stylesheet" href="styles/components.css?v=272cc3aefc" />
 </head>
 <body>
   <div id="plugin-shell" class="plugin-shell">
@@ -66,12 +66,13 @@
           <span class="nav-label">EQ</span>
         </button>
 
-        <button id="tab-fx" class="chain-icon-btn" data-view="fx" type="button" title="Studio Post-FX Rack (Chorus, Delay, Reverb)">
+        <button id="tab-fx" class="chain-icon-btn" data-view="fx" type="button" title="Studio Post-FX Rack (Chorus, Delay, Reverb) · Double-click to bypass/enable">
           <svg viewBox="0 0 28 24" aria-hidden="true">
             <path d="M5 12h3l2-4.5 2.8 9 2.7-7 2 2.5H23" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             <rect x="3" y="3.5" width="22" height="17" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.72"/>
           </svg>
           <span class="nav-label">FX</span>
+          <span id="tab-fx-dot" class="nav-status-dot active" aria-hidden="true"></span>
         </button>
       </nav>
 
@@ -336,6 +337,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/app.js?v=edd9093f54"></script>
+  <script type="module" src="js/app.js?v=272cc3aefc"></script>
 </body>
 </html>

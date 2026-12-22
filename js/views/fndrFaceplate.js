@@ -2,7 +2,7 @@
 // Single 1/4" input jack + plugged Switchcraft cable, 3 Vintage + 6 Burn round SS22 ivory knobs (1..10),
 // VIBROLUX/BASSMAN & VINTAGE/BURN cream square push-buttons w/ micro-LEDs, and clickable red pilot jewel.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=edd9093f54';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=272cc3aefc';
 
 export const FNDR_PLATE = {
   left: 12.4,
@@ -43,12 +43,12 @@ export function renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
     <div class="amp-jack-socket active" style="left:${jackPt.leftPct.toFixed(2)}%;top:${jackPt.topPct.toFixed(2)}%;">
-      <img src="assets/hw/jack_socket.webp?v=edd9093f54" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=272cc3aefc" alt="" draggable="false" />
     </div>
   `;
   const cableImg = cableEl.querySelector('img');
-  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_left.webp?v=edd9093f54')) {
-    cableImg.src = 'assets/hw/cable_plug_left.webp?v=edd9093f54';
+  if (cableImg && !cableImg.getAttribute('src')?.endsWith('assets/hw/cable_plug_left.webp?v=272cc3aefc')) {
+    cableImg.src = 'assets/hw/cable_plug_left.webp?v=272cc3aefc';
   }
   cableEl.style.left = `${jackPt.leftPct.toFixed(2)}%`;
   cableEl.style.top = `${jackPt.topPct.toFixed(2)}%`;
@@ -75,7 +75,7 @@ export function renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/fender_ss22_ivory.webp?v=edd9093f54',
+      sprite: 'assets/knobs/fender_ss22_ivory.webp?v=272cc3aefc',
       sizePx: 30,
       showTicks: false,
       hideLabel: true,
@@ -151,7 +151,7 @@ export function renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
   jewelBtn.id = 'btn-fndr-jewel';
   jewelBtn.className = 'fndr-jewel-btn';
   jewelBtn.setAttribute('aria-label', 'Power Jewel (Toggle NAM A2 Full / Lite)');
-  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-red" src="assets/hw/jewel_red.webp?v=edd9093f54" alt="Power" draggable="false" />`;
+  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-red" src="assets/hw/jewel_red.webp?v=272cc3aefc" alt="Power" draggable="false" />`;
   jewelHost.appendChild(jewelBtn);
   jewelBtn.addEventListener('click', () => {
     const key = `${prefix}A2Full`;
@@ -166,7 +166,7 @@ export function renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/fender_ss22_ivory.webp?v=edd9093f54',
+      sprite: 'assets/knobs/fender_ss22_ivory.webp?v=272cc3aefc',
       sizePx: 15,
       showTicks: false,
       hideLabel: true,
