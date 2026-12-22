@@ -1,20 +1,20 @@
 // WebAssembly AudioWorklet DSP Backend + Windows/WebAudio Live Guitar I/O Manager
 // Used automatically when served as the static WebAssembly build (index.html meta tag).
 
-import { VH4_CAPTURES, resolveVh4CaptureJs } from './vh4Matrix.js';
-import { MTCH_CAPTURES, resolveMtchCaptureJs } from './mtchMatrix.js';
-import { SLO_CAPTURES, resolveSloCaptureJs } from './sloMatrix.js';
-import { FNDR_CAPTURES, resolveFndrCaptureJs } from './fndrMatrix.js';
-import { MORG_CAPTURES, resolveMorgCaptureJs } from './morgMatrix.js';
-import { PRS_CAPTURES, resolvePrsCaptureJs } from './prsMatrix.js';
-import { PV5150_CAPTURES, resolvePv5150CaptureJs } from './pv5150Matrix.js';
-import { EV5153_CAPTURES, resolveEv5153CaptureJs } from './ev5153Matrix.js';
-import { TR_CRS_CAPTURES, resolveTrCrsCaptureJs } from './trCrsMatrix.js';
-import { TR_SXS_CAPTURES, resolveTrSxsCaptureJs } from './trSxsMatrix.js';
-import { TR_OD50_CAPTURES, resolveTrOd50CaptureJs } from './trOd50Matrix.js';
-import { TR_TCL_CAPTURES, resolveTrTclCaptureJs } from './trTclMatrix.js';
-import { MESA_CAPTURES, resolveMesaCaptureJs } from './mesaMatrix.js';
-import { ORNG_CAPTURES, resolveOrngCaptureJs } from './orngMatrix.js';
+import { VH4_CAPTURES, resolveVh4CaptureJs } from './vh4Matrix.js?v=edd9093f54';
+import { MTCH_CAPTURES, resolveMtchCaptureJs } from './mtchMatrix.js?v=edd9093f54';
+import { SLO_CAPTURES, resolveSloCaptureJs } from './sloMatrix.js?v=edd9093f54';
+import { FNDR_CAPTURES, resolveFndrCaptureJs } from './fndrMatrix.js?v=edd9093f54';
+import { MORG_CAPTURES, resolveMorgCaptureJs } from './morgMatrix.js?v=edd9093f54';
+import { PRS_CAPTURES, resolvePrsCaptureJs } from './prsMatrix.js?v=edd9093f54';
+import { PV5150_CAPTURES, resolvePv5150CaptureJs } from './pv5150Matrix.js?v=edd9093f54';
+import { EV5153_CAPTURES, resolveEv5153CaptureJs } from './ev5153Matrix.js?v=edd9093f54';
+import { TR_CRS_CAPTURES, resolveTrCrsCaptureJs } from './trCrsMatrix.js?v=edd9093f54';
+import { TR_SXS_CAPTURES, resolveTrSxsCaptureJs } from './trSxsMatrix.js?v=edd9093f54';
+import { TR_OD50_CAPTURES, resolveTrOd50CaptureJs } from './trOd50Matrix.js?v=edd9093f54';
+import { TR_TCL_CAPTURES, resolveTrTclCaptureJs } from './trTclMatrix.js?v=edd9093f54';
+import { MESA_CAPTURES, resolveMesaCaptureJs } from './mesaMatrix.js?v=edd9093f54';
+import { ORNG_CAPTURES, resolveOrngCaptureJs } from './orngMatrix.js?v=edd9093f54';
 
 const DEFAULT_PARAMS = {
   inputGainDb: 0.0,
@@ -427,78 +427,78 @@ let workletScriptPromise = null;
 const preloadedSprites = [];
 
 const PRELOAD_SPRITE_URLS = [
-  'assets/amps/diezel_vh4.webp',
-  'assets/amps/evh_5150iii_stealth.webp',
-  'assets/amps/fender_deluxe.webp',
-  'assets/amps/fender_supersonic.webp',
-  'assets/amps/marshall_jcm800.webp',
-  'assets/amps/marshall_jmp.webp',
-  'assets/amps/matchless_ac30.webp',
-  'assets/amps/mesa_rectifier_revc.webp',
-  'assets/amps/morgan_ac20.webp',
-  'assets/amps/orange_or100.webp',
-  'assets/amps/peavey_5150.webp',
-  'assets/amps/prs_mt15.webp',
-  'assets/amps/soldano_slo100.webp',
-  'assets/amps/tworock_classic.webp',
-  'assets/amps/tworock_sss.webp',
-  'assets/amps/tworock_ts1.webp',
-  'assets/amps/tworock_trad_clean.webp',
-  'assets/amp_heads/mesa_rectifier_revc_head.webp',
-  'assets/amp_heads/orange_or100_head.webp',
-  'assets/amp_heads/tworock_classic_head.webp',
-  'assets/amp_heads/tworock_sss_head.webp',
-  'assets/amp_heads/tworock_ts1_head.webp',
-  'assets/amp_heads/tworock_trad_clean_head.webp',
-  'assets/cabs/cab_boutique_weave.webp',
-  'assets/cabs/cab_fender_silver.webp',
-  'assets/cabs/cab_highgain_4x12.webp',
-  'assets/cabs/cab_marshall_4x12.webp',
-  'assets/cabs/cab_orange_ppc412.webp',
-  'assets/hw/cable_plug_left.webp',
-  'assets/hw/cable_plug_right.webp',
-  'assets/hw/fader_cap.webp',
-  'assets/hw/footswitch_3pdt.webp',
-  'assets/hw/jack_socket.webp',
-  'assets/hw/jewel_amber.webp',
-  'assets/hw/jewel_blue.webp',
-  'assets/hw/jewel_red.webp',
-  'assets/hw/led_amber_off.webp',
-  'assets/hw/led_amber_on.webp',
-  'assets/hw/led_green_off.webp',
-  'assets/hw/led_green_on.webp',
-  'assets/hw/led_red_off.webp',
-  'assets/hw/led_red_on.webp',
-  'assets/hw/mics/mic_dyn_57.webp',
-  'assets/hw/mics/mic_rib_160.webp',
-  'assets/hw/rocker_amber_off.webp',
-  'assets/hw/rocker_amber_on.webp',
-  'assets/hw/rocker_red_off.webp',
-  'assets/hw/rocker_red_on.webp',
-  'assets/hw/toggle_down.webp',
-  'assets/hw/toggle_up.webp',
-  'assets/hw/vh4_btn_amber.webp',
-  'assets/hw/vh4_btn_blue.webp',
-  'assets/hw/vh4_btn_green.webp',
-  'assets/hw/vh4_btn_off.webp',
-  'assets/hw/vh4_btn_red.webp',
-  'assets/knobs/chicken_black.webp',
-  'assets/knobs/chicken_cream.webp',
-  'assets/knobs/diezel_pointer.webp',
-  'assets/knobs/fender_black_radio.webp',
-  'assets/knobs/fender_skirted.webp',
-  'assets/knobs/fender_ss22_ivory.webp',
-  'assets/knobs/ivory_radio.webp',
-  'assets/knobs/knurled_chrome.webp',
-  'assets/knobs/marshall_gold.webp',
-  'assets/knobs/matchless_cream.webp',
-  'assets/knobs/mesa_chrome_dome.webp',
-  'assets/knobs/orange_rv_black.webp',
-  'assets/knobs/soldano_fluted.webp',
-  'assets/knobs/tworock_silver.webp',
-  'assets/stages/eq_rack_scene.webp',
-  'assets/stages/fx_rack_bay_scene.webp',
-  'assets/stages/pedalboard_wired_scene.webp',
+  'assets/amps/diezel_vh4.webp?v=edd9093f54',
+  'assets/amps/evh_5150iii_stealth.webp?v=edd9093f54',
+  'assets/amps/fender_deluxe.webp?v=edd9093f54',
+  'assets/amps/fender_supersonic.webp?v=edd9093f54',
+  'assets/amps/marshall_jcm800.webp?v=edd9093f54',
+  'assets/amps/marshall_jmp.webp?v=edd9093f54',
+  'assets/amps/matchless_ac30.webp?v=edd9093f54',
+  'assets/amps/mesa_rectifier_revc.webp?v=edd9093f54',
+  'assets/amps/morgan_ac20.webp?v=edd9093f54',
+  'assets/amps/orange_or100.webp?v=edd9093f54',
+  'assets/amps/peavey_5150.webp?v=edd9093f54',
+  'assets/amps/prs_mt15.webp?v=edd9093f54',
+  'assets/amps/soldano_slo100.webp?v=edd9093f54',
+  'assets/amps/tworock_classic.webp?v=edd9093f54',
+  'assets/amps/tworock_sss.webp?v=edd9093f54',
+  'assets/amps/tworock_ts1.webp?v=edd9093f54',
+  'assets/amps/tworock_trad_clean.webp?v=edd9093f54',
+  'assets/amp_heads/mesa_rectifier_revc_head.webp?v=edd9093f54',
+  'assets/amp_heads/orange_or100_head.webp?v=edd9093f54',
+  'assets/amp_heads/tworock_classic_head.webp?v=edd9093f54',
+  'assets/amp_heads/tworock_sss_head.webp?v=edd9093f54',
+  'assets/amp_heads/tworock_ts1_head.webp?v=edd9093f54',
+  'assets/amp_heads/tworock_trad_clean_head.webp?v=edd9093f54',
+  'assets/cabs/cab_boutique_weave.webp?v=edd9093f54',
+  'assets/cabs/cab_fender_silver.webp?v=edd9093f54',
+  'assets/cabs/cab_highgain_4x12.webp?v=edd9093f54',
+  'assets/cabs/cab_marshall_4x12.webp?v=edd9093f54',
+  'assets/cabs/cab_orange_ppc412.webp?v=edd9093f54',
+  'assets/hw/cable_plug_left.webp?v=edd9093f54',
+  'assets/hw/cable_plug_right.webp?v=edd9093f54',
+  'assets/hw/fader_cap.webp?v=edd9093f54',
+  'assets/hw/footswitch_3pdt.webp?v=edd9093f54',
+  'assets/hw/jack_socket.webp?v=edd9093f54',
+  'assets/hw/jewel_amber.webp?v=edd9093f54',
+  'assets/hw/jewel_blue.webp?v=edd9093f54',
+  'assets/hw/jewel_red.webp?v=edd9093f54',
+  'assets/hw/led_amber_off.webp?v=edd9093f54',
+  'assets/hw/led_amber_on.webp?v=edd9093f54',
+  'assets/hw/led_green_off.webp?v=edd9093f54',
+  'assets/hw/led_green_on.webp?v=edd9093f54',
+  'assets/hw/led_red_off.webp?v=edd9093f54',
+  'assets/hw/led_red_on.webp?v=edd9093f54',
+  'assets/hw/mics/mic_dyn_57.webp?v=edd9093f54',
+  'assets/hw/mics/mic_rib_160.webp?v=edd9093f54',
+  'assets/hw/rocker_amber_off.webp?v=edd9093f54',
+  'assets/hw/rocker_amber_on.webp?v=edd9093f54',
+  'assets/hw/rocker_red_off.webp?v=edd9093f54',
+  'assets/hw/rocker_red_on.webp?v=edd9093f54',
+  'assets/hw/toggle_down.webp?v=edd9093f54',
+  'assets/hw/toggle_up.webp?v=edd9093f54',
+  'assets/hw/vh4_btn_amber.webp?v=edd9093f54',
+  'assets/hw/vh4_btn_blue.webp?v=edd9093f54',
+  'assets/hw/vh4_btn_green.webp?v=edd9093f54',
+  'assets/hw/vh4_btn_off.webp?v=edd9093f54',
+  'assets/hw/vh4_btn_red.webp?v=edd9093f54',
+  'assets/knobs/chicken_black.webp?v=edd9093f54',
+  'assets/knobs/chicken_cream.webp?v=edd9093f54',
+  'assets/knobs/diezel_pointer.webp?v=edd9093f54',
+  'assets/knobs/fender_black_radio.webp?v=edd9093f54',
+  'assets/knobs/fender_skirted.webp?v=edd9093f54',
+  'assets/knobs/fender_ss22_ivory.webp?v=edd9093f54',
+  'assets/knobs/ivory_radio.webp?v=edd9093f54',
+  'assets/knobs/knurled_chrome.webp?v=edd9093f54',
+  'assets/knobs/marshall_gold.webp?v=edd9093f54',
+  'assets/knobs/matchless_cream.webp?v=edd9093f54',
+  'assets/knobs/mesa_chrome_dome.webp?v=edd9093f54',
+  'assets/knobs/orange_rv_black.webp?v=edd9093f54',
+  'assets/knobs/soldano_fluted.webp?v=edd9093f54',
+  'assets/knobs/tworock_silver.webp?v=edd9093f54',
+  'assets/stages/eq_rack_scene.webp?v=edd9093f54',
+  'assets/stages/fx_rack_bay_scene.webp?v=edd9093f54',
+  'assets/stages/pedalboard_wired_scene.webp?v=edd9093f54',
 ];
 
 let audioCtx = null;
@@ -645,7 +645,7 @@ async function fetchBinaryCached(fetchUrl) {
   if (fetchedBytesCache.has(fetchUrl)) {
     return fetchedBytesCache.get(fetchUrl);
   }
-  const res = await fetch(fetchUrl);
+  const res = await fetch(fetchUrl + (fetchUrl.includes('?') ? '&' : '?') + 'v=edd9093f54');
   if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${fetchUrl}`);
   const bytes = new Uint8Array(await res.arrayBuffer());
   fetchedBytesCache.set(fetchUrl, bytes);
@@ -654,7 +654,7 @@ async function fetchBinaryCached(fetchUrl) {
 
 function getWasmBinaryPromise() {
   if (!wasmBinaryPromise) {
-    wasmBinaryPromise = fetch('wasm/valveforge_dsp.wasm').then(async (res) => {
+    wasmBinaryPromise = fetch('wasm/valveforge_dsp.wasm?v=edd9093f54').then(async (res) => {
       if (!res.ok) throw new Error(`Failed to fetch wasm/valveforge_dsp.wasm (${res.status})`);
       return res.arrayBuffer();
     });
@@ -664,7 +664,7 @@ function getWasmBinaryPromise() {
 
 function getWorkletScriptPromise() {
   if (!workletScriptPromise) {
-    workletScriptPromise = fetch('wasm/valveforge-worklet.js').then(async (res) => {
+    workletScriptPromise = fetch('wasm/valveforge-worklet.js?v=edd9093f54').then(async (res) => {
       if (!res.ok) throw new Error(`Failed to fetch wasm/valveforge-worklet.js (${res.status})`);
       return res.text();
     });
@@ -858,8 +858,8 @@ function applyMirrorPreset(presetId) {
 async function initCatalogIfNeeded() {
   if (state.initialized) return;
   const [manifestRes, presetsRes] = await Promise.all([
-    fetch('dsp-assets/models/manifest.json'),
-    fetch('dsp-assets/presets/factory_presets.json'),
+    fetch('dsp-assets/models/manifest.json?v=edd9093f54'),
+    fetch('dsp-assets/presets/factory_presets.json?v=edd9093f54'),
   ]);
   const manifest = manifestRes.ok ? await manifestRes.json() : { models: [], irs: [] };
   const presetsJson = presetsRes.ok ? await presetsRes.json() : { presets: [] };
