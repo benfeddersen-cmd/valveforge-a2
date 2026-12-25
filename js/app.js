@@ -9,15 +9,15 @@ import {
   rpc,
   setLatestTelemetry,
   subscribeTelemetry,
-} from './bridge.js?v=15ad95f552';
-import { KnobRegistry, VerticalLedMeter } from './controls.js?v=15ad95f552';
-import { buildAmpView } from './views/ampView.js?v=15ad95f552';
-import { buildPedalsView } from './views/pedalsView.js?v=15ad95f552';
-import { buildCabsView } from './views/cabsView.js?v=15ad95f552';
-import { buildEqView } from './views/eqView.js?v=15ad95f552';
-import { buildFxView } from './views/fxView.js?v=15ad95f552';
-import { setupVaultModal } from './views/vaultModal.js?v=15ad95f552';
-import { AMP_TO_DEFAULT_YORK_CAB, findYorkCab } from './cabCatalog.js?v=15ad95f552';
+} from './bridge.js?v=f13a7b4786';
+import { KnobRegistry, VerticalLedMeter } from './controls.js?v=f13a7b4786';
+import { buildAmpView } from './views/ampView.js?v=f13a7b4786';
+import { buildPedalsView } from './views/pedalsView.js?v=f13a7b4786';
+import { buildCabsView } from './views/cabsView.js?v=f13a7b4786';
+import { buildEqView } from './views/eqView.js?v=f13a7b4786';
+import { buildFxView } from './views/fxView.js?v=f13a7b4786';
+import { setupVaultModal } from './views/vaultModal.js?v=f13a7b4786';
+import { AMP_TO_DEFAULT_YORK_CAB, findYorkCab } from './cabCatalog.js?v=f13a7b4786';
 
 const RES_PRESETS = {
   auto: null,

@@ -580,7 +580,8 @@
 }
 
 .amp-hud-pill:first-child {
-  flex: 0 1 auto;
+  flex: 0 1 calc(245px * var(--amp-scale));
+  min-width: calc(180px * var(--amp-scale));
 }
 
 .amp-hud-pill:last-child {
@@ -589,7 +590,10 @@
 
 .amp-hud-variant-pill {
   flex: 0 1 auto;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: calc(4px * var(--amp-scale));
+  row-gap: calc(2px * var(--amp-scale));
   padding: calc(3px * var(--amp-scale)) calc(8px * var(--amp-scale));
   border-color: rgba(223, 142, 75, 0.28);
   background: rgba(12, 10, 9, 0.72);

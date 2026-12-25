@@ -3,8 +3,8 @@
 // 9 authentic fluted black knobs on 0..11 scale (active Preamp/Master pair highlighted),
 // OD808 illuminated green boost button, ON/STANDBY A2 Full/Lite switch, POWER toggle, and blue pilot jewel.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=15ad95f552';
-import { placeAmpCable } from './ampCableRenderer.js?v=15ad95f552';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=f13a7b4786';
+import { placeAmpCable } from './ampCableRenderer.js?v=f13a7b4786';
 
 export const SLO_PLATE = {
   left: 21.3,
@@ -14,8 +14,8 @@ export const SLO_PLATE = {
 };
 
 const BTN_SPRITES = {
-  off: 'assets/hw/vh4_btn_off.webp?v=15ad95f552',
-  green: 'assets/hw/vh4_btn_green.webp?v=15ad95f552',
+  off: 'assets/hw/vh4_btn_off.webp?v=f13a7b4786',
+  green: 'assets/hw/vh4_btn_green.webp?v=f13a7b4786',
 };
 
 export function sloPlateToStage(uPct, vPct) {
@@ -50,7 +50,7 @@ export function renderSloFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
     <div class="amp-jack-socket active" style="left:${jackPt.leftPct.toFixed(2)}%;top:${jackPt.topPct.toFixed(2)}%;">
-      <img src="assets/hw/jack_socket.webp?v=15ad95f552" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=f13a7b4786" alt="" draggable="false" />
     </div>
   `;
   placeAmpCable(cableEl, { skin: 'soldano_slo100', leftPct: jackPt.leftPct, topPct: jackPt.topPct, side: 'left' });
@@ -63,7 +63,7 @@ export function renderSloFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
   chBtn.className = 'hw-sprite-switch toggle slo-toggle-btn';
   chBtn.setAttribute('aria-label', 'Soldano Channel (Overdrive / Normal)');
   const chImg = document.createElement('img');
-  chImg.src = 'assets/hw/toggle_up.webp?v=15ad95f552';
+  chImg.src = 'assets/hw/toggle_up.webp?v=f13a7b4786';
   chImg.alt = 'Channel';
   chImg.draggable = false;
   chBtn.appendChild(chImg);
@@ -87,7 +87,7 @@ export function renderSloFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
     btn.className = 'hw-sprite-switch toggle slo-mini-toggle-btn';
     btn.setAttribute('aria-label', `${onLabel} / ${offLabel}`);
     const img = document.createElement('img');
-    img.src = 'assets/hw/toggle_up.webp?v=15ad95f552';
+    img.src = 'assets/hw/toggle_up.webp?v=f13a7b4786';
     img.alt = onLabel;
     img.draggable = false;
     btn.appendChild(img);
@@ -123,7 +123,7 @@ export function renderSloFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/soldano_silver_cap.webp?v=15ad95f552',
+      sprite: 'assets/knobs/soldano_silver_cap.webp?v=f13a7b4786',
       sizePx: 23,
       showTicks: false,
       hideLabel: true,
@@ -171,11 +171,11 @@ export function renderSloFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
 
   // Decorative chrome POWER toggle (locked ON)
   const pwrHost = placeAt(plateOverlay, 93.6, 54.0, 'slo-abs-control slo-toggle-host');
-  pwrHost.innerHTML = `<span class="hw-sprite-switch toggle slo-power-static" title="Mains Power: ON"><img src="assets/hw/toggle_up.webp?v=15ad95f552" alt="Power ON" draggable="false" /></span>`;
+  pwrHost.innerHTML = `<span class="hw-sprite-switch toggle slo-power-static" title="Mains Power: ON"><img src="assets/hw/toggle_up.webp?v=f13a7b4786" alt="Power ON" draggable="false" /></span>`;
 
   // Sapphire blue pilot jewel
   const jewelHost = placeAt(plateOverlay, 97.2, 54.0, 'slo-abs-control slo-jewel-host');
-  jewelHost.innerHTML = `<img class="pilot-jewel-sprite jewel-blue" src="assets/hw/jewel_blue.webp?v=15ad95f552" alt="Power" draggable="false" />`;
+  jewelHost.innerHTML = `<img class="pilot-jewel-sprite jewel-blue" src="assets/hw/jewel_blue.webp?v=f13a7b4786" alt="Power" draggable="false" />`;
 
   // Optional dual-chain mini PAN knob
   if (isDual) {
@@ -183,7 +183,7 @@ export function renderSloFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/soldano_silver_cap.webp?v=15ad95f552',
+      sprite: 'assets/knobs/soldano_silver_cap.webp?v=f13a7b4786',
       sizePx: 16,
       showTicks: false,
       hideLabel: true,
@@ -201,15 +201,15 @@ export function renderSloFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
     const isCrunch = (ctx.state.params.sloCrunch ?? 1) >= 0.5;
     const isBoost = ch === 1 && (ctx.state.params.sloBoost ?? 0) >= 0.5;
 
-    chImg.src = ch === 1 ? 'assets/hw/toggle_up.webp?v=15ad95f552' : 'assets/hw/toggle_down.webp?v=15ad95f552';
+    chImg.src = ch === 1 ? 'assets/hw/toggle_up.webp?v=f13a7b4786' : 'assets/hw/toggle_down.webp?v=f13a7b4786';
     chBtn.setAttribute('aria-pressed', ch === 1 ? 'true' : 'false');
     chBtn.title = ch === 1 ? 'Channel: OVERDRIVE (Up)' : 'Channel: NORMAL (Down)';
 
-    brightToggle.img.src = isBright ? 'assets/hw/toggle_up.webp?v=15ad95f552' : 'assets/hw/toggle_down.webp?v=15ad95f552';
+    brightToggle.img.src = isBright ? 'assets/hw/toggle_up.webp?v=f13a7b4786' : 'assets/hw/toggle_down.webp?v=f13a7b4786';
     brightToggle.btn.setAttribute('aria-pressed', isBright ? 'true' : 'false');
     brightToggle.btn.title = isBright ? 'Bright Switch: ON (Up)' : 'Bright Switch: OFF (Down)';
 
-    crunchToggle.img.src = isCrunch ? 'assets/hw/toggle_up.webp?v=15ad95f552' : 'assets/hw/toggle_down.webp?v=15ad95f552';
+    crunchToggle.img.src = isCrunch ? 'assets/hw/toggle_up.webp?v=f13a7b4786' : 'assets/hw/toggle_down.webp?v=f13a7b4786';
     crunchToggle.btn.setAttribute('aria-pressed', isCrunch ? 'true' : 'false');
     crunchToggle.btn.title = isCrunch ? 'Normal Mode: CRUNCH (Up)' : 'Normal Mode: CLEAN (Down)';
 

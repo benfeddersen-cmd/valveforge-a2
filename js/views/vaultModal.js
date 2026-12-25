@@ -1,5 +1,5 @@
 // CAPTURE VAULT & TONE3000 CLOUD MODAL
-import { isJuceWebView, rpc } from '../bridge.js?v=15ad95f552';
+import { isJuceWebView, rpc } from '../bridge.js?v=f13a7b4786';
 
 export function setupVaultModal(ctx) {
   const modal = document.getElementById('vault-modal');
