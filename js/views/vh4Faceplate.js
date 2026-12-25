@@ -2,9 +2,9 @@
 // 4 staggered diagonal 5-knob preamp columns (CH 1-4) + 3-knob power amp column (Master/Presence/Deep)
 // + illuminated CH 1-4 / Mute / 3-profile Tool (AJ) push-buttons + CH 1/2 Bright toggles + High/Low dual jacks.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=f13a7b4786';
-import { placeAmpCable } from './ampCableRenderer.js?v=f13a7b4786';
-import { VH4_TOOL_PROFILES, VH4_TOOL_LABELS, VH4_TOOL_COLORS } from '../vh4Matrix.js?v=f13a7b4786';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=c9787f8016';
+import { placeAmpCable } from './ampCableRenderer.js?v=c9787f8016';
+import { VH4_TOOL_PROFILES, VH4_TOOL_LABELS, VH4_TOOL_COLORS } from '../vh4Matrix.js?v=c9787f8016';
 
 export const VH4_PLATE = {
   left: 17.85,
@@ -31,10 +31,10 @@ const MASTER_KNOBS = [
 ];
 
 const BTN_SPRITES = {
-  off:   'assets/hw/vh4_btn_off.webp?v=f13a7b4786',
-  red:   'assets/hw/vh4_btn_red.webp?v=f13a7b4786',
-  green: 'assets/hw/vh4_btn_green.webp?v=f13a7b4786',
-  blue:  'assets/hw/vh4_btn_blue.webp?v=f13a7b4786',
+  off:   'assets/hw/vh4_btn_off.webp?v=c9787f8016',
+  red:   'assets/hw/vh4_btn_red.webp?v=c9787f8016',
+  green: 'assets/hw/vh4_btn_green.webp?v=c9787f8016',
+  blue:  'assets/hw/vh4_btn_blue.webp?v=c9787f8016',
 };
 
 export function plateToStage(uPct, vPct) {
@@ -88,12 +88,12 @@ export function renderVh4Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
     <button type="button" class="amp-jack-socket vh4-jack-btn" data-jack="high" id="btn-vh4-jack-high"
       style="left:${VH4_HIGH_JACK.leftPct.toFixed(2)}%;top:${VH4_HIGH_JACK.topPct.toFixed(2)}%;pointer-events:auto;"
       title="High Input (0 dB Full Sensitivity)" aria-label="High Input Jack">
-      <img src="assets/hw/jack_socket.webp?v=f13a7b4786" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=c9787f8016" alt="" draggable="false" />
     </button>
     <button type="button" class="amp-jack-socket vh4-jack-btn" data-jack="low" id="btn-vh4-jack-low"
       style="left:${VH4_LOW_JACK.leftPct.toFixed(2)}%;top:${VH4_LOW_JACK.topPct.toFixed(2)}%;pointer-events:auto;"
       title="Low Input (-6 dB Pad for High-Output Pickups)" aria-label="Low Input Jack">
-      <img src="assets/hw/jack_socket.webp?v=f13a7b4786" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=c9787f8016" alt="" draggable="false" />
     </button>
   `;
   jacksLayer.querySelector('#btn-vh4-jack-high').addEventListener('click', () => {
@@ -207,7 +207,7 @@ export function renderVh4Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
       k.createSpriteKnob(host, {
         id: pid,
         label: `CH ${c + 1} ${rk.label}`,
-        sprite: 'assets/knobs/diezel_pointer.webp?v=f13a7b4786',
+        sprite: 'assets/knobs/diezel_pointer.webp?v=c9787f8016',
         sizePx: 21,
         showTicks: false,
         hideLabel: true,
@@ -226,7 +226,7 @@ export function renderVh4Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
     k.createSpriteKnob(host, {
       id: mk.id,
       label: mk.label,
-      sprite: 'assets/knobs/diezel_pointer.webp?v=f13a7b4786',
+      sprite: 'assets/knobs/diezel_pointer.webp?v=c9787f8016',
       sizePx: 21,
       showTicks: false,
       hideLabel: true,
@@ -273,7 +273,7 @@ export function renderVh4Faceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/diezel_pointer.webp?v=f13a7b4786',
+      sprite: 'assets/knobs/diezel_pointer.webp?v=c9787f8016',
       sizePx: 16,
       showTicks: false,
       hideLabel: true,

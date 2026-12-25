@@ -2,8 +2,8 @@
 // Left-side 1/4" input jack + Switchcraft cable, 15 channel knobs (CH I/II/III: Gain/Low/Mid/High/Volume),
 // 3 SELECT buttons + Green/Blue/Red LEDs, 3 independent PRESENCE knobs, and clickable red A2 Full/Lite jewel.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=f13a7b4786';
-import { placeAmpCable } from './ampCableRenderer.js?v=f13a7b4786';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=c9787f8016';
+import { placeAmpCable } from './ampCableRenderer.js?v=c9787f8016';
 
 export const EVH_PLATE = {
   left: 19.3,
@@ -13,10 +13,10 @@ export const EVH_PLATE = {
 };
 
 const BTN_SPRITES = {
-  off: 'assets/hw/vh4_btn_off.webp?v=f13a7b4786',
-  green: 'assets/hw/vh4_btn_green.webp?v=f13a7b4786',
-  blue: 'assets/hw/vh4_btn_blue.webp?v=f13a7b4786',
-  red: 'assets/hw/vh4_btn_red.webp?v=f13a7b4786',
+  off: 'assets/hw/vh4_btn_off.webp?v=c9787f8016',
+  green: 'assets/hw/vh4_btn_green.webp?v=c9787f8016',
+  blue: 'assets/hw/vh4_btn_blue.webp?v=c9787f8016',
+  red: 'assets/hw/vh4_btn_red.webp?v=c9787f8016',
 };
 
 export function evhPlateToStage(uPct, vPct) {
@@ -51,7 +51,7 @@ export function renderEvhFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
     <div class="amp-jack-socket active" style="left:${jackPt.leftPct.toFixed(2)}%;top:${jackPt.topPct.toFixed(2)}%;">
-      <img src="assets/hw/jack_socket.webp?v=f13a7b4786" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=c9787f8016" alt="" draggable="false" />
     </div>
   `;
   placeAmpCable(cableEl, { skin: 'evh_5150iii_stealth', leftPct: jackPt.leftPct, topPct: jackPt.topPct, side: 'left' });
@@ -102,7 +102,7 @@ export function renderEvhFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
       k.createSpriteKnob(host, {
         id: kd.id,
         label: kd.label,
-        sprite: 'assets/knobs/pv_evh_chicken.webp?v=f13a7b4786',
+        sprite: 'assets/knobs/pv_evh_chicken.webp?v=c9787f8016',
         sizePx: 24,
         showTicks: false,
         hideLabel: true,
@@ -155,7 +155,7 @@ export function renderEvhFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
     k.createSpriteKnob(host, {
       id: pd.id,
       label: pd.label,
-      sprite: 'assets/knobs/pv_evh_chicken.webp?v=f13a7b4786',
+      sprite: 'assets/knobs/pv_evh_chicken.webp?v=c9787f8016',
       sizePx: 24,
       showTicks: false,
       hideLabel: true,
@@ -175,7 +175,7 @@ export function renderEvhFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
   jewelBtn.id = 'btn-evh-jewel-a2';
   jewelBtn.className = 'evh-jewel-btn';
   jewelBtn.setAttribute('aria-label', 'Toggle A2 Full / Lite');
-  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-red" src="assets/hw/jewel_red.webp?v=f13a7b4786" alt="A2 Power" draggable="false" />`;
+  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-red" src="assets/hw/jewel_red.webp?v=c9787f8016" alt="A2 Power" draggable="false" />`;
   jewelHost.appendChild(jewelBtn);
   jewelBtn.addEventListener('click', () => {
     const key = `${prefix}A2Full`;
@@ -189,7 +189,7 @@ export function renderEvhFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx, 
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/pv_evh_chicken.webp?v=f13a7b4786',
+      sprite: 'assets/knobs/pv_evh_chicken.webp?v=c9787f8016',
       sizePx: 13,
       showTicks: false,
       hideLabel: true,

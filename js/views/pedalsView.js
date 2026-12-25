@@ -4,7 +4,7 @@
 export function buildPedalsView(root, ctx) {
   root.innerHTML = `
     <div class="pedalboard-stage" id="pedalboard-stage-canvas">
-      <img class="pedalboard-bg-img" src="assets/stages/pedalboard_wired_scene.webp?v=f13a7b4786" alt="Studio Wired Pedalboard" draggable="false" />
+      <img class="pedalboard-bg-img" src="assets/stages/pedalboard_wired_scene.webp?v=c9787f8016" alt="Studio Wired Pedalboard" draggable="false" />
 
       <!-- Calm Floating Top Selector Bar for Neural Stomp A2 Slot -->
       <div class="pedalboard-topbar">
@@ -27,7 +27,7 @@ export function buildPedalsView(root, ctx) {
       <div class="pedal-hole-abs" style="left:24.97%;top:48.30%;"><div id="ctrl-compAttackMs"></div></div>
       <div class="pedal-hole-abs" style="left:24.97%;top:58.30%;">
         <button id="led-compEnabled" class="pedal-led-btn" type="button" aria-label="Toggle Opto Compressor LED">
-          <img src="assets/hw/led_green_off.webp?v=f13a7b4786" alt="" draggable="false" />
+          <img src="assets/hw/led_green_off.webp?v=c9787f8016" alt="" draggable="false" />
         </button>
       </div>
       <div class="pedal-hole-abs" style="left:24.97%;top:65.50%;">
@@ -49,7 +49,7 @@ export function buildPedalsView(root, ctx) {
       <div class="pedal-hole-abs" style="left:55.49%;top:48.13%;"><div id="ctrl-pedalNamLevelDb"></div></div>
       <div class="pedal-hole-abs" style="left:49.95%;top:60.86%;">
         <button id="led-pedalNamEnabled" class="pedal-led-btn" type="button" aria-label="Toggle Neural Stomp LED">
-          <img src="assets/hw/led_red_off.webp?v=f13a7b4786" alt="" draggable="false" />
+          <img src="assets/hw/led_red_off.webp?v=c9787f8016" alt="" draggable="false" />
         </button>
       </div>
       <div class="pedal-hole-abs" style="left:50.00%;top:67.45%;">
@@ -62,7 +62,7 @@ export function buildPedalsView(root, ctx) {
       <div class="pedal-hole-abs" style="left:80.08%;top:37.62%;"><div id="ctrl-odLevel"></div></div>
       <div class="pedal-hole-abs" style="left:74.90%;top:58.35%;">
         <button id="led-odEnabled" class="pedal-led-btn" type="button" aria-label="Toggle Drive 808 LED">
-          <img src="assets/hw/led_red_off.webp?v=f13a7b4786" alt="" draggable="false" />
+          <img src="assets/hw/led_red_off.webp?v=c9787f8016" alt="" draggable="false" />
         </button>
       </div>
       <div class="pedal-hole-abs" style="left:75.00%;top:65.51%;">
@@ -99,18 +99,18 @@ export function buildPedalsView(root, ctx) {
   const knobSz = 'calc(36px * var(--amp-scale))';
   const odSz = 'calc(38px * var(--amp-scale))';
 
-  k.createSpriteKnob(root.querySelector('#ctrl-compSustain'),  { id: 'compSustain',  label: 'SUSTAIN', sprite: 'assets/knobs/knurled_chrome.webp?v=f13a7b4786', cssSize: knobSz, hideLabel: true, showTicks: false, min: 0,   max: 1,  defaultVal: 0.45, step: 0.01, decimals: 2, onUserAdjust: () => ensureEngaged('compEnabled') });
-  k.createSpriteKnob(root.querySelector('#ctrl-compBlend'),    { id: 'compBlend',    label: 'BLEND',   sprite: 'assets/knobs/knurled_chrome.webp?v=f13a7b4786', cssSize: knobSz, hideLabel: true, showTicks: false, min: 0,   max: 1,  defaultVal: 0.75, step: 0.01, decimals: 2, onUserAdjust: () => ensureEngaged('compEnabled') });
-  k.createSpriteKnob(root.querySelector('#ctrl-compLevelDb'),  { id: 'compLevelDb',  label: 'LEVEL',   sprite: 'assets/knobs/knurled_chrome.webp?v=f13a7b4786', cssSize: knobSz, hideLabel: true, showTicks: false, min: -12, max: 12, defaultVal: 0,    step: 0.1,  unit: 'dB', onUserAdjust: () => ensureEngaged('compEnabled') });
-  k.createSpriteKnob(root.querySelector('#ctrl-compAttackMs'), { id: 'compAttackMs', label: 'ATTACK',  sprite: 'assets/knobs/knurled_chrome.webp?v=f13a7b4786', cssSize: knobSz, hideLabel: true, showTicks: false, min: 1,   max: 50, defaultVal: 10,   step: 0.5,  unit: 'ms', onUserAdjust: () => ensureEngaged('compEnabled') });
+  k.createSpriteKnob(root.querySelector('#ctrl-compSustain'),  { id: 'compSustain',  label: 'SUSTAIN', sprite: 'assets/knobs/knurled_chrome.webp?v=c9787f8016', cssSize: knobSz, hideLabel: true, showTicks: false, min: 0,   max: 1,  defaultVal: 0.45, step: 0.01, decimals: 2, onUserAdjust: () => ensureEngaged('compEnabled') });
+  k.createSpriteKnob(root.querySelector('#ctrl-compBlend'),    { id: 'compBlend',    label: 'BLEND',   sprite: 'assets/knobs/knurled_chrome.webp?v=c9787f8016', cssSize: knobSz, hideLabel: true, showTicks: false, min: 0,   max: 1,  defaultVal: 0.75, step: 0.01, decimals: 2, onUserAdjust: () => ensureEngaged('compEnabled') });
+  k.createSpriteKnob(root.querySelector('#ctrl-compLevelDb'),  { id: 'compLevelDb',  label: 'LEVEL',   sprite: 'assets/knobs/knurled_chrome.webp?v=c9787f8016', cssSize: knobSz, hideLabel: true, showTicks: false, min: -12, max: 12, defaultVal: 0,    step: 0.1,  unit: 'dB', onUserAdjust: () => ensureEngaged('compEnabled') });
+  k.createSpriteKnob(root.querySelector('#ctrl-compAttackMs'), { id: 'compAttackMs', label: 'ATTACK',  sprite: 'assets/knobs/knurled_chrome.webp?v=c9787f8016', cssSize: knobSz, hideLabel: true, showTicks: false, min: 1,   max: 50, defaultVal: 10,   step: 0.5,  unit: 'ms', onUserAdjust: () => ensureEngaged('compEnabled') });
 
-  k.createSpriteKnob(root.querySelector('#ctrl-pedalNamDriveDb'), { id: 'pedalNamDriveDb', label: 'DRIVE', sprite: 'assets/knobs/soldano_fluted.webp?v=f13a7b4786', cssSize: knobSz, hideLabel: true, showTicks: false, min: -18, max: 18, defaultVal: 0, step: 0.1, unit: 'dB', onUserAdjust: () => ensureEngaged('pedalNamEnabled') });
+  k.createSpriteKnob(root.querySelector('#ctrl-pedalNamDriveDb'), { id: 'pedalNamDriveDb', label: 'DRIVE', sprite: 'assets/knobs/soldano_fluted.webp?v=c9787f8016', cssSize: knobSz, hideLabel: true, showTicks: false, min: -18, max: 18, defaultVal: 0, step: 0.1, unit: 'dB', onUserAdjust: () => ensureEngaged('pedalNamEnabled') });
   k.createHardwareSwitch(root.querySelector('#ctrl-pedalNamA2Full'), { id: 'pedalNamA2Full', label: 'A2', onText: 'FULL', offText: 'LITE', variant: 'toggle', defaultVal: 1, hideCaption: true });
-  k.createSpriteKnob(root.querySelector('#ctrl-pedalNamLevelDb'), { id: 'pedalNamLevelDb', label: 'LEVEL', sprite: 'assets/knobs/soldano_fluted.webp?v=f13a7b4786', cssSize: knobSz, hideLabel: true, showTicks: false, min: -18, max: 18, defaultVal: 0, step: 0.1, unit: 'dB', onUserAdjust: () => ensureEngaged('pedalNamEnabled') });
+  k.createSpriteKnob(root.querySelector('#ctrl-pedalNamLevelDb'), { id: 'pedalNamLevelDb', label: 'LEVEL', sprite: 'assets/knobs/soldano_fluted.webp?v=c9787f8016', cssSize: knobSz, hideLabel: true, showTicks: false, min: -18, max: 18, defaultVal: 0, step: 0.1, unit: 'dB', onUserAdjust: () => ensureEngaged('pedalNamEnabled') });
 
-  k.createSpriteKnob(root.querySelector('#ctrl-odDrive'), { id: 'odDrive', label: 'DRIVE', sprite: 'assets/knobs/chicken_black.webp?v=f13a7b4786', cssSize: odSz, hideLabel: true, showTicks: false, min: 0, max: 10, defaultVal: 2.8, step: 0.1, onUserAdjust: () => ensureEngaged('odEnabled') });
-  k.createSpriteKnob(root.querySelector('#ctrl-odTone'),  { id: 'odTone',  label: 'TONE',  sprite: 'assets/knobs/chicken_black.webp?v=f13a7b4786', cssSize: odSz, hideLabel: true, showTicks: false, min: 0, max: 10, defaultVal: 6.0, step: 0.1, onUserAdjust: () => ensureEngaged('odEnabled') });
-  k.createSpriteKnob(root.querySelector('#ctrl-odLevel'), { id: 'odLevel', label: 'LEVEL', sprite: 'assets/knobs/chicken_black.webp?v=f13a7b4786', cssSize: odSz, hideLabel: true, showTicks: false, min: 0, max: 10, defaultVal: 5.8, step: 0.1, onUserAdjust: () => ensureEngaged('odEnabled') });
+  k.createSpriteKnob(root.querySelector('#ctrl-odDrive'), { id: 'odDrive', label: 'DRIVE', sprite: 'assets/knobs/chicken_black.webp?v=c9787f8016', cssSize: odSz, hideLabel: true, showTicks: false, min: 0, max: 10, defaultVal: 2.8, step: 0.1, onUserAdjust: () => ensureEngaged('odEnabled') });
+  k.createSpriteKnob(root.querySelector('#ctrl-odTone'),  { id: 'odTone',  label: 'TONE',  sprite: 'assets/knobs/chicken_black.webp?v=c9787f8016', cssSize: odSz, hideLabel: true, showTicks: false, min: 0, max: 10, defaultVal: 6.0, step: 0.1, onUserAdjust: () => ensureEngaged('odEnabled') });
+  k.createSpriteKnob(root.querySelector('#ctrl-odLevel'), { id: 'odLevel', label: 'LEVEL', sprite: 'assets/knobs/chicken_black.webp?v=c9787f8016', cssSize: odSz, hideLabel: true, showTicks: false, min: 0, max: 10, defaultVal: 5.8, step: 0.1, onUserAdjust: () => ensureEngaged('odEnabled') });
 
   const oledGlass = root.querySelector('#btn-pedal-oled');
   const oledStateBadge = root.querySelector('#pedal-oled-state');
@@ -139,12 +139,12 @@ export function buildPedalsView(root, ctx) {
     k.registerCustom(paramId, update);
   };
 
-  wireFootswitch('compEnabled', '#foot-compEnabled', '#led-compEnabled', 'assets/hw/led_green_on.webp?v=f13a7b4786', 'assets/hw/led_green_off.webp?v=f13a7b4786');
-  wireFootswitch('pedalNamEnabled', '#foot-pedalNamEnabled', '#led-pedalNamEnabled', 'assets/hw/led_red_on.webp?v=f13a7b4786', 'assets/hw/led_red_off.webp?v=f13a7b4786', (on) => {
+  wireFootswitch('compEnabled', '#foot-compEnabled', '#led-compEnabled', 'assets/hw/led_green_on.webp?v=c9787f8016', 'assets/hw/led_green_off.webp?v=c9787f8016');
+  wireFootswitch('pedalNamEnabled', '#foot-pedalNamEnabled', '#led-pedalNamEnabled', 'assets/hw/led_red_on.webp?v=c9787f8016', 'assets/hw/led_red_off.webp?v=c9787f8016', (on) => {
     oledGlass.classList.toggle('bypassed', !on);
     oledStateBadge.textContent = on ? 'ACTIVE' : 'BYP';
   });
-  wireFootswitch('odEnabled', '#foot-odEnabled', '#led-odEnabled', 'assets/hw/led_red_on.webp?v=f13a7b4786', 'assets/hw/led_red_off.webp?v=f13a7b4786');
+  wireFootswitch('odEnabled', '#foot-odEnabled', '#led-odEnabled', 'assets/hw/led_red_on.webp?v=c9787f8016', 'assets/hw/led_red_off.webp?v=c9787f8016');
 
   root.querySelector('#btn-load-pedal-nam').addEventListener('click', () => ctx.openVault('pedal', 'local'));
   oledGlass.addEventListener('click', () => ctx.openVault('pedal', 'local'));
