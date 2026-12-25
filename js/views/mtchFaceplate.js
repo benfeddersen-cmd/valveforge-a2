@@ -4,9 +4,9 @@
 // 4-mode Boutique Pedal BOOST illuminated push-button (Amber/Red/Blue/Green),
 // Master Push-Pull Bypass micro-button, Sapphire Jewel, 30W/15W toggle, and ON/LITE A2 toggle.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=103e916841';
-import { placeAmpCable } from './ampCableRenderer.js?v=103e916841';
-import { MTCH_PEDAL_PROFILES, MTCH_PEDAL_LABELS, MTCH_PEDAL_COLORS } from '../mtchMatrix.js?v=103e916841';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=03e177f0c6';
+import { placeAmpCable } from './ampCableRenderer.js?v=03e177f0c6';
+import { MTCH_PEDAL_PROFILES, MTCH_PEDAL_LABELS, MTCH_PEDAL_COLORS } from '../mtchMatrix.js?v=03e177f0c6';
 
 export const MTCH_PLATE = {
   left: 19.63,
@@ -16,11 +16,11 @@ export const MTCH_PLATE = {
 };
 
 const BTN_SPRITES = {
-  off:   'assets/hw/vh4_btn_off.webp?v=103e916841',
-  amber: 'assets/hw/vh4_btn_amber.webp?v=103e916841',
-  red:   'assets/hw/vh4_btn_red.webp?v=103e916841',
-  blue:  'assets/hw/vh4_btn_blue.webp?v=103e916841',
-  green: 'assets/hw/vh4_btn_green.webp?v=103e916841',
+  off:   'assets/hw/vh4_btn_off.webp?v=03e177f0c6',
+  amber: 'assets/hw/vh4_btn_amber.webp?v=03e177f0c6',
+  red:   'assets/hw/vh4_btn_red.webp?v=03e177f0c6',
+  blue:  'assets/hw/vh4_btn_blue.webp?v=03e177f0c6',
+  green: 'assets/hw/vh4_btn_green.webp?v=03e177f0c6',
 };
 
 export function mtchPlateToStage(uPct, vPct) {
@@ -79,7 +79,7 @@ export function renderMtchFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
       <button type="button" class="amp-jack-socket mtch-jack-btn" id="${j.id}"
         style="left:${pt.leftPct.toFixed(2)}%;top:${pt.topPct.toFixed(2)}%;pointer-events:auto;"
         title="${j.title}" aria-label="${j.title}">
-        <img src="assets/hw/jack_socket.webp?v=103e916841" alt="" draggable="false" />
+        <img src="assets/hw/jack_socket.webp?v=03e177f0c6" alt="" draggable="false" />
       </button>
     `;
   }).join('');
@@ -123,7 +123,7 @@ export function renderMtchFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/matchless_cream.webp?v=103e916841',
+      sprite: 'assets/knobs/matchless_cream.webp?v=03e177f0c6',
       sizePx: 41,
       showTicks: false,
       hideLabel: true,
@@ -198,7 +198,7 @@ export function renderMtchFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
 
   // Sapphire blue pilot jewel
   const jewelHost = placeAt(plateOverlay, 86.0, 55.0, 'mtch-abs-control mtch-jewel-host');
-  jewelHost.innerHTML = `<img class="pilot-jewel-sprite jewel-blue" src="assets/hw/jewel_blue.webp?v=103e916841" alt="Power" draggable="false" />`;
+  jewelHost.innerHTML = `<img class="pilot-jewel-sprite jewel-blue" src="assets/hw/jewel_blue.webp?v=03e177f0c6" alt="Power" draggable="false" />`;
 
   // 30W / 15W Half-Power chrome toggle (UP = 30W [mtchHalfPower=0], DOWN = 15W [mtchHalfPower=1])
   const pwrModeHost = placeAt(plateOverlay, 91.4, 55.0, 'mtch-abs-control mtch-toggle-host');
@@ -209,7 +209,7 @@ export function renderMtchFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
   pwrModeBtn.title = 'Power Mode: 30W Full (Up) / 15W Half Power (Down)';
   pwrModeBtn.setAttribute('aria-label', '30W / 15W Power Mode');
   const pwrModeImg = document.createElement('img');
-  pwrModeImg.src = 'assets/hw/toggle_up.webp?v=103e916841';
+  pwrModeImg.src = 'assets/hw/toggle_up.webp?v=03e177f0c6';
   pwrModeImg.alt = '30W/15W';
   pwrModeImg.draggable = false;
   pwrModeBtn.appendChild(pwrModeImg);
@@ -217,7 +217,7 @@ export function renderMtchFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
 
   const renderHalfPower = (v) => {
     const isHalf = v >= 0.5;
-    pwrModeImg.src = isHalf ? 'assets/hw/toggle_down.webp?v=103e916841' : 'assets/hw/toggle_up.webp?v=103e916841';
+    pwrModeImg.src = isHalf ? 'assets/hw/toggle_down.webp?v=03e177f0c6' : 'assets/hw/toggle_up.webp?v=03e177f0c6';
     pwrModeBtn.setAttribute('aria-pressed', isHalf ? 'true' : 'false');
     pwrModeBtn.title = isHalf ? 'Power Mode: 15W Half Power (Down)' : 'Power Mode: 30W Full Power (Up)';
   };
@@ -244,7 +244,7 @@ export function renderMtchFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/matchless_cream.webp?v=103e916841',
+      sprite: 'assets/knobs/matchless_cream.webp?v=03e177f0c6',
       sizePx: 16,
       showTicks: false,
       hideLabel: true,

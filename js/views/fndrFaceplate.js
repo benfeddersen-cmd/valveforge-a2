@@ -2,8 +2,8 @@
 // Single 1/4" input jack + plugged Switchcraft cable, 3 Vintage + 6 Burn round SS22 ivory knobs (1..10),
 // VIBROLUX/BASSMAN & VINTAGE/BURN cream square push-buttons w/ micro-LEDs, and clickable red pilot jewel.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=103e916841';
-import { placeAmpCable } from './ampCableRenderer.js?v=103e916841';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=03e177f0c6';
+import { placeAmpCable } from './ampCableRenderer.js?v=03e177f0c6';
 
 export const FNDR_PLATE = {
   left: 12.4,
@@ -44,7 +44,7 @@ export function renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
     <div class="amp-jack-socket active" style="left:${jackPt.leftPct.toFixed(2)}%;top:${jackPt.topPct.toFixed(2)}%;">
-      <img src="assets/hw/jack_socket.webp?v=103e916841" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=03e177f0c6" alt="" draggable="false" />
     </div>
   `;
   placeAmpCable(cableEl, { skin: 'fender_supersonic', leftPct: jackPt.leftPct, topPct: jackPt.topPct, side: 'left' });
@@ -69,7 +69,7 @@ export function renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/fender_ss22_ivory.webp?v=103e916841',
+      sprite: 'assets/knobs/fender_ss22_ivory.webp?v=03e177f0c6',
       sizePx: 26,
       showTicks: false,
       hideLabel: true,
@@ -145,7 +145,7 @@ export function renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
   jewelBtn.id = 'btn-fndr-jewel';
   jewelBtn.className = 'fndr-jewel-btn';
   jewelBtn.setAttribute('aria-label', 'Power Jewel (Toggle NAM A2 Full / Lite)');
-  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-red" src="assets/hw/jewel_red.webp?v=103e916841" alt="Power" draggable="false" />`;
+  jewelBtn.innerHTML = `<img class="pilot-jewel-sprite jewel-red" src="assets/hw/jewel_red.webp?v=03e177f0c6" alt="Power" draggable="false" />`;
   jewelHost.appendChild(jewelBtn);
   jewelBtn.addEventListener('click', () => {
     const key = `${prefix}A2Full`;
@@ -160,7 +160,7 @@ export function renderFndrFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx,
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/fender_ss22_ivory.webp?v=103e916841',
+      sprite: 'assets/knobs/fender_ss22_ivory.webp?v=03e177f0c6',
       sizePx: 15,
       showTicks: false,
       hideLabel: true,

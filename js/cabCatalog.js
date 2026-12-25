@@ -6,7 +6,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 57",
     "fullName": "Shure SM57",
-    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=03e177f0c6"
   },
   {
     "index": 1,
@@ -14,7 +14,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 57m",
     "fullName": "Shure SM57 (Modern)",
-    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=03e177f0c6"
   },
   {
     "index": 2,
@@ -22,7 +22,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 57v",
     "fullName": "Shure SM57 (Vintage)",
-    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_dyn_57.webp?v=03e177f0c6"
   },
   {
     "index": 3,
@@ -30,7 +30,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 58",
     "fullName": "Shure SM58",
-    "sprite": "assets/hw/mics/mic_dyn_58.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_dyn_58.webp?v=03e177f0c6"
   },
   {
     "index": 4,
@@ -38,7 +38,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn SM7",
     "fullName": "Shure SM7B",
-    "sprite": "assets/hw/mics/mic_dyn_sm7.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_dyn_sm7.webp?v=03e177f0c6"
   },
   {
     "index": 5,
@@ -46,7 +46,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 421",
     "fullName": "Sennheiser MD421",
-    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=03e177f0c6"
   },
   {
     "index": 6,
@@ -54,7 +54,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 421m",
     "fullName": "Sennheiser MD421 (M)",
-    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=03e177f0c6"
   },
   {
     "index": 7,
@@ -62,7 +62,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 421v",
     "fullName": "Sennheiser MD421 (V)",
-    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_dyn_421.webp?v=03e177f0c6"
   },
   {
     "index": 8,
@@ -70,7 +70,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn 906",
     "fullName": "Sennheiser e906",
-    "sprite": "assets/hw/mics/mic_dyn_906.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_dyn_906.webp?v=03e177f0c6"
   },
   {
     "index": 9,
@@ -78,7 +78,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Dyn",
     "label": "Dyn i5",
     "fullName": "Audix i5",
-    "sprite": "assets/hw/mics/mic_dyn_58.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_dyn_58.webp?v=03e177f0c6"
   },
   {
     "index": 10,
@@ -86,7 +86,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Rib",
     "label": "Rib 121",
     "fullName": "Royer R-121",
-    "sprite": "assets/hw/mics/mic_rib_121.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_rib_121.webp?v=03e177f0c6"
   },
   {
     "index": 11,
@@ -94,7 +94,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Rib",
     "label": "Rib 160",
     "fullName": "Beyerdynamic M160",
-    "sprite": "assets/hw/mics/mic_rib_160.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_rib_160.webp?v=03e177f0c6"
   },
   {
     "index": 12,
@@ -102,7 +102,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Rib",
     "label": "Rib 313",
     "fullName": "Shure KSM313",
-    "sprite": "assets/hw/mics/mic_rib_121.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_rib_121.webp?v=03e177f0c6"
   },
   {
     "index": 13,
@@ -110,7 +110,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Rib",
     "label": "Rib N22",
     "fullName": "AEA Nuvo N22",
-    "sprite": "assets/hw/mics/mic_rib_n22.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_rib_n22.webp?v=03e177f0c6"
   },
   {
     "index": 14,
@@ -118,7 +118,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Rib",
     "label": "Rib 4119",
     "fullName": "Coles 4119",
-    "sprite": "assets/hw/mics/mic_rib_n22.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_rib_n22.webp?v=03e177f0c6"
   },
   {
     "index": 15,
@@ -126,7 +126,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd U47",
     "fullName": "Telefunken U47",
-    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=03e177f0c6"
   },
   {
     "index": 16,
@@ -134,7 +134,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd F47",
     "fullName": "Neumann FET47",
-    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=03e177f0c6"
   },
   {
     "index": 17,
@@ -142,7 +142,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd T49",
     "fullName": "Neumann TLM49",
-    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=03e177f0c6"
   },
   {
     "index": 18,
@@ -150,7 +150,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd 414",
     "fullName": "AKG C414",
-    "sprite": "assets/hw/mics/mic_cnd_u47.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_cnd_414.webp?v=03e177f0c6"
   },
   {
     "index": 19,
@@ -158,7 +158,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd 184",
     "fullName": "Neumann KM184",
-    "sprite": "assets/hw/mics/mic_cnd_184.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_cnd_184.webp?v=03e177f0c6"
   },
   {
     "index": 20,
@@ -166,7 +166,7 @@ export const YORK_MIC_CATALOG = [
     "type": "Cnd",
     "label": "Cnd E22",
     "fullName": "Josephson e22S",
-    "sprite": "assets/hw/mics/mic_cnd_184.webp?v=103e916841"
+    "sprite": "assets/hw/mics/mic_cnd_184.webp?v=03e177f0c6"
   }
 ];
 
@@ -235,7 +235,9 @@ export const YORK_CABS = [
       "SIDE",
       "SUM"
     ],
-    "cones": [{"x": 0.2917, "y": 0.4778, "r": 0.2145}, {"x": 0.7083, "y": 0.4778, "r": 0.2145}],
+    "cones": [{"x": 0.2674, "y": 0.4804, "r": 0.2038}, {"x": 0.735, "y": 0.4804, "r": 0.2038}],
+    "widthIn": 30.0,
+    "heightIn": 20.5,
     "defaultAmp": "fender_supersonic",
     "sizeBytes": 689672
   },
@@ -283,7 +285,9 @@ export const YORK_CABS = [
       "ROOM 1",
       "ROOM 2"
     ],
-    "cones": [{"x": 0.5, "y": 0.5076, "r": 0.3028}],
+    "cones": [{"x": 0.5006, "y": 0.5798, "r": 0.2315}],
+    "widthIn": 20.9,
+    "heightIn": 17.5,
     "defaultAmp": "morgan_ac20",
     "sizeBytes": 427184
   },
@@ -343,7 +347,9 @@ export const YORK_CABS = [
       "ROOM 2",
       "SIDE"
     ],
-    "cones": [{"x": 0.3002, "y": 0.5157, "r": 0.2055}, {"x": 0.6998, "y": 0.5157, "r": 0.2055}],
+    "cones": [{"x": 0.2709, "y": 0.5793, "r": 0.206}, {"x": 0.7328, "y": 0.5793, "r": 0.206}],
+    "widthIn": 27.8,
+    "heightIn": 21.5,
     "defaultAmp": "matchless_ac30",
     "sizeBytes": 690976
   },
@@ -412,7 +418,9 @@ export const YORK_CABS = [
       "ROOM 3",
       "SIDE"
     ],
-    "cones": [{"x": 0.2989, "y": 0.5212, "r": 0.2069}, {"x": 0.7011, "y": 0.5212, "r": 0.2069}],
+    "cones": [{"x": 0.2697, "y": 0.6072, "r": 0.2041}, {"x": 0.7315, "y": 0.6072, "r": 0.2041}],
+    "widthIn": 27.0,
+    "heightIn": 21.0,
     "defaultAmp": "matchless_ac30",
     "sizeBytes": 1114384
   },
@@ -472,7 +480,10 @@ export const YORK_CABS = [
       "ROOM-3",
       "SIDE"
     ],
-    "cones": [{"x": 0.2622, "y": 0.4698, "r": 0.2378}, {"x": 0.7378, "y": 0.4698, "r": 0.2378}],
+    "cones": [{"x": 0.5, "y": 0.3065, "r": 0.2825}, {"x": 0.5, "y": 0.7221, "r": 0.2825}],
+    "widthIn": 19.1,
+    "heightIn": 27.6,
+    "orientation": "vertical",
     "defaultAmp": "tworock_classic",
     "sizeBytes": 682244
   },
@@ -514,7 +525,9 @@ export const YORK_CABS = [
       "ROOM-3",
       "SIDE"
     ],
-    "cones": [{"x": 0.279, "y": 0.4554, "r": 0.2273}, {"x": 0.721, "y": 0.4554, "r": 0.2273}],
+    "cones": [{"x": 0.2741, "y": 0.4969, "r": 0.1974}, {"x": 0.7271, "y": 0.4969, "r": 0.1974}],
+    "widthIn": 30.1,
+    "heightIn": 17.5,
     "defaultAmp": "prs_mt15",
     "sizeBytes": 195568
   },
@@ -587,7 +600,9 @@ export const YORK_CABS = [
       "SIDE",
       "SUM"
     ],
-    "cones": [{"x": 0.3029, "y": 0.3887, "r": 0.1971}, {"x": 0.6971, "y": 0.3887, "r": 0.1971}],
+    "cones": [{"x": 0.262, "y": 0.2751, "r": 0.1979}, {"x": 0.738, "y": 0.2751, "r": 0.1979}],
+    "widthIn": 30.3,
+    "heightIn": 29.7,
     "defaultAmp": "marshall_jcm800",
     "sizeBytes": 1348632
   },
@@ -644,7 +659,9 @@ export const YORK_CABS = [
       "ROOM 1",
       "ROOM 2"
     ],
-    "cones": [{"x": 0.2956, "y": 0.3887, "r": 0.2044}, {"x": 0.7044, "y": 0.3887, "r": 0.2044}],
+    "cones": [{"x": 0.2652, "y": 0.2711, "r": 0.1961}, {"x": 0.7348, "y": 0.2711, "r": 0.1961}],
+    "widthIn": 30.3,
+    "heightIn": 29.7,
     "defaultAmp": "marshall_jmp",
     "sizeBytes": 532172
   },
@@ -710,7 +727,9 @@ export const YORK_CABS = [
       "ROOM",
       "SIDE"
     ],
-    "cones": [{"x": 0.2927, "y": 0.3786, "r": 0.2073}, {"x": 0.7073, "y": 0.3786, "r": 0.2073}],
+    "cones": [{"x": 0.2679, "y": 0.2739, "r": 0.2013}, {"x": 0.7333, "y": 0.2739, "r": 0.2013}],
+    "widthIn": 30.0,
+    "heightIn": 30.0,
     "defaultAmp": "orange_or100",
     "sizeBytes": 1182632
   },
@@ -774,7 +793,9 @@ export const YORK_CABS = [
       "ROOM-3",
       "SIDE"
     ],
-    "cones": [{"x": 0.302, "y": 0.3766, "r": 0.2036}, {"x": 0.698, "y": 0.3766, "r": 0.2036}],
+    "cones": [{"x": 0.2808, "y": 0.2689, "r": 0.1946}, {"x": 0.7192, "y": 0.2689, "r": 0.1946}],
+    "widthIn": 30.0,
+    "heightIn": 30.0,
     "defaultAmp": "peavey_5150",
     "sizeBytes": 699068
   },
@@ -837,7 +858,9 @@ export const YORK_CABS = [
       "SIDE",
       "SUM"
     ],
-    "cones": [{"x": 0.302, "y": 0.4161, "r": 0.198}, {"x": 0.698, "y": 0.4161, "r": 0.198}],
+    "cones": [{"x": 0.29, "y": 0.2728, "r": 0.1901}, {"x": 0.7112, "y": 0.2728, "r": 0.1901}],
+    "widthIn": 30.0,
+    "heightIn": 30.0,
     "defaultAmp": "soldano_slo100",
     "sizeBytes": 728084
   },
@@ -902,7 +925,9 @@ export const YORK_CABS = [
       "ROOM-3",
       "SIDE"
     ],
-    "cones": [{"x": 0.2936, "y": 0.4406, "r": 0.2123}, {"x": 0.7064, "y": 0.4406, "r": 0.2123}],
+    "cones": [{"x": 0.2744, "y": 0.2601, "r": 0.1951}, {"x": 0.7256, "y": 0.2601, "r": 0.1951}],
+    "widthIn": 30.1,
+    "heightIn": 32.9,
     "defaultAmp": "mesa_rectifier_revc",
     "sizeBytes": 703260
   }
@@ -928,7 +953,9 @@ export const EXTRA_STUDIO_CABS = [
     "mics": [],
     "mixes": [],
     "ambients": [],
-    "cones": [{"x": 0.30, "y": 0.34, "r": 0.19}, {"x": 0.70, "y": 0.34, "r": 0.19}],
+    "cones": [{"x": 0.3, "y": 0.34, "r": 0.19}, {"x": 0.7, "y": 0.34, "r": 0.19}],
+    "widthIn": 30.7,
+    "heightIn": 29.1,
     "defaultAmp": "orange_or100"
   }
 ];

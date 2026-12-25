@@ -8,19 +8,42 @@ import {
   YORK_MIC_CATALOG,
   findYorkCab,
   resolveMicCodeForCab,
-} from '../cabCatalog.js?v=103e916841';
+} from '../cabCatalog.js?v=03e177f0c6';
 
-const MIC_TIP_ANCHORS = {
-  'assets/hw/mics/mic_dyn_57.webp?v=103e916841':  { x: 16.0, y: 12.0, w: 72, h: 90 },
-  'assets/hw/mics/mic_dyn_58.webp?v=103e916841':  { x: 14.0, y: 16.0, w: 70, h: 80 },
-  'assets/hw/mics/mic_dyn_sm7.webp?v=103e916841': { x: 12.0, y: 14.0, w: 82, h: 82 },
-  'assets/hw/mics/mic_dyn_421.webp?v=103e916841': { x: 13.0, y: 14.0, w: 78, h: 78 },
-  'assets/hw/mics/mic_dyn_906.webp?v=103e916841': { x: 22.0, y: 24.0, w: 68, h: 82 },
-  'assets/hw/mics/mic_rib_121.webp?v=103e916841': { x: 14.5, y: 11.0, w: 68, h: 96 },
-  'assets/hw/mics/mic_rib_160.webp?v=103e916841': { x: 12.0, y: 15.0, w: 72, h: 84 },
-  'assets/hw/mics/mic_rib_n22.webp?v=103e916841': { x: 18.0, y: 20.0, w: 66, h: 80 },
-  'assets/hw/mics/mic_cnd_u47.webp?v=103e916841': { x: 18.0, y: 16.0, w: 76, h: 90 },
-  'assets/hw/mics/mic_cnd_184.webp?v=103e916841': { x: 12.0, y: 16.0, w: 70, h: 80 },
+const MIC_SPECS = {
+  'assets/hw/mics/mic_dyn_57.webp?v=03e177f0c6':  { mode: 'angled',  x: 5.6,  y: 9.6,  wIn: 3.5,  hIn: 1.82 },
+  'assets/hw/mics/mic_dyn_58.webp?v=03e177f0c6':  { mode: 'angled',  x: 7.5,  y: 11.4, wIn: 3.6,  hIn: 2.63 },
+  'assets/hw/mics/mic_dyn_sm7.webp?v=03e177f0c6': { mode: 'angled',  x: 6.9,  y: 8.5,  wIn: 3.9,  hIn: 2.97 },
+  'assets/hw/mics/mic_dyn_421.webp?v=03e177f0c6': { mode: 'angled',  x: 6.8,  y: 8.9,  wIn: 3.8,  hIn: 3.43 },
+  'assets/hw/mics/mic_rib_160.webp?v=03e177f0c6': { mode: 'angled',  x: 7.9,  y: 7.8,  wIn: 3.2,  hIn: 3.29 },
+  'assets/hw/mics/mic_cnd_184.webp?v=03e177f0c6': { mode: 'angled',  x: 6.1,  y: 7.9,  wIn: 3.4,  hIn: 2.40 },
+  'assets/hw/mics/mic_cnd_414.webp?v=03e177f0c6': { mode: 'upright', x: 50.0, y: 27.0, wIn: 1.99, hIn: 6.20 },
+  'assets/hw/mics/mic_cnd_u47.webp?v=03e177f0c6': { mode: 'upright', x: 50.0, y: 21.0, wIn: 2.22, hIn: 8.60 },
+  'assets/hw/mics/mic_dyn_906.webp?v=03e177f0c6': { mode: 'upright', x: 50.0, y: 33.0, wIn: 2.50, hIn: 5.40 },
+  'assets/hw/mics/mic_rib_121.webp?v=03e177f0c6': { mode: 'upright', x: 50.0, y: 28.0, wIn: 1.12, hIn: 6.30 },
+  'assets/hw/mics/mic_rib_n22.webp?v=03e177f0c6': { mode: 'upright', x: 50.0, y: 30.0, wIn: 1.61, hIn: 6.00 },
+};
+
+const HEAD_SPECS = {
+  prs_mt15:              { widthIn: 14.0,  footRatio: 0.0316 },
+  morgan_ac20:           { widthIn: 17.0,  footRatio: 0.0344 },
+  tworock_classic:       { widthIn: 20.6,  footRatio: 0.0323 },
+  tworock_ts1:           { widthIn: 20.6,  footRatio: 0.0326 },
+  tworock_trad_clean:    { widthIn: 20.6,  footRatio: 0.0328 },
+  orange_or100:          { widthIn: 21.65, footRatio: 0.0345 },
+  tworock_sss:           { widthIn: 22.75, footRatio: 0.0345 },
+  fender_deluxe:         { widthIn: 24.0,  footRatio: 0.0328 },
+  matchless_ac30:        { widthIn: 24.75, footRatio: 0.0316 },
+  soldano_slo100:        { widthIn: 25.0,  footRatio: 0.0328 },
+  fender_supersonic:     { widthIn: 25.3,  footRatio: 0.0325 },
+  mesa_rectifier_revc:   { widthIn: 25.5,  footRatio: 0.0347 },
+  marshall_plexi_purple: { widthIn: 26.0,  footRatio: 0.0328 },
+  marshall_jmp:          { widthIn: 26.0,  footRatio: 0.0328 },
+  peavey_5150:           { widthIn: 26.5,  footRatio: 0.0330 },
+  diezel_vh4:            { widthIn: 29.0,  footRatio: 0.0329 },
+  evh_5150iii_stealth:   { widthIn: 29.25, footRatio: 0.0329 },
+  marshall_jtm100:       { widthIn: 29.5,  footRatio: 0.0334 },
+  marshall_jcm800:       { widthIn: 29.5,  footRatio: 0.0340 },
 };
 
 function formatPan(val) {
@@ -35,6 +58,15 @@ function buildCabWireframeSvg(cab) {
       <rect x="4" y="3" width="34" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
       <circle cx="21" cy="15" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
       <circle cx="21" cy="15" r="2.1" fill="currentColor" opacity="0.75"/>
+    </svg>`;
+  }
+  if (cab.config === '2x12' && cab.orientation === 'vertical') {
+    return `<svg viewBox="0 0 46 30" class="cab-dock-svg" aria-hidden="true">
+      <rect x="13" y="2" width="20" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="23" cy="9.5" r="4.8" fill="none" stroke="currentColor" stroke-width="1.45"/>
+      <circle cx="23" cy="9.5" r="1.6" fill="currentColor" opacity="0.75"/>
+      <circle cx="23" cy="20.5" r="4.8" fill="none" stroke="currentColor" stroke-width="1.45"/>
+      <circle cx="23" cy="20.5" r="1.6" fill="currentColor" opacity="0.75"/>
     </svg>`;
   }
   if (cab.config === '2x12') {
@@ -138,26 +170,27 @@ export function buildCabsView(root, ctx) {
           <div class="cab-stack-assembly" id="cab-stack-assembly">
             <!-- Active Amp Head perched physically on top of the active Cabinet -->
             <div class="cab-head-mount" id="cab-head-mount">
-              <img id="cab-stage-amp-head" src="assets/amp_heads/morgan_ac20_head.webp?v=103e916841" alt="Active Amp Head" draggable="false" />
+              <img id="cab-stage-amp-head" src="assets/amp_heads/morgan_ac20_head.webp?v=03e177f0c6" alt="Active Amp Head" draggable="false" />
               <div class="cab-head-contact-shadow" aria-hidden="true"></div>
             </div>
 
             <!-- Swappable Speaker Cabinet + Draggable 3D Microphones -->
             <div class="cab-speaker-mount" id="cab-speaker-mount">
-              <img id="cab-stage-cab-img" src="assets/cabs/ya_vx15_112.webp?v=103e916841" alt="Speaker Cabinet" draggable="false" />
+              <img id="cab-stage-cab-img" src="assets/cabs/ya_vx15_112.webp?v=03e177f0c6" alt="Speaker Cabinet" draggable="false" />
               <div class="cab-cone-guide" id="cab-cone-guide-0" aria-hidden="true"></div>
               <div class="cab-cone-guide" id="cab-cone-guide-1" aria-hidden="true"></div>
 
               <div class="cab-3d-mic" id="cab-mic-sprite-0" data-mic="0" title="Drag Mic 1: X = Cone Position (CNT to CNE), Y = Distance / Off-Axis">
-                <img id="cab-mic-img-0" src="assets/hw/mics/mic_dyn_57.webp?v=103e916841" alt="Mic 1" draggable="false" />
+                <img id="cab-mic-img-0" src="assets/hw/mics/mic_dyn_57.webp?v=03e177f0c6" alt="Mic 1" draggable="false" />
               </div>
-              <div class="cab-3d-mic flipped" id="cab-mic-sprite-1" data-mic="1" title="Drag Mic 2: X = Cone Position (CNT to CNE), Y = Distance / Off-Axis">
-                <img id="cab-mic-img-1" src="assets/hw/mics/mic_rib_160.webp?v=103e916841" alt="Mic 2" draggable="false" />
+              <div class="cab-3d-mic" id="cab-mic-sprite-1" data-mic="1" title="Drag Mic 2: X = Cone Position (CNT to CNE), Y = Distance / Off-Axis">
+                <img id="cab-mic-img-1" src="assets/hw/mics/mic_rib_160.webp?v=03e177f0c6" alt="Mic 2" draggable="false" />
               </div>
 
               <div id="cab-drag-readout" class="cab-drag-pill hidden">POS 0.340 · CAP EDGE</div>
               <div id="cab-bypass-banner" class="cab-bypass-banner hidden">CABINET SECTION BYPASSED</div>
             </div>
+            <div class="cab-floor-shadow" id="cab-floor-shadow" aria-hidden="true"></div>
           </div>
 
           <!-- Floating Bottom Wireframe Cabinet Switcher Dock -->
@@ -260,7 +293,13 @@ export function buildCabsView(root, ctx) {
   k.registerCustom('cabResonanceDb', syncThumpUi);
   syncThumpUi(ctx.state.params.cabResonanceDb ?? 0);
 
+  const stackViewport = root.querySelector('.cab-stack-viewport');
+  const stackAssembly = root.querySelector('#cab-stack-assembly');
+  const headMount = root.querySelector('#cab-head-mount');
+  const headContactShadow = headMount.querySelector('.cab-head-contact-shadow');
   const speakerMount = root.querySelector('#cab-speaker-mount');
+  const floorShadow = root.querySelector('#cab-floor-shadow');
+  const dockOverlay = root.querySelector('#cab-dock-overlay');
   const cabImg = root.querySelector('#cab-stage-cab-img');
   const headImg = root.querySelector('#cab-stage-amp-head');
   const micSprites = [root.querySelector('#cab-mic-sprite-0'), root.querySelector('#cab-mic-sprite-1')];
@@ -276,6 +315,66 @@ export function buildCabsView(root, ctx) {
   const roomTypeSelect = root.querySelector('#sel-cab-roomtype');
   const micSelects = [root.querySelector('#sel-mic1-model'), root.querySelector('#sel-mic2-model')];
   const loadWavBtn = root.querySelector('#btn-cab-load-wav');
+
+  let activeHeadSkin = 'morgan_ac20';
+  let currentPxPerIn = 10.0;
+
+  function updatePhysicalStackScale() {
+    if (!stackViewport || !stackAssembly) return;
+    const vw = stackViewport.clientWidth || 720;
+    const vh = stackViewport.clientHeight || 560;
+    const dockH = (dockOverlay && dockOverlay.offsetHeight) ? dockOverlay.offsetHeight : 82;
+    const bottomPad = Math.round(dockH + 10);
+    stackAssembly.style.paddingBottom = `${bottomPad}px`;
+
+    // Viewport-invariant ruler scaled to max physical envelope (31.2" W x 45.4" H)
+    // so swapping heads or cabs keeps true real-world inches constant!
+    const pxPerIn = Math.max(4.5, Math.min((vw * 0.90) / 31.2, (vh - bottomPad - 10) / 45.4));
+    currentPxPerIn = pxPerIn;
+
+    const cabWIn = activeCab.widthIn || 30.0;
+    const cabHIn = activeCab.heightIn || 29.7;
+    const cabPxW = cabWIn * pxPerIn;
+    const cabPxH = cabHIn * pxPerIn;
+
+    speakerMount.style.width = `${cabPxW.toFixed(1)}px`;
+    speakerMount.style.height = `${cabPxH.toFixed(1)}px`;
+    if (floorShadow) {
+      floorShadow.style.width = `${(cabPxW * 1.08).toFixed(1)}px`;
+    }
+
+    const headSpec = HEAD_SPECS[activeHeadSkin] || HEAD_SPECS.morgan_ac20;
+    const headPxW = headSpec.widthIn * pxPerIn;
+    headMount.style.width = `${headPxW.toFixed(1)}px`;
+
+    const natW = headImg.naturalWidth || 1280;
+    const natH = headImg.naturalHeight || 540;
+    const headPxH = headPxW * (natH / Math.max(1, natW));
+
+    const fitsOnCab = (headSpec.widthIn * 0.87) <= (cabWIn * 0.96);
+    if (fitsOnCab) {
+      headMount.style.marginBottom = `${-Math.max(1, Math.round(pxPerIn * 0.10))}px`;
+    } else {
+      // Narrow cab (e.g., 19.1" Victory vertical 2x12 or 20.9" Vox 1x12): rest chassis bottom on cab top
+      headMount.style.marginBottom = `${-Math.round(headPxH * headSpec.footRatio + Math.max(1, pxPerIn * 0.06))}px`;
+    }
+
+    if (headContactShadow) {
+      const shadowW = Math.min(headPxW * 0.88, cabPxW * 0.92);
+      headContactShadow.style.width = `${shadowW.toFixed(1)}px`;
+    }
+
+    updateConeGuides();
+    syncMicVisual(0);
+    syncMicVisual(1);
+  }
+
+  headImg.addEventListener('load', updatePhysicalStackScale);
+  cabImg.addEventListener('load', updatePhysicalStackScale);
+  if (typeof ResizeObserver !== 'undefined') {
+    const stackRo = new ResizeObserver(() => updatePhysicalStackScale());
+    stackRo.observe(stackViewport);
+  }
 
   async function selectCabinet(cab) {
     if (!cab) return;
@@ -378,7 +477,7 @@ export function buildCabsView(root, ctx) {
     const resolvedCode = resolveMicCodeForCab(activeCab, desiredCode);
     const micMeta = YORK_MIC_BY_CODE[resolvedCode] || YORK_MIC_CATALOG[1];
     const spriteSrc = micMeta.sprite;
-    const anchor = MIC_TIP_ANCHORS[spriteSrc] || { x: 15, y: 15, w: 72, h: 86 };
+    const spec = MIC_SPECS[spriteSrc] || { mode: 'angled', x: 6.5, y: 9.0, wIn: 3.5, hIn: 2.0 };
 
     const imgEl = micImgs[idx];
     if (!imgEl.getAttribute('src')?.endsWith(spriteSrc)) imgEl.src = spriteSrc;
@@ -389,21 +488,30 @@ export function buildCabsView(root, ctx) {
     const dir = idx === 0 ? -1 : 1;
 
     const xPct = (cone.x + dir * (isSingle ? (0.04 + pos * cone.r * 0.72) : (pos * cone.r * 0.84))) * 100;
-    const yPct = (cone.y + 0.01 + dist * 0.055) * 100;
-    const scale = 0.92 + dist * 0.26;
-    const shX = (idx === 0 ? 1 : -1) * (4 + dist * 12);
-    const shY = 6 + dist * 14;
-    const shBlur = 5 + dist * 12;
+    const yPct = (cone.y + dist * 0.032) * 100;
+    const scale = 1.0 + dist * 0.22;
+    const shX = (spec.mode === 'upright' ? 0.35 : (idx === 0 ? 0.65 : -0.65)) * (0.45 + dist * 1.1) * currentPxPerIn;
+    const shY = (0.45 + dist * 1.15) * currentPxPerIn;
+    const shBlur = (0.40 + dist * 0.95) * currentPxPerIn;
 
-    el.style.width = `calc(${anchor.w}px * var(--s))`;
-    el.style.height = `calc(${anchor.h}px * var(--s))`;
+    el.style.width = `${(spec.wIn * currentPxPerIn).toFixed(1)}px`;
+    el.style.height = `${(spec.hIn * currentPxPerIn).toFixed(1)}px`;
     el.style.left = `${xPct.toFixed(2)}%`;
     el.style.top = `${yPct.toFixed(2)}%`;
-    el.style.transformOrigin = `${anchor.x}% ${anchor.y}%`;
-    el.style.transform = idx === 1
-      ? `translate(-${anchor.x}%, -${anchor.y}%) scaleX(-1) scale(${scale.toFixed(3)})`
-      : `translate(-${anchor.x}%, -${anchor.y}%) scale(${scale.toFixed(3)})`;
-    el.style.filter = `drop-shadow(calc(${shX.toFixed(1)}px * var(--s)) calc(${shY.toFixed(1)}px * var(--s)) calc(${shBlur.toFixed(1)}px * var(--s)) rgba(0,0,0,0.92))`;
+    el.style.transformOrigin = `${spec.x}% ${spec.y}%`;
+
+    if (spec.mode === 'upright') {
+      // Side-address condensers/ribbons stand strictly upright on BOTH cones (never mirrored!)
+      el.style.transform = `translate(-${spec.x}%, -${spec.y}%) scale(${scale.toFixed(3)})`;
+    } else {
+      // End-address foreshortened mics mirror horizontally on Mic 2 and rotate subtly with distance
+      const tilt = dist * 9.0;
+      el.style.transform = idx === 1
+        ? `translate(-${spec.x}%, -${spec.y}%) scaleX(-1) rotate(${tilt.toFixed(1)}deg) scale(${scale.toFixed(3)})`
+        : `translate(-${spec.x}%, -${spec.y}%) rotate(${tilt.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+    }
+
+    el.style.filter = `drop-shadow(${shX.toFixed(1)}px ${shY.toFixed(1)}px ${shBlur.toFixed(1)}px rgba(0,0,0,0.92))`;
     el.classList.toggle('is-muted', !enabled || bypassed || (mixMode > 0 && idx === 1));
     el.classList.toggle('hidden', mixMode > 0 && idx === 1);
   }
@@ -411,7 +519,7 @@ export function buildCabsView(root, ctx) {
   function applyCabVisuals(cab) {
     if (!cab) return;
     activeCab = cab;
-    const expectedSrc = `assets/cabs/${cab.visual}.webp?v=103e916841`;
+    const expectedSrc = `assets/cabs/${cab.visual}.webp?v=03e177f0c6`;
     if (!cabImg.getAttribute('src')?.endsWith(expectedSrc)) cabImg.src = expectedSrc;
 
     titleEl.textContent = userWavActive
@@ -435,9 +543,7 @@ export function buildCabsView(root, ctx) {
 
     populateMicDropdowns(cab);
     populateMixDropdown(cab);
-    updateConeGuides();
-    syncMicVisual(0);
-    syncMicVisual(1);
+    updatePhysicalStackScale();
   }
 
   function syncWingStates() {
@@ -547,9 +653,9 @@ export function buildCabsView(root, ctx) {
     const dir = dragIdx === 0 ? -1 : 1;
 
     const xNorm = (e.clientX - rect.left) / rect.width;
-    const maxSpan = isSingle ? (cone.r * 0.72) : (cone.r * 0.84);
+    const maxSpan = isSingle ? (cone.r * 0.64) : (cone.r * 0.84);
     const rawOffset = (xNorm - cone.x) * dir;
-    const pos = Math.max(0, Math.min(1, isSingle ? ((rawOffset - 0.04) / maxSpan) : (rawOffset / maxSpan)));
+    const pos = Math.max(0, Math.min(1, isSingle ? ((rawOffset - 0.12) / maxSpan) : (rawOffset / maxSpan)));
 
     const dy = (e.clientY - dragStartY) / Math.max(80, rect.height * 0.42);
     const dist = Math.max(0, Math.min(1, dragStartDist + dy));
@@ -600,8 +706,11 @@ export function buildCabsView(root, ctx) {
   function updateHeadForSkin(skin) {
     let targetSkin = (skin === 'orange_rockerverb' || skin === 'orange_or30') ? 'orange_or100' : (skin || 'morgan_ac20');
     if (targetSkin === 'marshall_jmp') targetSkin = 'marshall_plexi_purple';
-    const expectedHead = `assets/amp_heads/${targetSkin}_head.webp?v=103e916841`;
+    const skinChanged = targetSkin !== activeHeadSkin;
+    activeHeadSkin = targetSkin;
+    const expectedHead = `assets/amp_heads/${targetSkin}_head.webp?v=03e177f0c6`;
     if (!headImg.getAttribute('src')?.endsWith(expectedHead)) headImg.src = expectedHead;
+    if (skinChanged) updatePhysicalStackScale();
   }
 
   function refreshIrLists() {
@@ -609,14 +718,14 @@ export function buildCabsView(root, ctx) {
   }
 
   function syncFromParams() {
+    pendingCabFile = null;
     syncWingStates();
     if (activeCab) populateMixDropdown(activeCab);
+    updatePhysicalStackScale();
   }
 
   function refreshLayout() {
-    syncMicVisual(0);
-    syncMicVisual(1);
-    updateConeGuides();
+    updatePhysicalStackScale();
   }
 
   function updateTelemetry(tel) {
