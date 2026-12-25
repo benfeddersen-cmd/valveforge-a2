@@ -3,8 +3,8 @@
 // Zero dead switches: ON/STANDBY mutes cleanly via trStandby, BYPASS defeats B/M/T stack,
 // GAIN ST cycles Low/Mid/High 3-position preamp sensitivity, FET auto-engages on dial drag.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=51257a9196';
-import { placeAmpCable } from './ampCableRenderer.js?v=51257a9196';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=15ad95f552';
+import { placeAmpCable } from './ampCableRenderer.js?v=15ad95f552';
 
 export const TR_CRS_PLATE = {
   left: 16.5,
@@ -44,7 +44,7 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   jacksLayer.style.pointerEvents = 'none';
   jacksLayer.innerHTML = `
     <div class="amp-jack-socket active" style="left:${jackPt.leftPct.toFixed(2)}%;top:${jackPt.topPct.toFixed(2)}%;">
-      <img src="assets/hw/jack_socket.webp?v=51257a9196" alt="" draggable="false" />
+      <img src="assets/hw/jack_socket.webp?v=15ad95f552" alt="" draggable="false" />
     </div>
   `;
   placeAmpCable(cableEl, { skin: 'tworock_classic', leftPct: jackPt.leftPct, topPct: jackPt.topPct, side: 'left' });
@@ -58,7 +58,7 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     btn.setAttribute('aria-label', label);
     btn.title = label;
     const img = document.createElement('img');
-    img.src = 'assets/hw/toggle_down.webp?v=51257a9196';
+    img.src = 'assets/hw/toggle_down.webp?v=15ad95f552';
     img.alt = label;
     img.draggable = false;
     btn.appendChild(img);
@@ -88,7 +88,7 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   gsBtn.className = 'tr-mini-toggle-btn';
   gsBtn.setAttribute('aria-label', 'Gain Structure (Low / Mid / High)');
   const gsImg = document.createElement('img');
-  gsImg.src = 'assets/hw/toggle_up.webp?v=51257a9196';
+  gsImg.src = 'assets/hw/toggle_up.webp?v=15ad95f552';
   gsImg.alt = 'Gain Structure';
   gsImg.draggable = false;
   gsBtn.appendChild(gsImg);
@@ -131,7 +131,7 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/tworock_silver.webp?v=51257a9196',
+      sprite: 'assets/knobs/tworock_silver.webp?v=15ad95f552',
       sizePx: 38,
       showTicks: false,
       hideLabel: true,
@@ -153,7 +153,7 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   pwrBtn.className = 'tr-power-toggle-btn';
   pwrBtn.setAttribute('aria-label', 'ON / STANDBY Mute');
   const pwrImg = document.createElement('img');
-  pwrImg.src = 'assets/hw/toggle_up.webp?v=51257a9196';
+  pwrImg.src = 'assets/hw/toggle_up.webp?v=15ad95f552';
   pwrImg.alt = 'Power';
   pwrImg.draggable = false;
   pwrBtn.appendChild(pwrImg);
@@ -171,7 +171,7 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
   jewelBtn.id = 'btn-trcrs-jewel';
   jewelBtn.className = 'tr-jewel-btn';
   jewelBtn.setAttribute('aria-label', 'Pilot Indicator / Standby Toggle');
-  jewelBtn.innerHTML = `<img class="tr-chrome-led" src="assets/hw/tworock_led_on.webp?v=51257a9196" alt="Power" draggable="false" />`;
+  jewelBtn.innerHTML = `<img class="tr-chrome-led" src="assets/hw/tworock_led_on.webp?v=15ad95f552" alt="Power" draggable="false" />`;
   jewelHost.appendChild(jewelBtn);
   jewelBtn.addEventListener('click', toggleStandby);
   const ledImg = jewelBtn.querySelector('img');
@@ -181,7 +181,7 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/tworock_silver.webp?v=51257a9196',
+      sprite: 'assets/knobs/tworock_silver.webp?v=15ad95f552',
       sizePx: 18,
       showTicks: false,
       hideLabel: true,
@@ -205,17 +205,17 @@ export function renderTrCrsFaceplate({ plateOverlay, jacksLayer, cableEl, k, ctx
     toggles.forEach((t) => {
       const on = (p[t.paramId] ?? 0) >= 0.5;
       const up = t.invertVisual ? !on : on;
-      t.img.src = up ? 'assets/hw/toggle_up.webp?v=51257a9196' : 'assets/hw/toggle_down.webp?v=51257a9196';
+      t.img.src = up ? 'assets/hw/toggle_up.webp?v=15ad95f552' : 'assets/hw/toggle_down.webp?v=15ad95f552';
       t.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
     gsBtn.classList.toggle('tr-gs-mid', gs === 1);
-    gsImg.src = gs === 0 ? 'assets/hw/toggle_down.webp?v=51257a9196' : 'assets/hw/toggle_up.webp?v=51257a9196';
+    gsImg.src = gs === 0 ? 'assets/hw/toggle_down.webp?v=15ad95f552' : 'assets/hw/toggle_up.webp?v=15ad95f552';
     gsBtn.title = `Gain Structure: ${['LOW', 'MID', 'HIGH'][gs]} (click to cycle)`;
 
-    pwrImg.src = isStby ? 'assets/hw/toggle_down.webp?v=51257a9196' : 'assets/hw/toggle_up.webp?v=51257a9196';
+    pwrImg.src = isStby ? 'assets/hw/toggle_down.webp?v=15ad95f552' : 'assets/hw/toggle_up.webp?v=15ad95f552';
     pwrBtn.title = isStby ? 'STANDBY (Muted — click for ON)' : 'ON (Active — click for STANDBY mute)';
-    ledImg.src = isStby ? 'assets/hw/tworock_led_off.webp?v=51257a9196' : 'assets/hw/tworock_led_on.webp?v=51257a9196';
+    ledImg.src = isStby ? 'assets/hw/tworock_led_off.webp?v=15ad95f552' : 'assets/hw/tworock_led_on.webp?v=15ad95f552';
     jewelBtn.classList.toggle('is-lite', isStby);
     jewelBtn.title = pwrBtn.title;
 

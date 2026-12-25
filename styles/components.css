@@ -554,13 +554,13 @@
 /* Minimal Calm Borderless Top HUD Floating in Upper Studio Void */
 .amp-stage-hud {
   position: absolute;
-  top: 2%;
-  right: 2.2%;
-  left: 2.2%;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  top: 1.8%;
+  right: 1.4%;
+  left: 1.4%;
+  display: flex;
   align-items: center;
-  gap: calc(8px * var(--amp-scale));
+  justify-content: space-between;
+  gap: calc(6px * var(--amp-scale));
   pointer-events: none;
   z-index: 6;
 }
@@ -571,26 +571,26 @@
   align-items: center;
   min-width: 0;
   max-width: 100%;
-  gap: calc(7px * var(--amp-scale));
+  gap: calc(5px * var(--amp-scale));
   background: rgba(8, 9, 12, 0.56);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: calc(4px * var(--amp-scale));
-  padding: calc(4px * var(--amp-scale)) calc(11px * var(--amp-scale));
+  padding: calc(3.5px * var(--amp-scale)) calc(8px * var(--amp-scale));
 }
 
 .amp-hud-pill:first-child {
-  justify-self: start;
+  flex: 0 1 auto;
 }
 
 .amp-hud-pill:last-child {
-  justify-self: end;
+  flex: 0 0 auto;
 }
 
 .amp-hud-variant-pill {
-  justify-self: center;
-  gap: calc(6px * var(--amp-scale));
-  padding: calc(3px * var(--amp-scale)) calc(10px * var(--amp-scale));
+  flex: 0 1 auto;
+  gap: calc(4px * var(--amp-scale));
+  padding: calc(3px * var(--amp-scale)) calc(8px * var(--amp-scale));
   border-color: rgba(223, 142, 75, 0.28);
   background: rgba(12, 10, 9, 0.72);
 }
@@ -609,10 +609,11 @@
 }
 
 .hud-variant-btn {
-  padding: calc(2px * var(--amp-scale)) calc(8px * var(--amp-scale));
+  padding: calc(2px * var(--amp-scale)) calc(6px * var(--amp-scale));
   border-radius: calc(2.5px * var(--amp-scale));
   border-bottom: 1.5px solid transparent;
-  letter-spacing: 0.09em;
+  font-size: calc(9.8px * var(--amp-scale));
+  letter-spacing: 0.065em;
 }
 
 .hud-variant-btn.active {
@@ -667,9 +668,9 @@
 }
 
 .amp-capture-dropdown-pill {
-  gap: calc(8px * var(--amp-scale));
-  padding: calc(3.5px * var(--amp-scale)) calc(10px * var(--amp-scale)) calc(3.5px * var(--amp-scale)) calc(6px * var(--amp-scale));
-  max-width: min(100%, calc(300px * var(--amp-scale)));
+  gap: calc(6px * var(--amp-scale));
+  padding: calc(3px * var(--amp-scale)) calc(8px * var(--amp-scale)) calc(3px * var(--amp-scale)) calc(5px * var(--amp-scale));
+  max-width: min(100%, calc(255px * var(--amp-scale)));
 }
 
 .hud-nam-select-wrap {
@@ -706,8 +707,9 @@
   font-weight: 600;
   letter-spacing: 0.015em;
   line-height: 1.2;
-  max-width: calc(225px * var(--amp-scale));
-  min-width: calc(130px * var(--amp-scale));
+  width: 100%;
+  max-width: calc(185px * var(--amp-scale));
+  min-width: calc(105px * var(--amp-scale));
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
@@ -737,7 +739,7 @@
 
 .hud-capture-sub {
   font-family: var(--font-mono);
-  font-size: calc(10px * var(--amp-scale));
+  font-size: calc(9.4px * var(--amp-scale));
   color: var(--skin-accent, #cbbda2);
   white-space: nowrap;
   flex-shrink: 0;
@@ -758,9 +760,9 @@
   color: #dbe2ed;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: calc(3px * var(--amp-scale));
-  padding: calc(2.5px * var(--amp-scale)) calc(18px * var(--amp-scale)) calc(2.5px * var(--amp-scale)) calc(7px * var(--amp-scale));
+  padding: calc(2px * var(--amp-scale)) calc(14px * var(--amp-scale)) calc(2px * var(--amp-scale)) calc(5px * var(--amp-scale));
   font-family: var(--font-mono);
-  font-size: calc(10px * var(--amp-scale));
+  font-size: calc(9.6px * var(--amp-scale));
   outline: none;
   cursor: pointer;
 }
@@ -780,11 +782,11 @@
   color: #cbd2df;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: calc(3px * var(--amp-scale));
-  padding: calc(2.5px * var(--amp-scale)) calc(7px * var(--amp-scale));
+  padding: calc(2.5px * var(--amp-scale)) calc(6px * var(--amp-scale));
   font-family: var(--font-mono);
-  font-size: calc(9.5px * var(--amp-scale));
+  font-size: calc(9.2px * var(--amp-scale));
   font-weight: 700;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.055em;
   cursor: pointer;
   white-space: nowrap;
   transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
@@ -1683,11 +1685,11 @@
 .cab-pair-btn {
   display: inline-flex;
   align-items: center;
-  gap: calc(5px * var(--s));
-  font-size: calc(9.5px * var(--s));
+  gap: calc(4px * var(--s));
+  font-size: calc(9px * var(--s));
   font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: calc(3.5px * var(--s)) calc(7.5px * var(--s));
+  letter-spacing: 0.045em;
+  padding: calc(3px * var(--s)) calc(6.5px * var(--s));
 }
 
 .cab-default-btn.has-default {
@@ -1735,7 +1737,7 @@
 }
 
 .cab-icon-reset {
-  padding: calc(3px * var(--s)) calc(5.5px * var(--s));
+  padding: calc(2.5px * var(--s)) calc(4.5px * var(--s));
   font-size: calc(10.5px * var(--s));
   line-height: 1.05;
   color: #a9b2c2;
@@ -1751,9 +1753,9 @@
 }
 
 .cab-stage-title {
-  font-size: calc(12.5px * var(--s));
+  font-size: calc(11.6px * var(--s));
   font-weight: 700;
-  letter-spacing: 0.055em;
+  letter-spacing: 0.03em;
   color: #e0e6f0;
   white-space: nowrap;
   overflow: hidden;
