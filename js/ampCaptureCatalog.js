@@ -1,23 +1,23 @@
 // Complete NAM Capture Catalog across all 17 dynamic amp head libraries (573 captures)
 // plus matching standalone bundled .nam captures from manifest.json.
 
-import { VH4_CAPTURES, resolveVh4CaptureJs } from './vh4Matrix.js?v=03e177f0c6';
-import { MTCH_CAPTURES, resolveMtchCaptureJs } from './mtchMatrix.js?v=03e177f0c6';
-import { SLO_CAPTURES, resolveSloCaptureJs } from './sloMatrix.js?v=03e177f0c6';
-import { FNDR_CAPTURES, resolveFndrCaptureJs } from './fndrMatrix.js?v=03e177f0c6';
-import { MORG_CAPTURES, resolveMorgCaptureJs } from './morgMatrix.js?v=03e177f0c6';
-import { PRS_CAPTURES, resolvePrsCaptureJs } from './prsMatrix.js?v=03e177f0c6';
-import { PV5150_CAPTURES, resolvePv5150CaptureJs } from './pv5150Matrix.js?v=03e177f0c6';
-import { EV5153_CAPTURES, resolveEv5153CaptureJs } from './ev5153Matrix.js?v=03e177f0c6';
-import { TR_CRS_CAPTURES, resolveTrCrsCaptureJs } from './trCrsMatrix.js?v=03e177f0c6';
-import { TR_SXS_CAPTURES, resolveTrSxsCaptureJs } from './trSxsMatrix.js?v=03e177f0c6';
-import { TR_OD50_CAPTURES, resolveTrOd50CaptureJs } from './trOd50Matrix.js?v=03e177f0c6';
-import { TR_TCL_CAPTURES, resolveTrTclCaptureJs } from './trTclMatrix.js?v=03e177f0c6';
-import { MESA_CAPTURES, resolveMesaCaptureJs } from './mesaMatrix.js?v=03e177f0c6';
-import { ORNG_CAPTURES, resolveOrngCaptureJs } from './orngMatrix.js?v=03e177f0c6';
-import { MRSH_JT100_CAPTURES, resolveMrshJt100CaptureJs } from './mrshJt100Matrix.js?v=03e177f0c6';
-import { MRSH_PLEXI_CAPTURES, resolveMrshPlexiCaptureJs } from './mrshPlexiMatrix.js?v=03e177f0c6';
-import { MRSH_JC800_CAPTURES, resolveMrshJc800CaptureJs } from './mrshJc800Matrix.js?v=03e177f0c6';
+import { VH4_CAPTURES, resolveVh4CaptureJs } from './vh4Matrix.js?v=51257a9196';
+import { MTCH_CAPTURES, resolveMtchCaptureJs } from './mtchMatrix.js?v=51257a9196';
+import { SLO_CAPTURES, resolveSloCaptureJs } from './sloMatrix.js?v=51257a9196';
+import { FNDR_CAPTURES, resolveFndrCaptureJs } from './fndrMatrix.js?v=51257a9196';
+import { MORG_CAPTURES, resolveMorgCaptureJs } from './morgMatrix.js?v=51257a9196';
+import { PRS_CAPTURES, resolvePrsCaptureJs } from './prsMatrix.js?v=51257a9196';
+import { PV5150_CAPTURES, resolvePv5150CaptureJs } from './pv5150Matrix.js?v=51257a9196';
+import { EV5153_CAPTURES, resolveEv5153CaptureJs } from './ev5153Matrix.js?v=51257a9196';
+import { TR_CRS_CAPTURES, resolveTrCrsCaptureJs } from './trCrsMatrix.js?v=51257a9196';
+import { TR_SXS_CAPTURES, resolveTrSxsCaptureJs } from './trSxsMatrix.js?v=51257a9196';
+import { TR_OD50_CAPTURES, resolveTrOd50CaptureJs } from './trOd50Matrix.js?v=51257a9196';
+import { TR_TCL_CAPTURES, resolveTrTclCaptureJs } from './trTclMatrix.js?v=51257a9196';
+import { MESA_CAPTURES, resolveMesaCaptureJs } from './mesaMatrix.js?v=51257a9196';
+import { ORNG_CAPTURES, resolveOrngCaptureJs } from './orngMatrix.js?v=51257a9196';
+import { MRSH_JT100_CAPTURES, resolveMrshJt100CaptureJs } from './mrshJt100Matrix.js?v=51257a9196';
+import { MRSH_PLEXI_CAPTURES, resolveMrshPlexiCaptureJs } from './mrshPlexiMatrix.js?v=51257a9196';
+import { MRSH_JC800_CAPTURES, resolveMrshJc800CaptureJs } from './mrshJc800Matrix.js?v=51257a9196';
 
 export const SKIN_CAPTURE_BANKS = {
   fender_supersonic: {

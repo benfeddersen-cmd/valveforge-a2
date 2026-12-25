@@ -3,8 +3,8 @@
 // 2 chrome bat toggles, square red INDICATOR lamp, shared reference-derived Marshall gold knobs,
 // 2x2 quad input jacks with moving Switchcraft plug and jumper patch loop.
 
-import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=03e177f0c6';
-import { placeAmpCable } from './ampCableRenderer.js?v=03e177f0c6';
+import { ALL_CUSTOM_PLATE_CLASSES } from './ampSkinLayouts.js?v=51257a9196';
+import { placeAmpCable } from './ampCableRenderer.js?v=51257a9196';
 
 export const PLEXI_PLATE = {
   left: 26.2,
@@ -60,12 +60,12 @@ export function renderPlexiPurpleFaceplate({ plateOverlay, jacksLayer, cableEl, 
         <button type="button" class="amp-jack-socket mrsh-jack-btn jcm-jack-sm" id="${j.id}"
           style="left:${p.sx.toFixed(2)}%;top:${p.sy.toFixed(2)}%;pointer-events:auto;"
           title="${j.title}" aria-label="${j.title}">
-          <img src="assets/hw/jack_socket.webp?v=03e177f0c6" alt="" draggable="false" />
+          <img src="assets/hw/jack_socket.webp?v=51257a9196" alt="" draggable="false" />
         </button>
       `;
     }).join('')}
     <div id="plexi-jumper-bridge" class="mrsh-jumper-bridge" hidden aria-hidden="true">
-      <img src="assets/hw/jumper_patch_loop.webp?v=03e177f0c6" alt="" draggable="false" />
+      <img src="assets/hw/jumper_patch_loop.webp?v=51257a9196" alt="" draggable="false" />
     </div>
   `;
 
@@ -85,7 +85,7 @@ export function renderPlexiPurpleFaceplate({ plateOverlay, jacksLayer, cableEl, 
     btn.title = aria;
     btn.setAttribute('aria-label', aria);
     const img = document.createElement('img');
-    img.src = 'assets/hw/toggle_up.webp?v=03e177f0c6';
+    img.src = 'assets/hw/toggle_up.webp?v=51257a9196';
     img.alt = '';
     img.draggable = false;
     btn.appendChild(img);
@@ -105,7 +105,7 @@ export function renderPlexiPurpleFaceplate({ plateOverlay, jacksLayer, cableEl, 
   });
 
   const lampHost = placeAt(plateOverlay, 21.8, 51.0);
-  lampHost.innerHTML = `<img class="mrsh-sq-ind" src="assets/hw/marshall_ind_red_on.webp?v=03e177f0c6" alt="Indicator" draggable="false" />`;
+  lampHost.innerHTML = `<img class="mrsh-sq-ind" src="assets/hw/marshall_ind_red_on.webp?v=51257a9196" alt="Indicator" draggable="false" />`;
   const lampImg = lampHost.querySelector('img');
 
   const knobDefs = [
@@ -123,7 +123,7 @@ export function renderPlexiPurpleFaceplate({ plateOverlay, jacksLayer, cableEl, 
     k.createSpriteKnob(host, {
       id: kd.id,
       label: kd.label,
-      sprite: 'assets/knobs/marshall_gold.webp?v=03e177f0c6',
+      sprite: 'assets/knobs/marshall_gold.webp?v=51257a9196',
       sizePx: 25,
       showTicks: false,
       hideLabel: true,
@@ -141,7 +141,7 @@ export function renderPlexiPurpleFaceplate({ plateOverlay, jacksLayer, cableEl, 
     k.createSpriteKnob(panHost, {
       id: `${prefix}Pan`,
       label: `PAN ${prefix === 'ampB' ? 'B' : 'A'}`,
-      sprite: 'assets/knobs/marshall_gold.webp?v=03e177f0c6',
+      sprite: 'assets/knobs/marshall_gold.webp?v=51257a9196',
       sizePx: 16,
       showTicks: false,
       hideLabel: true,
@@ -162,10 +162,10 @@ export function renderPlexiPurpleFaceplate({ plateOverlay, jacksLayer, cableEl, 
     const era = Math.round(p.plexiEra ?? 0) === 1 ? 1 : 0;
     const ch = Math.max(0, Math.min(2, Math.round(p.plexiChannel ?? 2)));
 
-    pwrTog.img.src = isFull ? 'assets/hw/toggle_up.webp?v=03e177f0c6' : 'assets/hw/toggle_down.webp?v=03e177f0c6';
-    eraTog.img.src = era === 1 ? 'assets/hw/toggle_down.webp?v=03e177f0c6' : 'assets/hw/toggle_up.webp?v=03e177f0c6';
+    pwrTog.img.src = isFull ? 'assets/hw/toggle_up.webp?v=51257a9196' : 'assets/hw/toggle_down.webp?v=51257a9196';
+    eraTog.img.src = era === 1 ? 'assets/hw/toggle_down.webp?v=51257a9196' : 'assets/hw/toggle_up.webp?v=51257a9196';
     eraTog.btn.title = era === 1 ? "1974 JMP 50 (Aluminum Era)" : "1968 Purple Plexi JMP 50";
-    lampImg.src = isFull ? 'assets/hw/marshall_ind_red_on.webp?v=03e177f0c6' : 'assets/hw/marshall_ind_red_off.webp?v=03e177f0c6';
+    lampImg.src = isFull ? 'assets/hw/marshall_ind_red_on.webp?v=51257a9196' : 'assets/hw/marshall_ind_red_off.webp?v=51257a9196';
     lampImg.classList.toggle('is-lite', !isFull);
 
     const activePt = ch === 1 ? iiHi : iHi;

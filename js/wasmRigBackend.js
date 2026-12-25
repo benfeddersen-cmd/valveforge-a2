@@ -1,24 +1,24 @@
 // WebAssembly AudioWorklet DSP Backend + Windows/WebAudio Live Guitar I/O Manager
 // Used automatically when served as the static WebAssembly build (index.html meta tag).
 
-import { VH4_CAPTURES, resolveVh4CaptureJs } from './vh4Matrix.js?v=03e177f0c6';
-import { MTCH_CAPTURES, resolveMtchCaptureJs } from './mtchMatrix.js?v=03e177f0c6';
-import { SLO_CAPTURES, resolveSloCaptureJs } from './sloMatrix.js?v=03e177f0c6';
-import { FNDR_CAPTURES, resolveFndrCaptureJs } from './fndrMatrix.js?v=03e177f0c6';
-import { MORG_CAPTURES, resolveMorgCaptureJs } from './morgMatrix.js?v=03e177f0c6';
-import { PRS_CAPTURES, resolvePrsCaptureJs } from './prsMatrix.js?v=03e177f0c6';
-import { PV5150_CAPTURES, resolvePv5150CaptureJs } from './pv5150Matrix.js?v=03e177f0c6';
-import { EV5153_CAPTURES, resolveEv5153CaptureJs } from './ev5153Matrix.js?v=03e177f0c6';
-import { TR_CRS_CAPTURES, resolveTrCrsCaptureJs } from './trCrsMatrix.js?v=03e177f0c6';
-import { TR_SXS_CAPTURES, resolveTrSxsCaptureJs } from './trSxsMatrix.js?v=03e177f0c6';
-import { TR_OD50_CAPTURES, resolveTrOd50CaptureJs } from './trOd50Matrix.js?v=03e177f0c6';
-import { TR_TCL_CAPTURES, resolveTrTclCaptureJs } from './trTclMatrix.js?v=03e177f0c6';
-import { MESA_CAPTURES, resolveMesaCaptureJs } from './mesaMatrix.js?v=03e177f0c6';
-import { ORNG_CAPTURES, resolveOrngCaptureJs } from './orngMatrix.js?v=03e177f0c6';
-import { MRSH_JT100_CAPTURES, resolveMrshJt100CaptureJs } from './mrshJt100Matrix.js?v=03e177f0c6';
-import { MRSH_PLEXI_CAPTURES, resolveMrshPlexiCaptureJs } from './mrshPlexiMatrix.js?v=03e177f0c6';
-import { MRSH_JC800_CAPTURES, resolveMrshJc800CaptureJs } from './mrshJc800Matrix.js?v=03e177f0c6';
-import { findMatrixCaptureByPath } from './ampCaptureCatalog.js?v=03e177f0c6';
+import { VH4_CAPTURES, resolveVh4CaptureJs } from './vh4Matrix.js?v=51257a9196';
+import { MTCH_CAPTURES, resolveMtchCaptureJs } from './mtchMatrix.js?v=51257a9196';
+import { SLO_CAPTURES, resolveSloCaptureJs } from './sloMatrix.js?v=51257a9196';
+import { FNDR_CAPTURES, resolveFndrCaptureJs } from './fndrMatrix.js?v=51257a9196';
+import { MORG_CAPTURES, resolveMorgCaptureJs } from './morgMatrix.js?v=51257a9196';
+import { PRS_CAPTURES, resolvePrsCaptureJs } from './prsMatrix.js?v=51257a9196';
+import { PV5150_CAPTURES, resolvePv5150CaptureJs } from './pv5150Matrix.js?v=51257a9196';
+import { EV5153_CAPTURES, resolveEv5153CaptureJs } from './ev5153Matrix.js?v=51257a9196';
+import { TR_CRS_CAPTURES, resolveTrCrsCaptureJs } from './trCrsMatrix.js?v=51257a9196';
+import { TR_SXS_CAPTURES, resolveTrSxsCaptureJs } from './trSxsMatrix.js?v=51257a9196';
+import { TR_OD50_CAPTURES, resolveTrOd50CaptureJs } from './trOd50Matrix.js?v=51257a9196';
+import { TR_TCL_CAPTURES, resolveTrTclCaptureJs } from './trTclMatrix.js?v=51257a9196';
+import { MESA_CAPTURES, resolveMesaCaptureJs } from './mesaMatrix.js?v=51257a9196';
+import { ORNG_CAPTURES, resolveOrngCaptureJs } from './orngMatrix.js?v=51257a9196';
+import { MRSH_JT100_CAPTURES, resolveMrshJt100CaptureJs } from './mrshJt100Matrix.js?v=51257a9196';
+import { MRSH_PLEXI_CAPTURES, resolveMrshPlexiCaptureJs } from './mrshPlexiMatrix.js?v=51257a9196';
+import { MRSH_JC800_CAPTURES, resolveMrshJc800CaptureJs } from './mrshJc800Matrix.js?v=51257a9196';
+import { findMatrixCaptureByPath } from './ampCaptureCatalog.js?v=51257a9196';
 
 const DEFAULT_PARAMS = {
   inputGainDb: 0.0,
@@ -376,7 +376,10 @@ const DEFAULT_PARAMS = {
 };
 
 const USER_PRESETS_KEY = 'valveforge_a2_user_presets_v1';
+const USER_DEFAULTS_KEY = 'valveforge_a2_user_defaults_v1';
 const AUDIO_IO_PREFS_KEY = 'valveforge_a2_audio_io_v1';
+let rigLoadSeq = 0;
+let userDefaultsCache = null;
 
 const state = {
   initialized: false,
@@ -487,123 +490,123 @@ let workletScriptPromise = null;
 const preloadedSprites = [];
 
 const PRELOAD_SPRITE_URLS = [
-  'assets/amps/diezel_vh4.webp?v=03e177f0c6',
-  'assets/amps/evh_5150iii_stealth.webp?v=03e177f0c6',
-  'assets/amps/fender_deluxe.webp?v=03e177f0c6',
-  'assets/amps/fender_supersonic.webp?v=03e177f0c6',
-  'assets/amps/marshall_jcm800.webp?v=03e177f0c6',
-  'assets/amps/marshall_jmp.webp?v=03e177f0c6',
-  'assets/amps/marshall_jtm100.webp?v=03e177f0c6',
-  'assets/amps/marshall_plexi_purple.webp?v=03e177f0c6',
-  'assets/amps/matchless_ac30.webp?v=03e177f0c6',
-  'assets/amps/mesa_rectifier_revc.webp?v=03e177f0c6',
-  'assets/amps/morgan_ac20.webp?v=03e177f0c6',
-  'assets/amps/orange_or100.webp?v=03e177f0c6',
-  'assets/amps/peavey_5150.webp?v=03e177f0c6',
-  'assets/amps/prs_mt15.webp?v=03e177f0c6',
-  'assets/amps/soldano_slo100.webp?v=03e177f0c6',
-  'assets/amps/tworock_classic.webp?v=03e177f0c6',
-  'assets/amps/tworock_sss.webp?v=03e177f0c6',
-  'assets/amps/tworock_ts1.webp?v=03e177f0c6',
-  'assets/amps/tworock_trad_clean.webp?v=03e177f0c6',
-  'assets/amp_heads/diezel_vh4_head.webp?v=03e177f0c6',
-  'assets/amp_heads/evh_5150iii_stealth_head.webp?v=03e177f0c6',
-  'assets/amp_heads/fender_deluxe_head.webp?v=03e177f0c6',
-  'assets/amp_heads/fender_supersonic_head.webp?v=03e177f0c6',
-  'assets/amp_heads/marshall_jcm800_head.webp?v=03e177f0c6',
-  'assets/amp_heads/marshall_jmp_head.webp?v=03e177f0c6',
-  'assets/amp_heads/marshall_jtm100_head.webp?v=03e177f0c6',
-  'assets/amp_heads/marshall_plexi_purple_head.webp?v=03e177f0c6',
-  'assets/amp_heads/matchless_ac30_head.webp?v=03e177f0c6',
-  'assets/amp_heads/mesa_rectifier_revc_head.webp?v=03e177f0c6',
-  'assets/amp_heads/morgan_ac20_head.webp?v=03e177f0c6',
-  'assets/amp_heads/orange_or100_head.webp?v=03e177f0c6',
-  'assets/amp_heads/peavey_5150_head.webp?v=03e177f0c6',
-  'assets/amp_heads/prs_mt15_head.webp?v=03e177f0c6',
-  'assets/amp_heads/soldano_slo100_head.webp?v=03e177f0c6',
-  'assets/amp_heads/tworock_classic_head.webp?v=03e177f0c6',
-  'assets/amp_heads/tworock_sss_head.webp?v=03e177f0c6',
-  'assets/amp_heads/tworock_ts1_head.webp?v=03e177f0c6',
-  'assets/amp_heads/tworock_trad_clean_head.webp?v=03e177f0c6',
-  'assets/cabs/cab_boutique_weave.webp?v=03e177f0c6',
-  'assets/cabs/cab_fender_silver.webp?v=03e177f0c6',
-  'assets/cabs/cab_highgain_4x12.webp?v=03e177f0c6',
-  'assets/cabs/cab_marshall_4x12.webp?v=03e177f0c6',
-  'assets/cabs/cab_orange_ppc412.webp?v=03e177f0c6',
-  'assets/cabs/ya_ftwn_212.webp?v=03e177f0c6',
-  'assets/cabs/ya_vx15_112.webp?v=03e177f0c6',
-  'assets/cabs/ya_vx30_212.webp?v=03e177f0c6',
-  'assets/cabs/ya_mtch_212.webp?v=03e177f0c6',
-  'assets/cabs/ya_york_212.webp?v=03e177f0c6',
-  'assets/cabs/ya_mes_212.webp?v=03e177f0c6',
-  'assets/cabs/ya_mrsh_412_mv30.webp?v=03e177f0c6',
-  'assets/cabs/ya_mrsh_412_t75.webp?v=03e177f0c6',
-  'assets/cabs/ya_fdmn_412.webp?v=03e177f0c6',
-  'assets/cabs/ya_5153_412.webp?v=03e177f0c6',
-  'assets/cabs/ya_vh_412.webp?v=03e177f0c6',
-  'assets/cabs/ya_mes_412.webp?v=03e177f0c6',
-  'assets/cabs/ya_orng_412.webp?v=03e177f0c6',
-  'assets/hw/cable_plug_left.webp?v=03e177f0c6',
-  'assets/hw/cable_plug_right.webp?v=03e177f0c6',
-  'assets/hw/fader_cap.webp?v=03e177f0c6',
-  'assets/hw/footswitch_3pdt.webp?v=03e177f0c6',
-  'assets/hw/jack_socket.webp?v=03e177f0c6',
-  'assets/hw/jewel_amber.webp?v=03e177f0c6',
-  'assets/hw/jewel_blue.webp?v=03e177f0c6',
-  'assets/hw/jewel_red.webp?v=03e177f0c6',
-  'assets/hw/jumper_patch_loop.webp?v=03e177f0c6',
-  'assets/hw/led_amber_off.webp?v=03e177f0c6',
-  'assets/hw/led_amber_on.webp?v=03e177f0c6',
-  'assets/hw/led_green_off.webp?v=03e177f0c6',
-  'assets/hw/led_green_on.webp?v=03e177f0c6',
-  'assets/hw/led_red_off.webp?v=03e177f0c6',
-  'assets/hw/led_red_on.webp?v=03e177f0c6',
-  'assets/hw/mics/mic_dyn_57.webp?v=03e177f0c6',
-  'assets/hw/mics/mic_dyn_58.webp?v=03e177f0c6',
-  'assets/hw/mics/mic_dyn_sm7.webp?v=03e177f0c6',
-  'assets/hw/mics/mic_dyn_421.webp?v=03e177f0c6',
-  'assets/hw/mics/mic_dyn_906.webp?v=03e177f0c6',
-  'assets/hw/mics/mic_rib_121.webp?v=03e177f0c6',
-  'assets/hw/mics/mic_rib_160.webp?v=03e177f0c6',
-  'assets/hw/mics/mic_rib_n22.webp?v=03e177f0c6',
-  'assets/hw/mics/mic_cnd_u47.webp?v=03e177f0c6',
-  'assets/hw/mics/mic_cnd_414.webp?v=03e177f0c6',
-  'assets/hw/mics/mic_cnd_184.webp?v=03e177f0c6',
-  'assets/hw/rocker_amber_off.webp?v=03e177f0c6',
-  'assets/hw/rocker_amber_on.webp?v=03e177f0c6',
-  'assets/hw/rocker_black_off.webp?v=03e177f0c6',
-  'assets/hw/rocker_black_on.webp?v=03e177f0c6',
-  'assets/hw/rocker_red_off.webp?v=03e177f0c6',
-  'assets/hw/rocker_red_on.webp?v=03e177f0c6',
-  'assets/hw/toggle_down.webp?v=03e177f0c6',
-  'assets/hw/toggle_up.webp?v=03e177f0c6',
-  'assets/hw/vh4_btn_amber.webp?v=03e177f0c6',
-  'assets/hw/vh4_btn_blue.webp?v=03e177f0c6',
-  'assets/hw/vh4_btn_green.webp?v=03e177f0c6',
-  'assets/hw/vh4_btn_off.webp?v=03e177f0c6',
-  'assets/hw/vh4_btn_red.webp?v=03e177f0c6',
-  'assets/knobs/chicken_black.webp?v=03e177f0c6',
-  'assets/knobs/chicken_cream.webp?v=03e177f0c6',
-  'assets/knobs/diezel_pointer.webp?v=03e177f0c6',
-  'assets/knobs/fender_black_radio.webp?v=03e177f0c6',
-  'assets/knobs/fender_skirted.webp?v=03e177f0c6',
-  'assets/knobs/fender_ss22_ivory.webp?v=03e177f0c6',
-  'assets/knobs/ivory_radio.webp?v=03e177f0c6',
-  'assets/knobs/knurled_chrome.webp?v=03e177f0c6',
-  'assets/knobs/marshall_gold.webp?v=03e177f0c6',
-  'assets/knobs/marshall_silver.webp?v=03e177f0c6',
-  'assets/knobs/matchless_cream.webp?v=03e177f0c6',
-  'assets/knobs/mesa_chrome_dome.webp?v=03e177f0c6',
-  'assets/knobs/morgan_chicken_white.webp?v=03e177f0c6',
-  'assets/knobs/orange_rv_black.webp?v=03e177f0c6',
-  'assets/knobs/prs_mt15_black.webp?v=03e177f0c6',
-  'assets/knobs/pv_evh_chicken.webp?v=03e177f0c6',
-  'assets/knobs/soldano_fluted.webp?v=03e177f0c6',
-  'assets/knobs/soldano_silver_cap.webp?v=03e177f0c6',
-  'assets/knobs/tworock_silver.webp?v=03e177f0c6',
-  'assets/stages/eq_rack_scene.webp?v=03e177f0c6',
-  'assets/stages/fx_rack_bay_scene.webp?v=03e177f0c6',
-  'assets/stages/pedalboard_wired_scene.webp?v=03e177f0c6',
+  'assets/amps/diezel_vh4.webp?v=51257a9196',
+  'assets/amps/evh_5150iii_stealth.webp?v=51257a9196',
+  'assets/amps/fender_deluxe.webp?v=51257a9196',
+  'assets/amps/fender_supersonic.webp?v=51257a9196',
+  'assets/amps/marshall_jcm800.webp?v=51257a9196',
+  'assets/amps/marshall_jmp.webp?v=51257a9196',
+  'assets/amps/marshall_jtm100.webp?v=51257a9196',
+  'assets/amps/marshall_plexi_purple.webp?v=51257a9196',
+  'assets/amps/matchless_ac30.webp?v=51257a9196',
+  'assets/amps/mesa_rectifier_revc.webp?v=51257a9196',
+  'assets/amps/morgan_ac20.webp?v=51257a9196',
+  'assets/amps/orange_or100.webp?v=51257a9196',
+  'assets/amps/peavey_5150.webp?v=51257a9196',
+  'assets/amps/prs_mt15.webp?v=51257a9196',
+  'assets/amps/soldano_slo100.webp?v=51257a9196',
+  'assets/amps/tworock_classic.webp?v=51257a9196',
+  'assets/amps/tworock_sss.webp?v=51257a9196',
+  'assets/amps/tworock_ts1.webp?v=51257a9196',
+  'assets/amps/tworock_trad_clean.webp?v=51257a9196',
+  'assets/amp_heads/diezel_vh4_head.webp?v=51257a9196',
+  'assets/amp_heads/evh_5150iii_stealth_head.webp?v=51257a9196',
+  'assets/amp_heads/fender_deluxe_head.webp?v=51257a9196',
+  'assets/amp_heads/fender_supersonic_head.webp?v=51257a9196',
+  'assets/amp_heads/marshall_jcm800_head.webp?v=51257a9196',
+  'assets/amp_heads/marshall_jmp_head.webp?v=51257a9196',
+  'assets/amp_heads/marshall_jtm100_head.webp?v=51257a9196',
+  'assets/amp_heads/marshall_plexi_purple_head.webp?v=51257a9196',
+  'assets/amp_heads/matchless_ac30_head.webp?v=51257a9196',
+  'assets/amp_heads/mesa_rectifier_revc_head.webp?v=51257a9196',
+  'assets/amp_heads/morgan_ac20_head.webp?v=51257a9196',
+  'assets/amp_heads/orange_or100_head.webp?v=51257a9196',
+  'assets/amp_heads/peavey_5150_head.webp?v=51257a9196',
+  'assets/amp_heads/prs_mt15_head.webp?v=51257a9196',
+  'assets/amp_heads/soldano_slo100_head.webp?v=51257a9196',
+  'assets/amp_heads/tworock_classic_head.webp?v=51257a9196',
+  'assets/amp_heads/tworock_sss_head.webp?v=51257a9196',
+  'assets/amp_heads/tworock_ts1_head.webp?v=51257a9196',
+  'assets/amp_heads/tworock_trad_clean_head.webp?v=51257a9196',
+  'assets/cabs/cab_boutique_weave.webp?v=51257a9196',
+  'assets/cabs/cab_fender_silver.webp?v=51257a9196',
+  'assets/cabs/cab_highgain_4x12.webp?v=51257a9196',
+  'assets/cabs/cab_marshall_4x12.webp?v=51257a9196',
+  'assets/cabs/cab_orange_ppc412.webp?v=51257a9196',
+  'assets/cabs/ya_ftwn_212.webp?v=51257a9196',
+  'assets/cabs/ya_vx15_112.webp?v=51257a9196',
+  'assets/cabs/ya_vx30_212.webp?v=51257a9196',
+  'assets/cabs/ya_mtch_212.webp?v=51257a9196',
+  'assets/cabs/ya_york_212.webp?v=51257a9196',
+  'assets/cabs/ya_mes_212.webp?v=51257a9196',
+  'assets/cabs/ya_mrsh_412_mv30.webp?v=51257a9196',
+  'assets/cabs/ya_mrsh_412_t75.webp?v=51257a9196',
+  'assets/cabs/ya_fdmn_412.webp?v=51257a9196',
+  'assets/cabs/ya_5153_412.webp?v=51257a9196',
+  'assets/cabs/ya_vh_412.webp?v=51257a9196',
+  'assets/cabs/ya_mes_412.webp?v=51257a9196',
+  'assets/cabs/ya_orng_412.webp?v=51257a9196',
+  'assets/hw/cable_plug_left.webp?v=51257a9196',
+  'assets/hw/cable_plug_right.webp?v=51257a9196',
+  'assets/hw/fader_cap.webp?v=51257a9196',
+  'assets/hw/footswitch_3pdt.webp?v=51257a9196',
+  'assets/hw/jack_socket.webp?v=51257a9196',
+  'assets/hw/jewel_amber.webp?v=51257a9196',
+  'assets/hw/jewel_blue.webp?v=51257a9196',
+  'assets/hw/jewel_red.webp?v=51257a9196',
+  'assets/hw/jumper_patch_loop.webp?v=51257a9196',
+  'assets/hw/led_amber_off.webp?v=51257a9196',
+  'assets/hw/led_amber_on.webp?v=51257a9196',
+  'assets/hw/led_green_off.webp?v=51257a9196',
+  'assets/hw/led_green_on.webp?v=51257a9196',
+  'assets/hw/led_red_off.webp?v=51257a9196',
+  'assets/hw/led_red_on.webp?v=51257a9196',
+  'assets/hw/mics/mic_dyn_57.webp?v=51257a9196',
+  'assets/hw/mics/mic_dyn_58.webp?v=51257a9196',
+  'assets/hw/mics/mic_dyn_sm7.webp?v=51257a9196',
+  'assets/hw/mics/mic_dyn_421.webp?v=51257a9196',
+  'assets/hw/mics/mic_dyn_906.webp?v=51257a9196',
+  'assets/hw/mics/mic_rib_121.webp?v=51257a9196',
+  'assets/hw/mics/mic_rib_160.webp?v=51257a9196',
+  'assets/hw/mics/mic_rib_n22.webp?v=51257a9196',
+  'assets/hw/mics/mic_cnd_u47.webp?v=51257a9196',
+  'assets/hw/mics/mic_cnd_414.webp?v=51257a9196',
+  'assets/hw/mics/mic_cnd_184.webp?v=51257a9196',
+  'assets/hw/rocker_amber_off.webp?v=51257a9196',
+  'assets/hw/rocker_amber_on.webp?v=51257a9196',
+  'assets/hw/rocker_black_off.webp?v=51257a9196',
+  'assets/hw/rocker_black_on.webp?v=51257a9196',
+  'assets/hw/rocker_red_off.webp?v=51257a9196',
+  'assets/hw/rocker_red_on.webp?v=51257a9196',
+  'assets/hw/toggle_down.webp?v=51257a9196',
+  'assets/hw/toggle_up.webp?v=51257a9196',
+  'assets/hw/vh4_btn_amber.webp?v=51257a9196',
+  'assets/hw/vh4_btn_blue.webp?v=51257a9196',
+  'assets/hw/vh4_btn_green.webp?v=51257a9196',
+  'assets/hw/vh4_btn_off.webp?v=51257a9196',
+  'assets/hw/vh4_btn_red.webp?v=51257a9196',
+  'assets/knobs/chicken_black.webp?v=51257a9196',
+  'assets/knobs/chicken_cream.webp?v=51257a9196',
+  'assets/knobs/diezel_pointer.webp?v=51257a9196',
+  'assets/knobs/fender_black_radio.webp?v=51257a9196',
+  'assets/knobs/fender_skirted.webp?v=51257a9196',
+  'assets/knobs/fender_ss22_ivory.webp?v=51257a9196',
+  'assets/knobs/ivory_radio.webp?v=51257a9196',
+  'assets/knobs/knurled_chrome.webp?v=51257a9196',
+  'assets/knobs/marshall_gold.webp?v=51257a9196',
+  'assets/knobs/marshall_silver.webp?v=51257a9196',
+  'assets/knobs/matchless_cream.webp?v=51257a9196',
+  'assets/knobs/mesa_chrome_dome.webp?v=51257a9196',
+  'assets/knobs/morgan_chicken_white.webp?v=51257a9196',
+  'assets/knobs/orange_rv_black.webp?v=51257a9196',
+  'assets/knobs/prs_mt15_black.webp?v=51257a9196',
+  'assets/knobs/pv_evh_chicken.webp?v=51257a9196',
+  'assets/knobs/soldano_fluted.webp?v=51257a9196',
+  'assets/knobs/soldano_silver_cap.webp?v=51257a9196',
+  'assets/knobs/tworock_silver.webp?v=51257a9196',
+  'assets/stages/eq_rack_scene.webp?v=51257a9196',
+  'assets/stages/fx_rack_bay_scene.webp?v=51257a9196',
+  'assets/stages/pedalboard_wired_scene.webp?v=51257a9196',
 ];
 
 let audioCtx = null;
@@ -733,6 +736,342 @@ function writeUserPresets(list) {
   } catch {}
 }
 
+const AMP_SHARED_PARAM_IDS = new Set([
+  'ampAA2Full', 'ampAOversampling', 'ampAOutputMode', 'ampADriveDb',
+  'ampAEqEnabled', 'ampABass', 'ampAMid', 'ampATreble', 'ampAPresence',
+  'ampADepth', 'ampAMasterDb', 'ampAPan',
+]);
+
+const CAB_DEFAULT_PARAM_IDS = [
+  'cabABypass', 'cabAEnabled', 'cabALowCutHz', 'cabAHighCutHz', 'cabADelayMs', 'cabAPhaseInvert', 'cabAPan',
+  'cabBEnabled', 'cabBLowCutHz', 'cabBHighCutHz', 'cabBDelayMs', 'cabBPhaseInvert', 'cabBPan', 'cabBlend',
+  'cabSpeakerVariant', 'cabMixMode',
+  'cabMic1Model', 'cabMic1Position', 'cabMic1Distance', 'cabMic1LevelDb', 'cabMic1RoomSend', 'cabMic1RoomLevelDb',
+  'cabMic2Model', 'cabMic2Position', 'cabMic2Distance', 'cabMic2LevelDb', 'cabMic2RoomSend', 'cabMic2RoomLevelDb',
+  'cabRoomType', 'cabResonanceDb',
+];
+
+function normalizeAmpSkin(skinOrModelId) {
+  const s = String(skinOrModelId || '').trim().toLowerCase();
+  if (!s) return 'morgan_ac20';
+  if (s === 'orange-rockerverb' || s === 'orange_rockerverb' || s === 'orange-or30' || s === 'orange_or30' ||
+      s === 'orange-or100' || s === 'orange_or100' || s === 'orange-rockerverb-100') return 'orange_or100';
+  if (s === 'marshall-jmp' || s === 'marshall_jmp' || s === 'marshall-plexi-purple' || s === 'marshall_plexi_purple') return 'marshall_plexi_purple';
+  if (s === 'marshall-jtm100' || s === 'marshall_jtm100') return 'marshall_jtm100';
+  if (s === 'marshall-jcm800' || s === 'marshall_jcm800') return 'marshall_jcm800';
+  if (s === 'tworock-classic-reverb' || s === 'tworock_classic') return 'tworock_classic';
+  if (s === 'tworock-sss' || s === 'tworock_sss') return 'tworock_sss';
+  if (s === 'tworock-ts1' || s === 'tworock_ts1') return 'tworock_ts1';
+  if (s === 'tworock-trad-clean' || s === 'tworock_trad_clean') return 'tworock_trad_clean';
+  if (s === 'morgan-ac20' || s === 'morgan_ac20') return 'morgan_ac20';
+  if (s === 'matchless-ac30' || s === 'matchless_ac30') return 'matchless_ac30';
+  if (s === 'fender-supersonic' || s === 'fender_supersonic') return 'fender_supersonic';
+  if (s === 'fender-deluxe' || s === 'fender_deluxe' || s === 'fender-deluxe-64') return 'fender_deluxe';
+  if (s === 'prs-mt15' || s === 'prs_mt15') return 'prs_mt15';
+  if (s === 'peavey-5150' || s === 'peavey_5150') return 'peavey_5150';
+  if (s === 'evh-5150iii-stealth' || s === 'evh_5150iii_stealth') return 'evh_5150iii_stealth';
+  if (s === 'soldano-slo100' || s === 'soldano-slo-100' || s === 'soldano_slo100') return 'soldano_slo100';
+  if (s === 'diezel-vh4' || s === 'diezel_vh4') return 'diezel_vh4';
+  if (s === 'mesa-rectifier-revc' || s === 'mesa-dual-rectifier-revc' || s === 'mesa_rectifier_revc') return 'mesa_rectifier_revc';
+  return s.replace(/-/g, '_');
+}
+
+function normalizeCabKey(pathOrFileOrId) {
+  if (!pathOrFileOrId) return '';
+  let base = String(pathOrFileOrId);
+  const slash = Math.max(base.lastIndexOf('/'), base.lastIndexOf('\\'));
+  if (slash >= 0) base = base.slice(slash + 1);
+  base = base.toLowerCase();
+  if (base.startsWith('ya-') && !base.endsWith('.vfcab')) base += '.vfcab';
+  return base;
+}
+
+function matrixSubdirForSkinJs(skin) {
+  switch (skin) {
+    case 'diezel_vh4': return '/vh4/';
+    case 'matchless_ac30': return '/mtch/';
+    case 'soldano_slo100': return '/slo/';
+    case 'fender_supersonic': return '/fndr/';
+    case 'morgan_ac20': return '/morg/';
+    case 'prs_mt15': return '/prs/';
+    case 'peavey_5150': return '/pv5150/';
+    case 'evh_5150iii_stealth': return '/ev5153/';
+    case 'tworock_classic': return '/trcrs/';
+    case 'tworock_sss': return '/trsxs/';
+    case 'tworock_ts1': return '/trod50/';
+    case 'tworock_trad_clean': return '/trtcl/';
+    case 'mesa_rectifier_revc': return '/mesdrec/';
+    case 'orange_or100': return '/orngrv/';
+    case 'marshall_jtm100': return '/mrshjt100/';
+    case 'marshall_plexi_purple': return '/mrshplexi/';
+    case 'marshall_jcm800': return '/mrshjc800/';
+    default: return '';
+  }
+}
+
+function isAmpParamForSkin(paramId, skin) {
+  if (AMP_SHARED_PARAM_IDS.has(paramId)) return true;
+  const s = normalizeAmpSkin(skin);
+  switch (s) {
+    case 'diezel_vh4': return paramId.startsWith('vh4');
+    case 'matchless_ac30': return paramId.startsWith('mtch');
+    case 'soldano_slo100': return paramId.startsWith('slo');
+    case 'fender_supersonic': return paramId.startsWith('fndr');
+    case 'morgan_ac20': return paramId.startsWith('morg');
+    case 'prs_mt15': return paramId.startsWith('prs');
+    case 'peavey_5150': return paramId.startsWith('pv');
+    case 'evh_5150iii_stealth': return paramId.startsWith('evh');
+    case 'tworock_classic': return paramId.startsWith('trCrs') || paramId === 'trStandby';
+    case 'tworock_sss': return paramId.startsWith('trSxs') || paramId === 'trStandby';
+    case 'tworock_ts1': return paramId.startsWith('trTs1') || paramId === 'trStandby';
+    case 'tworock_trad_clean': return paramId.startsWith('trTcl') || paramId === 'trStandby';
+    case 'mesa_rectifier_revc': return paramId.startsWith('mesa');
+    case 'orange_or100': return paramId.startsWith('orng');
+    case 'marshall_jtm100': return paramId.startsWith('jtm');
+    case 'marshall_plexi_purple': return paramId.startsWith('plexi');
+    case 'marshall_jcm800': return paramId.startsWith('jcm');
+    default: return false;
+  }
+}
+
+function loadUserDefaults() {
+  if (userDefaultsCache) return userDefaultsCache;
+  const empty = { version: 1, ampDefaults: {}, cabDefaults: {}, matchedCabs: {} };
+  try {
+    if (typeof localStorage !== 'undefined') {
+      const raw = JSON.parse(localStorage.getItem(USER_DEFAULTS_KEY) || 'null');
+      if (raw && typeof raw === 'object') {
+        userDefaultsCache = {
+          version: 1,
+          ampDefaults: (raw.ampDefaults && typeof raw.ampDefaults === 'object') ? raw.ampDefaults : {},
+          cabDefaults: (raw.cabDefaults && typeof raw.cabDefaults === 'object') ? raw.cabDefaults : {},
+          matchedCabs: (raw.matchedCabs && typeof raw.matchedCabs === 'object') ? raw.matchedCabs : {},
+        };
+        return userDefaultsCache;
+      }
+    }
+  } catch {}
+  userDefaultsCache = empty;
+  return userDefaultsCache;
+}
+
+function writeUserDefaults(data) {
+  userDefaultsCache = data;
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(USER_DEFAULTS_KEY, JSON.stringify(data));
+    }
+  } catch {}
+}
+
+function getUserDefaultsSummary() {
+  const d = loadUserDefaults();
+  return {
+    ampDefaults: Object.keys(d.ampDefaults || {}),
+    cabDefaults: Object.keys(d.cabDefaults || {}),
+    matchedCabs: { ...(d.matchedCabs || {}) },
+  };
+}
+
+function toPortableCabRefJs(cabPathOrFile) {
+  if (!cabPathOrFile) return '';
+  const key = normalizeCabKey(cabPathOrFile);
+  const bundled = state.irs.find((x) => x.isBundled && normalizeCabKey(x.file) === key);
+  if (bundled) return bundled.file;
+  if (!String(cabPathOrFile).includes('/') && !String(cabPathOrFile).includes('\\')) return key;
+  return String(cabPathOrFile);
+}
+
+function resetAmpParamsToFactoryJs(skin) {
+  const s = normalizeAmpSkin(skin);
+  const patch = {};
+  for (const [k, v] of Object.entries(DEFAULT_PARAMS)) {
+    if (isAmpParamForSkin(k, s)) {
+      state.params[k] = v;
+      patch[k] = v;
+    }
+  }
+  for (const rk of ['orngReverb', 'trCrsRevSend', 'trSxsRevSend', 'trTclRevSend', 'trStandby']) {
+    state.params[rk] = 0.0;
+    patch[rk] = 0.0;
+  }
+  return patch;
+}
+
+function resetCabParamsToFactoryJs() {
+  const patch = {};
+  for (const k of CAB_DEFAULT_PARAM_IDS) {
+    if (k in DEFAULT_PARAMS) {
+      state.params[k] = DEFAULT_PARAMS[k];
+      patch[k] = DEFAULT_PARAMS[k];
+    }
+  }
+  return patch;
+}
+
+function applyAmpDefaultToStateJs(skin, patchTarget = {}) {
+  const s = normalizeAmpSkin(skin);
+  const entry = loadUserDefaults().ampDefaults?.[s];
+  if (!entry || typeof entry !== 'object') {
+    return { applied: false, customModelPath: '', patch: patchTarget };
+  }
+  if (entry.params && typeof entry.params === 'object') {
+    for (const [k, v] of Object.entries(entry.params)) {
+      if (isAmpParamForSkin(k, s) && k in DEFAULT_PARAMS) {
+        const num = typeof v === 'boolean' ? (v ? 1.0 : 0.0) : Number(v);
+        if (Number.isFinite(num)) {
+          state.params[k] = num;
+          patchTarget[k] = num;
+        }
+      }
+    }
+  }
+  return {
+    applied: true,
+    customModelPath: typeof entry.customModelPath === 'string' ? entry.customModelPath : '',
+    patch: patchTarget,
+  };
+}
+
+function applyCabDefaultToStateJs(cabPathOrKey, patchTarget = {}) {
+  const key = normalizeCabKey(cabPathOrKey);
+  const entry = key ? loadUserDefaults().cabDefaults?.[key] : null;
+  if (!entry || typeof entry !== 'object') {
+    return { applied: false, patch: patchTarget };
+  }
+  if (entry.params && typeof entry.params === 'object') {
+    for (const [k, v] of Object.entries(entry.params)) {
+      if (CAB_DEFAULT_PARAM_IDS.includes(k) && k in DEFAULT_PARAMS) {
+        const num = typeof v === 'boolean' ? (v ? 1.0 : 0.0) : Number(v);
+        if (Number.isFinite(num)) {
+          state.params[k] = num;
+          patchTarget[k] = num;
+        }
+      }
+    }
+  }
+  return { applied: true, patch: patchTarget };
+}
+
+function resolveMatchedCabForSkinJs(skin, factoryDefaultIr) {
+  const s = normalizeAmpSkin(skin);
+  const custom = loadUserDefaults().matchedCabs?.[s];
+  if (custom && typeof custom === 'string' && findIr(custom)) {
+    return custom;
+  }
+  return factoryDefaultIr || '';
+}
+
+function getFactoryModelForSkinJs(skin) {
+  const s = normalizeAmpSkin(skin);
+  return state.models.find((m) => m.isArchetype && normalizeAmpSkin(m.skin) === s)
+    || state.models.find((m) => normalizeAmpSkin(m.skin) === s)
+    || null;
+}
+
+function getFactoryDefaultIrForSkinJs(skin) {
+  return getFactoryModelForSkinJs(skin)?.defaultIr || '';
+}
+
+function resolveDynamicCaptureForSkinJs(skin, params, prevIdx = -1) {
+  switch (normalizeAmpSkin(skin)) {
+    case 'diezel_vh4': return { subdir: 'vh4', label: 'Diezel VH4', arch: 'SlimmableContainer', slim: true, cap: resolveVh4CaptureJs(params, prevIdx) };
+    case 'matchless_ac30': return { subdir: 'mtch', label: 'Matchless HC-30', arch: 'SlimmableContainer', slim: true, cap: resolveMtchCaptureJs(params, prevIdx) };
+    case 'soldano_slo100': return { subdir: 'slo', label: 'Soldano SLO-100', arch: 'SlimmableContainer', slim: true, cap: resolveSloCaptureJs(params, prevIdx) };
+    case 'fender_supersonic': return { subdir: 'fndr', label: 'Fender Super-Sonic 60', arch: 'SlimmableContainer', slim: true, cap: resolveFndrCaptureJs(params, prevIdx) };
+    case 'morgan_ac20': return { subdir: 'morg', label: 'Morgan AC20 Deluxe', arch: 'SlimmableContainer', slim: true, cap: resolveMorgCaptureJs(params, prevIdx) };
+    case 'prs_mt15': return { subdir: 'prs', label: 'PRS MT 15', arch: 'SlimmableContainer', slim: true, cap: resolvePrsCaptureJs(params, prevIdx) };
+    case 'peavey_5150': return { subdir: 'pv5150', label: 'Peavey 5150', arch: 'SlimmableContainer', slim: true, cap: resolvePv5150CaptureJs(params, prevIdx) };
+    case 'evh_5150iii_stealth': return { subdir: 'ev5153', label: 'EVH 5150III Stealth', arch: 'SlimmableContainer', slim: true, cap: resolveEv5153CaptureJs(params, prevIdx) };
+    case 'tworock_classic': return { subdir: 'trcrs', label: 'Two-Rock Classic Reverb', arch: 'WaveNet', slim: false, cap: resolveTrCrsCaptureJs(params, prevIdx) };
+    case 'tworock_sss': return { subdir: 'trsxs', label: 'Two-Rock Silver Sterling', arch: 'SlimmableContainer', slim: true, cap: resolveTrSxsCaptureJs(params, prevIdx) };
+    case 'tworock_ts1': return { subdir: 'trod50', label: 'Two-Rock TS1', arch: 'WaveNet', slim: false, cap: resolveTrOd50CaptureJs(params, prevIdx) };
+    case 'tworock_trad_clean': return { subdir: 'trtcl', label: 'Two-Rock Traditional Clean', arch: 'WaveNet', slim: false, cap: resolveTrTclCaptureJs(params, prevIdx) };
+    case 'mesa_rectifier_revc': return { subdir: 'mesdrec', label: 'Mesa Dual Rectifier', arch: 'SlimmableContainer', slim: true, cap: resolveMesaCaptureJs(params, prevIdx) };
+    case 'orange_or100': return { subdir: 'orngrv', label: 'Orange Rockerverb 100', arch: 'WaveNet', slim: false, cap: resolveOrngCaptureJs(params, prevIdx) };
+    case 'marshall_jtm100': return { subdir: 'mrshjt100', label: 'Marshall JTM 45/100', arch: 'SlimmableContainer', slim: true, cap: resolveMrshJt100CaptureJs(params, prevIdx) };
+    case 'marshall_plexi_purple': return { subdir: 'mrshplexi', label: 'Marshall Purple Plexi', arch: 'SlimmableContainer', slim: true, cap: resolveMrshPlexiCaptureJs(params, prevIdx) };
+    case 'marshall_jcm800': return { subdir: 'mrshjc800', label: 'Marshall JCM 800', arch: 'SlimmableContainer', slim: true, cap: resolveMrshJc800CaptureJs(params, prevIdx) };
+    default: return null;
+  }
+}
+
+function applyInitialBootDefaultsJs() {
+  const skin = normalizeAmpSkin(state.effectiveSkin || state.telemetry?.effectiveSkin || 'morgan_ac20');
+  const d = loadUserDefaults();
+  if (d.ampDefaults && d.ampDefaults[skin]) {
+    resetAmpParamsToFactoryJs(skin);
+    const { customModelPath } = applyAmpDefaultToStateJs(skin);
+    const customModel = customModelPath ? findModel(customModelPath) : null;
+    const baseModel = getFactoryModelForSkinJs(skin);
+    if (customModel) {
+      setMirroredIdxForSkin(skin, -2);
+      state.telemetry.ampA = {
+        ...state.telemetry.ampA,
+        loaded: true,
+        path: customModel.fullPath,
+        name: customModel.name,
+        architecture: customModel.architecture,
+        slimmable: customModel.architecture === 'SlimmableContainer',
+        a2Full: (state.params.ampAA2Full ?? 1) >= 0.5,
+        skinHint: skin,
+      };
+    } else {
+      const dyn = resolveDynamicCaptureForSkinJs(skin, state.params, -1);
+      if (dyn && dyn.cap) {
+        setMirroredIdxForSkin(skin, dyn.cap.index);
+        state.telemetry.ampA = {
+          ...state.telemetry.ampA,
+          loaded: true,
+          path: `/assets/models/${dyn.subdir}/${dyn.cap.file}`,
+          name: `${dyn.label} · ${dyn.cap.tag}`,
+          architecture: dyn.arch,
+          slimmable: dyn.slim,
+          a2Full: (state.params.ampAA2Full ?? 1) >= 0.5,
+          skinHint: skin,
+        };
+      } else if (baseModel) {
+        state.telemetry.ampA = {
+          ...state.telemetry.ampA,
+          loaded: true,
+          path: baseModel.fullPath,
+          name: baseModel.name,
+          architecture: baseModel.architecture,
+          skinHint: skin,
+        };
+      }
+    }
+  }
+
+  const hasCustomPair = Boolean(d.matchedCabs && d.matchedCabs[skin]);
+  if (hasCustomPair) {
+    const targetIrSpec = resolveMatchedCabForSkinJs(skin, getFactoryDefaultIrForSkinJs(skin));
+    const ir = targetIrSpec ? findIr(targetIrSpec) : null;
+    if (ir) {
+      resetCabParamsToFactoryJs();
+      state.params.cabABypass = 0;
+      state.params.cabAEnabled = 1;
+      applyCabDefaultToStateJs(targetIrSpec);
+      state.telemetry.cabA = {
+        ...state.telemetry.cabA,
+        loaded: true,
+        path: ir.fullPath,
+        name: ir.name,
+        numChannels: 2,
+        sourceSampleRate: 48000,
+      };
+    }
+  } else if (state.telemetry.cabA?.path) {
+    const cabKey = normalizeCabKey(state.telemetry.cabA.path);
+    if (d.cabDefaults && d.cabDefaults[cabKey]) {
+      resetCabParamsToFactoryJs();
+      state.params.cabABypass = 0;
+      state.params.cabAEnabled = 1;
+      applyCabDefaultToStateJs(cabKey);
+    }
+  }
+}
+
 function buildInitialParamSpecsFallback() {
   return Object.entries(DEFAULT_PARAMS).map(([id, defVal]) => ({
     id,
@@ -751,7 +1090,7 @@ async function fetchBinaryCached(fetchUrl) {
   if (fetchedBytesCache.has(fetchUrl)) {
     return fetchedBytesCache.get(fetchUrl);
   }
-  const res = await fetch(fetchUrl + (fetchUrl.includes('?') ? '&' : '?') + 'v=03e177f0c6');
+  const res = await fetch(fetchUrl + (fetchUrl.includes('?') ? '&' : '?') + 'v=51257a9196');
   if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${fetchUrl}`);
   const bytes = new Uint8Array(await res.arrayBuffer());
   fetchedBytesCache.set(fetchUrl, bytes);
@@ -760,7 +1099,7 @@ async function fetchBinaryCached(fetchUrl) {
 
 function getWasmBinaryPromise() {
   if (!wasmBinaryPromise) {
-    wasmBinaryPromise = fetch('wasm/valveforge_dsp.wasm?v=03e177f0c6').then(async (res) => {
+    wasmBinaryPromise = fetch('wasm/valveforge_dsp.wasm?v=51257a9196').then(async (res) => {
       if (!res.ok) throw new Error(`Failed to fetch wasm/valveforge_dsp.wasm (${res.status})`);
       return res.arrayBuffer();
     });
@@ -770,7 +1109,7 @@ function getWasmBinaryPromise() {
 
 function getWorkletScriptPromise() {
   if (!workletScriptPromise) {
-    workletScriptPromise = fetch('wasm/valveforge-worklet.js?v=03e177f0c6').then(async (res) => {
+    workletScriptPromise = fetch('wasm/valveforge-worklet.js?v=51257a9196').then(async (res) => {
       if (!res.ok) throw new Error(`Failed to fetch wasm/valveforge-worklet.js (${res.status})`);
       return res.text();
     });
@@ -992,8 +1331,8 @@ function applyMirrorPreset(presetId) {
 async function initCatalogIfNeeded() {
   if (state.initialized) return;
   const [manifestRes, presetsRes] = await Promise.all([
-    fetch('dsp-assets/models/manifest.json?v=03e177f0c6'),
-    fetch('dsp-assets/presets/factory_presets.json?v=03e177f0c6'),
+    fetch('dsp-assets/models/manifest.json?v=51257a9196'),
+    fetch('dsp-assets/presets/factory_presets.json?v=51257a9196'),
   ]);
   const manifest = manifestRes.ok ? await manifestRes.json() : { models: [], irs: [] };
   const presetsJson = presetsRes.ok ? await presetsRes.json() : { presets: [] };
@@ -1021,6 +1360,7 @@ async function initCatalogIfNeeded() {
   state.presets = [...factory, ...user];
   state.paramSpecs = buildInitialParamSpecsFallback();
   applyMirrorPreset(state.presets[0]?.id || '01-morgan-ac20-twilight');
+  applyInitialBootDefaultsJs();
   state.initialized = true;
 
   // Lightweight startup: pre-warm WASM, AudioWorklet, DI WAV, and ONLY the active preset's model & cab bank.
@@ -1744,6 +2084,7 @@ export async function wasmRpc(method, args = {}) {
         models: state.models,
         irs: state.irs,
         t3kStatus: state.t3kStatus,
+        userDefaults: getUserDefaultsSummary(),
         telemetry: { ...state.telemetry },
       };
     }
@@ -2015,253 +2356,151 @@ export async function wasmRpc(method, args = {}) {
     }
 
     case 'selectArchetype': {
+      const mySeq = ++rigLoadSeq;
       const m = findModel(args.modelId);
       if (!m) return { ok: false, error: `Unknown model: ${args.modelId}` };
       const slot = args.slot === 'ampB' ? 'ampB' : 'ampA';
       const matchCab = args.matchCab !== false;
+      const skin = normalizeAmpSkin(m.skin || m.id);
 
-      if (slot === 'ampA' && m.skin) {
-        state.skinMode = m.skin;
-        state.effectiveSkin = m.skin;
-        state.telemetry.skinMode = m.skin;
-        state.telemetry.effectiveSkin = m.skin;
-        state.params.orngReverb = 0.0;
-        state.params.trCrsRevSend = 0.0;
-        state.params.trSxsRevSend = 0.0;
-        state.params.trTclRevSend = 0.0;
-        state.params.trStandby = 0.0;
+      let ampParamPatch = null;
+      let customModel = null;
+      let dyn = null;
+
+      if (slot === 'ampA') {
+        state.skinMode = m.skin || skin;
+        state.effectiveSkin = m.skin || skin;
+        state.telemetry.skinMode = state.skinMode;
+        state.telemetry.effectiveSkin = state.effectiveSkin;
+        ampParamPatch = resetAmpParamsToFactoryJs(skin);
+        const ampDef = applyAmpDefaultToStateJs(skin, ampParamPatch);
+        customModel = ampDef.customModelPath ? findModel(ampDef.customModelPath) : null;
+        if (customModel) {
+          setMirroredIdxForSkin(skin, -2);
+        } else {
+          dyn = resolveDynamicCaptureForSkinJs(skin, state.params, -1);
+          if (dyn?.cap) setMirroredIdxForSkin(skin, dyn.cap.index);
+        }
+      } else {
+        dyn = resolveDynamicCaptureForSkinJs(skin, state.params, -1);
+        if (dyn?.cap) setMirroredIdxForSkin(skin, dyn.cap.index);
       }
 
-      const isVh4 = m.id === 'diezel-vh4' || m.skin === 'diezel_vh4';
-      const initialVh4Cap = isVh4 ? resolveVh4CaptureJs(state.params, -1) : null;
-      if (initialVh4Cap) lastMirroredVh4Idx = initialVh4Cap.index;
+      const ampTarget = customModel || m;
+      const targetIrSpec = matchCab ? resolveMatchedCabForSkinJs(skin, m.defaultIr) : '';
+      const matchedIr = targetIrSpec ? findIr(targetIrSpec) : null;
+      let cabParamPatch = null;
+      if (matchCab && matchedIr) {
+        if (slot === 'ampA') {
+          cabParamPatch = resetCabParamsToFactoryJs();
+          state.params.cabABypass = 0;
+          state.params.cabAEnabled = 1;
+          cabParamPatch.cabABypass = 0;
+          cabParamPatch.cabAEnabled = 1;
+          applyCabDefaultToStateJs(targetIrSpec, cabParamPatch);
+        } else {
+          state.params.cabABypass = 0;
+          state.params.cabBEnabled = 1;
+          cabParamPatch = { cabABypass: 0, cabBEnabled: 1 };
+        }
+      }
 
-      const isMtch = m.id === 'matchless-ac30' || m.skin === 'matchless_ac30';
-      const initialMtchCap = isMtch ? resolveMtchCaptureJs(state.params, -1) : null;
-      if (initialMtchCap) lastMirroredMtchIdx = initialMtchCap.index;
-
-      const isSlo = m.id === 'soldano-slo100' || m.id === 'soldano-slo-100' || m.skin === 'soldano_slo100';
-      const initialSloCap = isSlo ? resolveSloCaptureJs(state.params, -1) : null;
-      if (initialSloCap) lastMirroredSloIdx = initialSloCap.index;
-
-      const isFndr = m.id === 'fender-supersonic' || m.skin === 'fender_supersonic';
-      const initialFndrCap = isFndr ? resolveFndrCaptureJs(state.params, -1) : null;
-      if (initialFndrCap) lastMirroredFndrIdx = initialFndrCap.index;
-
-      const isMorg = m.id === 'morgan-ac20' || m.skin === 'morgan_ac20';
-      const initialMorgCap = isMorg ? resolveMorgCaptureJs(state.params, -1) : null;
-      if (initialMorgCap) lastMirroredMorgIdx = initialMorgCap.index;
-
-      const isPrs = m.id === 'prs-mt15' || m.skin === 'prs_mt15';
-      const initialPrsCap = isPrs ? resolvePrsCaptureJs(state.params, -1) : null;
-      if (initialPrsCap) lastMirroredPrsIdx = initialPrsCap.index;
-
-      const isEvh = m.id === 'evh-5150iii-stealth' || m.skin === 'evh_5150iii_stealth';
-      const initialEvhCap = isEvh ? resolveEv5153CaptureJs(state.params, -1) : null;
-      if (initialEvhCap) lastMirroredEv5153Idx = initialEvhCap.index;
-
-      const isPv = !isEvh && (m.id === 'peavey-5150' || m.skin === 'peavey_5150');
-      const initialPvCap = isPv ? resolvePv5150CaptureJs(state.params, -1) : null;
-      if (initialPvCap) lastMirroredPv5150Idx = initialPvCap.index;
-
-      const isTrCrs = m.id === 'tworock-classic-reverb' || m.skin === 'tworock_classic';
-      const initialTrCrsCap = isTrCrs ? resolveTrCrsCaptureJs(state.params, -1) : null;
-      if (initialTrCrsCap) lastMirroredTrCrsIdx = initialTrCrsCap.index;
-
-      const isTrSxs = m.id === 'tworock-sss' || m.skin === 'tworock_sss';
-      const initialTrSxsCap = isTrSxs ? resolveTrSxsCaptureJs(state.params, -1) : null;
-      if (initialTrSxsCap) lastMirroredTrSxsIdx = initialTrSxsCap.index;
-
-      const isTrOd50 = m.id === 'tworock-ts1' || m.skin === 'tworock_ts1';
-      const initialTrOd50Cap = isTrOd50 ? resolveTrOd50CaptureJs(state.params, -1) : null;
-      if (initialTrOd50Cap) lastMirroredTrOd50Idx = initialTrOd50Cap.index;
-
-      const isTrTcl = m.id === 'tworock-trad-clean' || m.skin === 'tworock_trad_clean';
-      const initialTrTclCap = isTrTcl ? resolveTrTclCaptureJs(state.params, -1) : null;
-      if (initialTrTclCap) lastMirroredTrTclIdx = initialTrTclCap.index;
-
-      const isMesa = m.id === 'mesa-rectifier-revc' || m.skin === 'mesa_rectifier_revc';
-      const initialMesaCap = isMesa ? resolveMesaCaptureJs(state.params, -1) : null;
-      if (initialMesaCap) lastMirroredMesaIdx = initialMesaCap.index;
-
-      const isOrng = m.id === 'orange-or100' || m.skin === 'orange_or100';
-      const initialOrngCap = isOrng ? resolveOrngCaptureJs(state.params, -1) : null;
-      if (initialOrngCap) lastMirroredOrngIdx = initialOrngCap.index;
-
-      const isMrshJt100 = m.id === 'marshall-jtm100' || m.skin === 'marshall_jtm100';
-      const initialMrshJt100Cap = isMrshJt100 ? resolveMrshJt100CaptureJs(state.params, -1) : null;
-      if (initialMrshJt100Cap) lastMirroredMrshJt100Idx = initialMrshJt100Cap.index;
-
-      const isMrshPlexi = m.id === 'marshall-plexi-purple' || m.skin === 'marshall_plexi_purple';
-      const initialMrshPlexiCap = isMrshPlexi ? resolveMrshPlexiCaptureJs(state.params, -1) : null;
-      if (initialMrshPlexiCap) lastMirroredMrshPlexiIdx = initialMrshPlexiCap.index;
-
-      const isMrshJc800 = m.id === 'marshall-jcm800' || m.skin === 'marshall_jcm800';
-      const initialMrshJc800Cap = isMrshJc800 ? resolveMrshJc800CaptureJs(state.params, -1) : null;
-      if (initialMrshJc800Cap) lastMirroredMrshJc800Idx = initialMrshJc800Cap.index;
+      const triggerBankWarmup = () => {
+        if (customModel) return;
+        switch (skin) {
+          case 'diezel_vh4': ensureVh4BankLoaded().catch(() => {}); break;
+          case 'matchless_ac30': ensureMtchBankLoaded().catch(() => {}); break;
+          case 'soldano_slo100': ensureSloBankLoaded().catch(() => {}); break;
+          case 'fender_supersonic': ensureFndrBankLoaded().catch(() => {}); break;
+          case 'morgan_ac20': ensureMorgBankLoaded().catch(() => {}); break;
+          case 'prs_mt15': ensurePrsBankLoaded().catch(() => {}); break;
+          case 'peavey_5150': ensurePv5150BankLoaded().catch(() => {}); break;
+          case 'evh_5150iii_stealth': ensureEv5153BankLoaded().catch(() => {}); break;
+          case 'tworock_classic': ensureTrCrsBankLoaded().catch(() => {}); break;
+          case 'tworock_sss': ensureTrSxsBankLoaded().catch(() => {}); break;
+          case 'tworock_ts1': ensureTrOd50BankLoaded().catch(() => {}); break;
+          case 'tworock_trad_clean': ensureTrTclBankLoaded().catch(() => {}); break;
+          case 'mesa_rectifier_revc': ensureMesaBankLoaded().catch(() => {}); break;
+          case 'orange_or100': ensureOrngBankLoaded().catch(() => {}); break;
+          case 'marshall_jtm100': ensureMrshJt100BankLoaded().catch(() => {}); break;
+          case 'marshall_plexi_purple': ensureMrshPlexiBankLoaded().catch(() => {}); break;
+          case 'marshall_jcm800': ensureMrshJc800BankLoaded().catch(() => {}); break;
+          default: break;
+        }
+      };
 
       if (workletInitPromise && !ioState.workletReady) {
         await workletInitPromise.catch(() => {});
       }
+      if (mySeq !== rigLoadSeq) {
+        return { ok: true, stale: true, params: { ...state.params }, telemetry: { ...state.telemetry }, userDefaults: getUserDefaultsSummary() };
+      }
 
       if (workletNode && ioState.workletReady) {
-        await ensureVfsFile(m.fullPath, m.fetchUrl);
-        if (initialVh4Cap) {
+        await ensureVfsFile(ampTarget.fullPath, ampTarget.fetchUrl);
+        if (dyn?.cap) {
           await ensureVfsFile(
-            `/assets/models/vh4/${initialVh4Cap.file}`,
-            `dsp-assets/models/vh4/${initialVh4Cap.file}`,
+            `/assets/models/${dyn.subdir}/${dyn.cap.file}`,
+            `dsp-assets/models/${dyn.subdir}/${dyn.cap.file}`,
           ).catch(() => {});
         }
-        if (initialMtchCap) {
-          await ensureVfsFile(
-            `/assets/models/mtch/${initialMtchCap.file}`,
-            `dsp-assets/models/mtch/${initialMtchCap.file}`,
-          ).catch(() => {});
+        if (mySeq !== rigLoadSeq) {
+          return { ok: true, stale: true, params: { ...state.params }, telemetry: { ...state.telemetry }, userDefaults: getUserDefaultsSummary() };
         }
-        if (initialSloCap) {
-          await ensureVfsFile(
-            `/assets/models/slo/${initialSloCap.file}`,
-            `dsp-assets/models/slo/${initialSloCap.file}`,
-          ).catch(() => {});
-        }
-        if (initialFndrCap) {
-          await ensureVfsFile(
-            `/assets/models/fndr/${initialFndrCap.file}`,
-            `dsp-assets/models/fndr/${initialFndrCap.file}`,
-          ).catch(() => {});
-        }
-        if (initialMorgCap) {
-          await ensureVfsFile(
-            `/assets/models/morg/${initialMorgCap.file}`,
-            `dsp-assets/models/morg/${initialMorgCap.file}`,
-          ).catch(() => {});
-        }
-        if (initialPrsCap) {
-          await ensureVfsFile(
-            `/assets/models/prs/${initialPrsCap.file}`,
-            `dsp-assets/models/prs/${initialPrsCap.file}`,
-          ).catch(() => {});
-        }
-        if (initialPvCap) {
-          await ensureVfsFile(
-            `/assets/models/pv5150/${initialPvCap.file}`,
-            `dsp-assets/models/pv5150/${initialPvCap.file}`,
-          ).catch(() => {});
-        }
-        if (initialEvhCap) {
-          await ensureVfsFile(
-            `/assets/models/ev5153/${initialEvhCap.file}`,
-            `dsp-assets/models/ev5153/${initialEvhCap.file}`,
-          ).catch(() => {});
-        }
-        if (initialTrCrsCap) await ensureVfsFile(`/assets/models/trcrs/${initialTrCrsCap.file}`, `dsp-assets/models/trcrs/${initialTrCrsCap.file}`).catch(() => {});
-        if (initialTrSxsCap) await ensureVfsFile(`/assets/models/trsxs/${initialTrSxsCap.file}`, `dsp-assets/models/trsxs/${initialTrSxsCap.file}`).catch(() => {});
-        if (initialTrOd50Cap) await ensureVfsFile(`/assets/models/trod50/${initialTrOd50Cap.file}`, `dsp-assets/models/trod50/${initialTrOd50Cap.file}`).catch(() => {});
-        if (initialTrTclCap) await ensureVfsFile(`/assets/models/trtcl/${initialTrTclCap.file}`, `dsp-assets/models/trtcl/${initialTrTclCap.file}`).catch(() => {});
-        if (initialMesaCap) await ensureVfsFile(`/assets/models/mesdrec/${initialMesaCap.file}`, `dsp-assets/models/mesdrec/${initialMesaCap.file}`).catch(() => {});
-        if (initialOrngCap) await ensureVfsFile(`/assets/models/orngrv/${initialOrngCap.file}`, `dsp-assets/models/orngrv/${initialOrngCap.file}`).catch(() => {});
-        if (initialMrshJt100Cap) await ensureVfsFile(`/assets/models/mrshjt100/${initialMrshJt100Cap.file}`, `dsp-assets/models/mrshjt100/${initialMrshJt100Cap.file}`).catch(() => {});
-        if (initialMrshPlexiCap) await ensureVfsFile(`/assets/models/mrshplexi/${initialMrshPlexiCap.file}`, `dsp-assets/models/mrshplexi/${initialMrshPlexiCap.file}`).catch(() => {});
-        if (initialMrshJc800Cap) await ensureVfsFile(`/assets/models/mrshjc800/${initialMrshJc800Cap.file}`, `dsp-assets/models/mrshjc800/${initialMrshJc800Cap.file}`).catch(() => {});
-        if (slot === 'ampA' && m.skin) {
-          await sendWorkletCmd('setSkinMode', { mode: m.skin });
-          await sendWorkletCmd('setParamsBatch', {
-            params: { orngReverb: 0.0, trCrsRevSend: 0.0, trSxsRevSend: 0.0, trTclRevSend: 0.0, trStandby: 0.0 },
-          });
+        if (slot === 'ampA') {
+          await sendWorkletCmd('setSkinMode', { mode: state.skinMode });
+          if (ampParamPatch) {
+            await sendWorkletCmd('setParamsBatch', { params: ampParamPatch });
+          }
         }
         const res = await sendWorkletCmd('loadAmpModel', {
           slot: slot === 'ampB' ? 1 : 0,
-          path: m.fullPath,
+          path: ampTarget.fullPath,
         });
-        if (isVh4) ensureVh4BankLoaded().catch(() => {});
-        if (isMtch) ensureMtchBankLoaded().catch(() => {});
-        if (isSlo) ensureSloBankLoaded().catch(() => {});
-        if (isFndr) ensureFndrBankLoaded().catch(() => {});
-        if (isMorg) ensureMorgBankLoaded().catch(() => {});
-        if (isPrs) ensurePrsBankLoaded().catch(() => {});
-        if (isPv) ensurePv5150BankLoaded().catch(() => {});
-        if (isEvh) ensureEv5153BankLoaded().catch(() => {});
-        if (isTrCrs) ensureTrCrsBankLoaded().catch(() => {});
-        if (isTrSxs) ensureTrSxsBankLoaded().catch(() => {});
-        if (isTrOd50) ensureTrOd50BankLoaded().catch(() => {});
-        if (isTrTcl) ensureTrTclBankLoaded().catch(() => {});
-        if (isMesa) ensureMesaBankLoaded().catch(() => {});
-        if (isOrng) ensureOrngBankLoaded().catch(() => {});
-        if (isMrshJt100) ensureMrshJt100BankLoaded().catch(() => {});
-        if (isMrshPlexi) ensureMrshPlexiBankLoaded().catch(() => {});
-        if (isMrshJc800) ensureMrshJc800BankLoaded().catch(() => {});
-        if (matchCab && m.defaultIr) {
-          const ir = findIr(m.defaultIr);
-          if (ir) {
-            await ensureVfsFile(ir.fullPath, ir.fetchUrl);
-            const cabSlotIdx = slot === 'ampB' ? 1 : 0;
-            const cabEnabledParam = slot === 'ampB' ? 'cabBEnabled' : 'cabAEnabled';
-            state.params.cabABypass = 0;
-            state.params[cabEnabledParam] = 1;
-            await sendWorkletCmd('setParamsBatch', { params: { cabABypass: 0, [cabEnabledParam]: 1 } });
-            const cabRes = await sendWorkletCmd('loadCabIr', { slot: cabSlotIdx, path: ir.fullPath });
-            if (cabRes.telemetry) emitTelemetry(cabRes.telemetry);
+        if (mySeq !== rigLoadSeq) {
+          return { ok: true, stale: true, params: { ...state.params }, telemetry: { ...state.telemetry }, userDefaults: getUserDefaultsSummary() };
+        }
+        triggerBankWarmup();
+        if (matchCab && matchedIr) {
+          await ensureVfsFile(matchedIr.fullPath, matchedIr.fetchUrl);
+          if (mySeq !== rigLoadSeq) {
+            return { ok: true, stale: true, params: { ...state.params }, telemetry: { ...state.telemetry }, userDefaults: getUserDefaultsSummary() };
           }
-        } else if (res.telemetry) {
+          if (cabParamPatch) {
+            await sendWorkletCmd('setParamsBatch', { params: cabParamPatch });
+          }
+          const cabRes = await sendWorkletCmd('loadCabIr', {
+            slot: slot === 'ampB' ? 1 : 0,
+            path: matchedIr.fullPath,
+          });
+          if (mySeq === rigLoadSeq && cabRes.telemetry) emitTelemetry(cabRes.telemetry);
+        } else if (mySeq === rigLoadSeq && res.telemetry) {
           emitTelemetry(res.telemetry);
         }
       } else {
-        const offlinePath = initialVh4Cap ? `/assets/models/vh4/${initialVh4Cap.file}`
-          : initialMtchCap ? `/assets/models/mtch/${initialMtchCap.file}`
-          : initialSloCap ? `/assets/models/slo/${initialSloCap.file}`
-          : initialFndrCap ? `/assets/models/fndr/${initialFndrCap.file}`
-          : initialMorgCap ? `/assets/models/morg/${initialMorgCap.file}`
-          : initialPrsCap ? `/assets/models/prs/${initialPrsCap.file}`
-          : initialPvCap ? `/assets/models/pv5150/${initialPvCap.file}`
-          : initialEvhCap ? `/assets/models/ev5153/${initialEvhCap.file}`
-          : initialTrCrsCap ? `/assets/models/trcrs/${initialTrCrsCap.file}`
-          : initialTrSxsCap ? `/assets/models/trsxs/${initialTrSxsCap.file}`
-          : initialTrOd50Cap ? `/assets/models/trod50/${initialTrOd50Cap.file}`
-          : initialTrTclCap ? `/assets/models/trtcl/${initialTrTclCap.file}`
-          : initialMesaCap ? `/assets/models/mesdrec/${initialMesaCap.file}`
-          : initialOrngCap ? `/assets/models/orngrv/${initialOrngCap.file}`
-          : initialMrshJt100Cap ? `/assets/models/mrshjt100/${initialMrshJt100Cap.file}`
-          : initialMrshPlexiCap ? `/assets/models/mrshplexi/${initialMrshPlexiCap.file}`
-          : initialMrshJc800Cap ? `/assets/models/mrshjc800/${initialMrshJc800Cap.file}`
-          : m.fullPath;
-        const offlineName = initialVh4Cap ? `Diezel VH4 · ${initialVh4Cap.tag}`
-          : initialMtchCap ? `Matchless HC-30 · ${initialMtchCap.tag}`
-          : initialSloCap ? `Soldano SLO-100 · ${initialSloCap.tag}`
-          : initialFndrCap ? `Fender Super-Sonic 60 · ${initialFndrCap.tag}`
-          : initialMorgCap ? `Morgan AC20 Deluxe · ${initialMorgCap.tag}`
-          : initialPrsCap ? `PRS MT 15 · ${initialPrsCap.tag}`
-          : initialPvCap ? `Peavey 5150 · ${initialPvCap.tag}`
-          : initialEvhCap ? `EVH 5150III Stealth · ${initialEvhCap.tag}`
-          : initialTrCrsCap ? `Two-Rock Classic Reverb · ${initialTrCrsCap.tag}`
-          : initialTrSxsCap ? `Two-Rock Silver Sterling · ${initialTrSxsCap.tag}`
-          : initialTrOd50Cap ? `Two-Rock TS1 · ${initialTrOd50Cap.tag}`
-          : initialTrTclCap ? `Two-Rock Traditional Clean · ${initialTrTclCap.tag}`
-          : initialMesaCap ? `Mesa Dual Rectifier · ${initialMesaCap.tag}`
-          : initialOrngCap ? `Orange Rockerverb 100 · ${initialOrngCap.tag}`
-          : initialMrshJt100Cap ? `Marshall JTM 45/100 · ${initialMrshJt100Cap.tag}`
-          : initialMrshPlexiCap ? `Marshall Purple Plexi · ${initialMrshPlexiCap.tag}`
-          : initialMrshJc800Cap ? `Marshall JCM 800 · ${initialMrshJc800Cap.tag}`
-          : m.name;
-        const isNonSlim = isTrCrs || isTrOd50 || isTrTcl || isOrng;
+        const offlinePath = dyn?.cap ? `/assets/models/${dyn.subdir}/${dyn.cap.file}` : ampTarget.fullPath;
+        const offlineName = dyn?.cap ? `${dyn.label} · ${dyn.cap.tag}` : ampTarget.name;
+        const isNonSlim = dyn ? !dyn.slim : (ampTarget.architecture !== 'SlimmableContainer');
         state.telemetry[slot] = {
           ...state.telemetry[slot],
           loaded: true,
           path: offlinePath,
           name: offlineName,
-          architecture: isNonSlim ? 'WaveNet' : (isTrSxs || isMesa || isMrshJt100 || isMrshPlexi || isMrshJc800 ? 'SlimmableContainer' : m.architecture),
+          architecture: dyn ? dyn.arch : ampTarget.architecture,
           slimmable: !isNonSlim,
           a2Full: (state.params[slot === 'ampB' ? 'ampBA2Full' : 'ampAA2Full'] ?? 1) >= 0.5,
-          skinHint: m.skin,
+          skinHint: m.skin || skin,
         };
-        if (matchCab && m.defaultIr) {
-          const ir = findIr(m.defaultIr);
-          if (ir) {
-            const cabSlot = slot === 'ampB' ? 'cabB' : 'cabA';
-            const cabEnabledParam = slot === 'ampB' ? 'cabBEnabled' : 'cabAEnabled';
-            state.params.cabABypass = 0;
-            state.params[cabEnabledParam] = 1;
-            state.telemetry[cabSlot] = { ...state.telemetry[cabSlot], loaded: true, path: ir.fullPath, name: ir.name, numChannels: 2, sourceSampleRate: 48000 };
-          }
+        if (matchCab && matchedIr) {
+          const cabSlot = slot === 'ampB' ? 'cabB' : 'cabA';
+          state.telemetry[cabSlot] = {
+            ...state.telemetry[cabSlot],
+            loaded: true,
+            path: matchedIr.fullPath,
+            name: matchedIr.name,
+            numChannels: 2,
+            sourceSampleRate: 48000,
+          };
         }
         emitTelemetry(state.telemetry);
       }
@@ -2270,6 +2509,7 @@ export async function wasmRpc(method, args = {}) {
         ok: true,
         params: { ...state.params },
         telemetry: { ...state.telemetry },
+        userDefaults: getUserDefaultsSummary(),
       };
     }
 
@@ -2358,26 +2598,51 @@ export async function wasmRpc(method, args = {}) {
       const rawPath = String(args.path || '');
       const ir = findIr(rawPath);
       const targetPath = ir ? ir.fullPath : rawPath;
+      const preserveParams = Boolean(args.preserveParams);
+
+      let cabParamPatch = null;
+      if (slot === 'cabA' && !preserveParams) {
+        cabParamPatch = resetCabParamsToFactoryJs();
+        state.params.cabABypass = 0;
+        state.params.cabAEnabled = 1;
+        cabParamPatch.cabABypass = 0;
+        cabParamPatch.cabAEnabled = 1;
+        applyCabDefaultToStateJs(targetPath || rawPath, cabParamPatch);
+      }
 
       if (workletInitPromise && !ioState.workletReady) {
         await workletInitPromise.catch(() => {});
       }
 
       if (workletNode && ioState.workletReady) {
+        if (cabParamPatch) {
+          await sendWorkletCmd('setParamsBatch', { params: cabParamPatch });
+        }
         if (targetPath) await ensureVfsFile(targetPath, ir?.fetchUrl);
         const res = await sendWorkletCmd('loadCabIr', {
           slot: slot === 'cabB' ? 1 : 0,
           path: targetPath,
         });
         if (res.telemetry) emitTelemetry(res.telemetry);
-        return { ok: res.ok, error: res.error || '', telemetry: { ...state.telemetry } };
+        return {
+          ok: res.ok,
+          error: res.error || '',
+          params: { ...state.params },
+          telemetry: { ...state.telemetry },
+          userDefaults: getUserDefaultsSummary(),
+        };
       }
 
       if (ir) {
         state.telemetry[slot] = { ...state.telemetry[slot], loaded: true, path: targetPath, name: ir.name, numChannels: 2, sourceSampleRate: 48000 };
         emitTelemetry(state.telemetry);
       }
-      return { ok: true, telemetry: { ...state.telemetry } };
+      return {
+        ok: true,
+        params: { ...state.params },
+        telemetry: { ...state.telemetry },
+        userDefaults: getUserDefaultsSummary(),
+      };
     }
 
     case 'uploadFileBase64': {
@@ -2481,11 +2746,15 @@ export async function wasmRpc(method, args = {}) {
     }
 
     case 'selectPreset': {
+      const mySeq = ++rigLoadSeq;
       const p = applyMirrorPreset(args.id);
       if (!p) return { ok: false, error: 'Preset not found' };
 
       if (workletInitPromise && !ioState.workletReady) {
         await workletInitPromise.catch(() => {});
+      }
+      if (mySeq !== rigLoadSeq) {
+        return { ok: true, stale: true, activePresetId: state.activePresetId, params: { ...state.params }, telemetry: { ...state.telemetry } };
       }
 
       if (workletNode && ioState.workletReady) {
@@ -2497,6 +2766,9 @@ export async function wasmRpc(method, args = {}) {
           findIr(p.cabBIr),
         ].filter(Boolean);
         await Promise.all(toLoad.map((item) => ensureVfsFile(item.fullPath, item.fetchUrl).catch(() => {})));
+        if (mySeq !== rigLoadSeq) {
+          return { ok: true, stale: true, activePresetId: state.activePresetId, params: { ...state.params }, telemetry: { ...state.telemetry } };
+        }
         await sendWorkletCmd('setParamsBatch', { params: { ...state.params } });
         await sendWorkletCmd('setSkinMode', { mode: state.skinMode });
 
@@ -2659,14 +2931,17 @@ export async function wasmRpc(method, args = {}) {
           ensureMrshJc800BankLoaded().catch(() => {});
         }
 
-        if (aPath) await sendWorkletCmd('loadAmpModel', { slot: 0, path: aPath });
-        if (bPath) await sendWorkletCmd('loadAmpModel', { slot: 1, path: bPath });
-        if (pedPath) await sendWorkletCmd('loadPedalModel', { path: pedPath });
-        if (cAPath) await sendWorkletCmd('loadCabIr', { slot: 0, path: cAPath });
+        if (aPath && mySeq === rigLoadSeq) await sendWorkletCmd('loadAmpModel', { slot: 0, path: aPath });
+        if (bPath && mySeq === rigLoadSeq) await sendWorkletCmd('loadAmpModel', { slot: 1, path: bPath });
+        if (pedPath && mySeq === rigLoadSeq) await sendWorkletCmd('loadPedalModel', { path: pedPath });
+        if (cAPath && mySeq === rigLoadSeq) await sendWorkletCmd('loadCabIr', { slot: 0, path: cAPath });
+        if (mySeq !== rigLoadSeq) {
+          return { ok: true, stale: true, activePresetId: state.activePresetId, params: { ...state.params }, telemetry: { ...state.telemetry } };
+        }
         const finalRes = cBPath
           ? await sendWorkletCmd('loadCabIr', { slot: 1, path: cBPath })
           : await sendWorkletCmd('getState', {});
-        if (finalRes?.telemetry) emitTelemetry(finalRes.telemetry);
+        if (mySeq === rigLoadSeq && finalRes?.telemetry) emitTelemetry(finalRes.telemetry);
       } else {
         emitTelemetry(state.telemetry);
       }
@@ -2704,6 +2979,189 @@ export async function wasmRpc(method, args = {}) {
       ];
       state.activePresetId = id;
       return { ok: true, activePresetId: id, presets: state.presets };
+    }
+
+    case 'saveAmpDefault': {
+      const skin = normalizeAmpSkin(args.skin || state.effectiveSkin || state.telemetry?.effectiveSkin);
+      const paramsObj = {};
+      for (const [k, v] of Object.entries(state.params)) {
+        if (isAmpParamForSkin(k, skin)) paramsObj[k] = Number(v);
+      }
+
+      let customModelPath = '';
+      const rawPath = String(state.telemetry?.ampA?.path || '');
+      if (rawPath) {
+        const normPath = rawPath.replace(/\\/g, '/').toLowerCase();
+        const sub = matrixSubdirForSkinJs(skin);
+        let isNative = Boolean(sub && normPath.includes(sub));
+        if (!isNative) {
+          const baseName = normPath.split('/').pop() || '';
+          isNative = state.models.some(
+            (m) => m.isArchetype && normalizeAmpSkin(m.skin) === skin && String(m.file || '').toLowerCase() === baseName,
+          );
+        }
+        if (!isNative) customModelPath = rawPath;
+      }
+
+      const d = loadUserDefaults();
+      d.ampDefaults[skin] = { params: paramsObj, customModelPath };
+      writeUserDefaults(d);
+      return {
+        ok: true,
+        skin,
+        userDefaults: getUserDefaultsSummary(),
+        telemetry: { ...state.telemetry },
+      };
+    }
+
+    case 'resetAmpDefault': {
+      const skin = normalizeAmpSkin(args.skin || state.effectiveSkin || state.telemetry?.effectiveSkin);
+      const d = loadUserDefaults();
+      if (d.ampDefaults && skin in d.ampDefaults) {
+        delete d.ampDefaults[skin];
+        writeUserDefaults(d);
+      }
+      const patch = resetAmpParamsToFactoryJs(skin);
+      const isCurrent = normalizeAmpSkin(state.effectiveSkin || state.telemetry?.effectiveSkin) === skin;
+      const baseModel = isCurrent ? getFactoryModelForSkinJs(skin) : null;
+      const dyn = isCurrent ? resolveDynamicCaptureForSkinJs(skin, state.params, -1) : null;
+      if (dyn?.cap) setMirroredIdxForSkin(skin, dyn.cap.index);
+
+      if (workletNode && ioState.workletReady) {
+        await sendWorkletCmd('setParamsBatch', { params: patch });
+        if (baseModel) {
+          await ensureVfsFile(baseModel.fullPath, baseModel.fetchUrl);
+          if (dyn?.cap) {
+            await ensureVfsFile(`/assets/models/${dyn.subdir}/${dyn.cap.file}`, `dsp-assets/models/${dyn.subdir}/${dyn.cap.file}`).catch(() => {});
+          }
+          const res = await sendWorkletCmd('loadAmpModel', { slot: 0, path: baseModel.fullPath });
+          if (res?.telemetry) emitTelemetry(res.telemetry);
+        }
+      } else if (isCurrent && baseModel) {
+        state.telemetry.ampA = {
+          ...state.telemetry.ampA,
+          loaded: true,
+          path: dyn?.cap ? `/assets/models/${dyn.subdir}/${dyn.cap.file}` : baseModel.fullPath,
+          name: dyn?.cap ? `${dyn.label} · ${dyn.cap.tag}` : baseModel.name,
+          architecture: dyn ? dyn.arch : baseModel.architecture,
+          slimmable: dyn ? dyn.slim : (baseModel.architecture === 'SlimmableContainer'),
+          a2Full: (state.params.ampAA2Full ?? 1) >= 0.5,
+          skinHint: skin,
+        };
+        emitTelemetry(state.telemetry);
+      }
+
+      return {
+        ok: true,
+        skin,
+        params: { ...state.params },
+        userDefaults: getUserDefaultsSummary(),
+        telemetry: { ...state.telemetry },
+      };
+    }
+
+    case 'saveCabDefault': {
+      const target = String(args.cab || state.telemetry?.cabA?.path || '');
+      const cabKey = normalizeCabKey(target);
+      if (!cabKey) return { ok: false, error: 'No active cabinet' };
+      const paramsObj = {};
+      for (const k of CAB_DEFAULT_PARAM_IDS) {
+        if (k in state.params) paramsObj[k] = Number(state.params[k]);
+      }
+      const d = loadUserDefaults();
+      d.cabDefaults[cabKey] = { params: paramsObj };
+      writeUserDefaults(d);
+      return {
+        ok: true,
+        cabKey,
+        userDefaults: getUserDefaultsSummary(),
+        telemetry: { ...state.telemetry },
+      };
+    }
+
+    case 'resetCabDefault': {
+      const target = String(args.cab || state.telemetry?.cabA?.path || '');
+      const cabKey = normalizeCabKey(target);
+      const d = loadUserDefaults();
+      if (cabKey && d.cabDefaults && cabKey in d.cabDefaults) {
+        delete d.cabDefaults[cabKey];
+        writeUserDefaults(d);
+      }
+      const activeKey = normalizeCabKey(state.telemetry?.cabA?.path || '');
+      if (!cabKey || activeKey === cabKey) {
+        const patch = resetCabParamsToFactoryJs();
+        if (workletNode && ioState.workletReady) {
+          await sendWorkletCmd('setParamsBatch', { params: patch });
+        }
+      }
+      return {
+        ok: true,
+        cabKey,
+        params: { ...state.params },
+        userDefaults: getUserDefaultsSummary(),
+        telemetry: { ...state.telemetry },
+      };
+    }
+
+    case 'setMatchedCabPair': {
+      const skin = normalizeAmpSkin(args.skin || state.effectiveSkin || state.telemetry?.effectiveSkin);
+      const cabTarget = String(args.cabFile || state.telemetry?.cabA?.path || '');
+      const ref = toPortableCabRefJs(cabTarget);
+      if (!skin || !ref) return { ok: false, error: 'Invalid amp or cabinet for pairing' };
+      const d = loadUserDefaults();
+      d.matchedCabs[skin] = ref;
+      writeUserDefaults(d);
+      return {
+        ok: true,
+        skin,
+        cabFile: ref,
+        userDefaults: getUserDefaultsSummary(),
+        telemetry: { ...state.telemetry },
+      };
+    }
+
+    case 'resetMatchedCabPair': {
+      const skin = normalizeAmpSkin(args.skin || state.effectiveSkin || state.telemetry?.effectiveSkin);
+      const d = loadUserDefaults();
+      if (d.matchedCabs && skin in d.matchedCabs) {
+        delete d.matchedCabs[skin];
+        writeUserDefaults(d);
+      }
+      if (args.reloadCab !== false) {
+        const factoryIr = getFactoryDefaultIrForSkinJs(skin);
+        const ir = factoryIr ? findIr(factoryIr) : null;
+        if (ir) {
+          const patch = resetCabParamsToFactoryJs();
+          state.params.cabABypass = 0;
+          state.params.cabAEnabled = 1;
+          patch.cabABypass = 0;
+          patch.cabAEnabled = 1;
+          applyCabDefaultToStateJs(factoryIr, patch);
+          if (workletNode && ioState.workletReady) {
+            await sendWorkletCmd('setParamsBatch', { params: patch });
+            await ensureVfsFile(ir.fullPath, ir.fetchUrl);
+            const cabRes = await sendWorkletCmd('loadCabIr', { slot: 0, path: ir.fullPath });
+            if (cabRes?.telemetry) emitTelemetry(cabRes.telemetry);
+          } else {
+            state.telemetry.cabA = {
+              ...state.telemetry.cabA,
+              loaded: true,
+              path: ir.fullPath,
+              name: ir.name,
+              numChannels: 2,
+              sourceSampleRate: 48000,
+            };
+            emitTelemetry(state.telemetry);
+          }
+        }
+      }
+      return {
+        ok: true,
+        skin,
+        params: { ...state.params },
+        userDefaults: getUserDefaultsSummary(),
+        telemetry: { ...state.telemetry },
+      };
     }
 
     case 'setAuditionState': {

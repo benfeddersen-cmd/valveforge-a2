@@ -2,26 +2,27 @@
 // Floating bottom white-wireframe 6x2 cabinet switcher dock with proportional --s window scaling.
 
 import {
+  AMP_TO_DEFAULT_YORK_CAB,
   YORK_CABS,
   YORK_MIC_BY_CODE,
   YORK_MIC_BY_INDEX,
   YORK_MIC_CATALOG,
   findYorkCab,
   resolveMicCodeForCab,
-} from '../cabCatalog.js?v=03e177f0c6';
+} from '../cabCatalog.js?v=51257a9196';
 
 const MIC_SPECS = {
-  'assets/hw/mics/mic_dyn_57.webp?v=03e177f0c6':  { mode: 'angled',  x: 5.6,  y: 9.6,  wIn: 3.5,  hIn: 1.82 },
-  'assets/hw/mics/mic_dyn_58.webp?v=03e177f0c6':  { mode: 'angled',  x: 7.5,  y: 11.4, wIn: 3.6,  hIn: 2.63 },
-  'assets/hw/mics/mic_dyn_sm7.webp?v=03e177f0c6': { mode: 'angled',  x: 6.9,  y: 8.5,  wIn: 3.9,  hIn: 2.97 },
-  'assets/hw/mics/mic_dyn_421.webp?v=03e177f0c6': { mode: 'angled',  x: 6.8,  y: 8.9,  wIn: 3.8,  hIn: 3.43 },
-  'assets/hw/mics/mic_rib_160.webp?v=03e177f0c6': { mode: 'angled',  x: 7.9,  y: 7.8,  wIn: 3.2,  hIn: 3.29 },
-  'assets/hw/mics/mic_cnd_184.webp?v=03e177f0c6': { mode: 'angled',  x: 6.1,  y: 7.9,  wIn: 3.4,  hIn: 2.40 },
-  'assets/hw/mics/mic_cnd_414.webp?v=03e177f0c6': { mode: 'upright', x: 50.0, y: 27.0, wIn: 1.99, hIn: 6.20 },
-  'assets/hw/mics/mic_cnd_u47.webp?v=03e177f0c6': { mode: 'upright', x: 50.0, y: 21.0, wIn: 2.22, hIn: 8.60 },
-  'assets/hw/mics/mic_dyn_906.webp?v=03e177f0c6': { mode: 'upright', x: 50.0, y: 33.0, wIn: 2.50, hIn: 5.40 },
-  'assets/hw/mics/mic_rib_121.webp?v=03e177f0c6': { mode: 'upright', x: 50.0, y: 28.0, wIn: 1.12, hIn: 6.30 },
-  'assets/hw/mics/mic_rib_n22.webp?v=03e177f0c6': { mode: 'upright', x: 50.0, y: 30.0, wIn: 1.61, hIn: 6.00 },
+  'assets/hw/mics/mic_dyn_57.webp?v=51257a9196':  { mode: 'angled',  x: 5.6,  y: 9.6,  wIn: 3.5,  hIn: 1.82 },
+  'assets/hw/mics/mic_dyn_58.webp?v=51257a9196':  { mode: 'angled',  x: 7.5,  y: 11.4, wIn: 3.6,  hIn: 2.63 },
+  'assets/hw/mics/mic_dyn_sm7.webp?v=51257a9196': { mode: 'angled',  x: 6.9,  y: 8.5,  wIn: 3.9,  hIn: 2.97 },
+  'assets/hw/mics/mic_dyn_421.webp?v=51257a9196': { mode: 'angled',  x: 6.8,  y: 8.9,  wIn: 3.8,  hIn: 3.43 },
+  'assets/hw/mics/mic_rib_160.webp?v=51257a9196': { mode: 'angled',  x: 7.9,  y: 7.8,  wIn: 3.2,  hIn: 3.29 },
+  'assets/hw/mics/mic_cnd_184.webp?v=51257a9196': { mode: 'angled',  x: 6.1,  y: 7.9,  wIn: 3.4,  hIn: 2.40 },
+  'assets/hw/mics/mic_cnd_414.webp?v=51257a9196': { mode: 'upright', x: 50.0, y: 27.0, wIn: 1.99, hIn: 6.20 },
+  'assets/hw/mics/mic_cnd_u47.webp?v=51257a9196': { mode: 'upright', x: 50.0, y: 21.0, wIn: 2.22, hIn: 8.60 },
+  'assets/hw/mics/mic_dyn_906.webp?v=51257a9196': { mode: 'upright', x: 50.0, y: 33.0, wIn: 2.50, hIn: 5.40 },
+  'assets/hw/mics/mic_rib_121.webp?v=51257a9196': { mode: 'upright', x: 50.0, y: 28.0, wIn: 1.12, hIn: 6.30 },
+  'assets/hw/mics/mic_rib_n22.webp?v=51257a9196': { mode: 'upright', x: 50.0, y: 30.0, wIn: 1.61, hIn: 6.00 },
 };
 
 const HEAD_SPECS = {
@@ -142,27 +143,45 @@ export function buildCabsView(root, ctx) {
       <!-- CENTER PHYSICAL STUDIO STAGE -->
       <main class="cab-center-stage">
         <div class="cab-stage-topbar">
-          <div class="cab-topbar-left">
-            <span id="cab-active-title" class="cab-stage-title">${activeCab.name}  ·  ${activeCab.resonanceHz} Hz</span>
-            <div id="cab-speaker-pills" class="cab-speaker-pills hidden">
-              <button data-spk="0" class="cab-seg-pill" type="button">SPKR A</button>
-              <button data-spk="1" class="cab-seg-pill" type="button">SPKR B</button>
-              <button data-spk="2" class="cab-seg-pill active" type="button">SPLIT A+B</button>
+          <div class="cab-topbar-row1">
+            <div class="cab-topbar-left">
+              <span id="cab-active-title" class="cab-stage-title">${activeCab.name}  ·  ${activeCab.resonanceHz} Hz</span>
+            </div>
+            <div class="cab-defaults-bar" role="group" aria-label="Cabinet Defaults and Amp Pairing">
+              <button id="btn-save-cab-default" class="cab-micro-btn cab-default-btn" type="button" title="Save current mic models, positions, room, filters, and thump as permanent default for this cabinet">
+                <span class="cab-status-dot" aria-hidden="true"></span>
+                <span id="lbl-save-cab-default">SET CAB DEFAULT</span>
+              </button>
+              <button id="btn-reset-cab-default" class="cab-micro-btn cab-icon-reset hidden" type="button" title="Reset this cabinet's default settings back to factory">&#8634;</button>
+              <button id="btn-pair-cab-amp" class="cab-micro-btn cab-pair-btn" type="button" title="Set this cabinet as the permanent matched cab for the active amp">
+                <span class="cab-status-dot" aria-hidden="true"></span>
+                <span id="lbl-pair-cab-amp">PAIR WITH AMP</span>
+              </button>
+              <button id="btn-reset-cab-pair" class="cab-micro-btn cab-icon-reset hidden" type="button" title="Reset matched cab pairing for the active amp back to factory">&#8634;</button>
             </div>
           </div>
-          <div class="cab-topbar-right">
-            <select id="sel-cab-mixmode" class="cab-micro-select" aria-label="York Curated Mixes" title="Switch between live dual-mic blending and York Audio curated mixes"></select>
-            <select id="sel-cab-roomtype" class="cab-micro-select" aria-label="Room Mic Type" title="Select Ambient Studio Mic Pair">
-              <option value="0">ROOM U47</option>
-              <option value="1">REAR U47</option>
-              <option value="2">SIDE U47</option>
-            </select>
-            <label class="cab-thump-inline" title="Low-end cabinet impedance resonance thump tuned to this cabinet's resonant peak">
-              <span class="cab-thump-lbl">THUMP</span>
-              <input id="rng-cabResonanceDb" type="range" min="0" max="6" step="0.1" value="0" />
-              <span id="val-cabResonanceDb" class="cab-thump-val">0.0 dB</span>
-            </label>
-            <button id="btn-cab-load-wav" class="cab-micro-btn" type="button" title="Load Custom .WAV IR">LOAD .WAV</button>
+          <div class="cab-topbar-row2">
+            <div class="cab-topbar-left">
+              <div id="cab-speaker-pills" class="cab-speaker-pills hidden">
+                <button data-spk="0" class="cab-seg-pill" type="button">SPKR A</button>
+                <button data-spk="1" class="cab-seg-pill" type="button">SPKR B</button>
+                <button data-spk="2" class="cab-seg-pill active" type="button">SPLIT A+B</button>
+              </div>
+            </div>
+            <div class="cab-topbar-right">
+              <select id="sel-cab-mixmode" class="cab-micro-select" aria-label="York Curated Mixes" title="Switch between live dual-mic blending and York Audio curated mixes"></select>
+              <select id="sel-cab-roomtype" class="cab-micro-select" aria-label="Room Mic Type" title="Select Ambient Studio Mic Pair">
+                <option value="0">ROOM U47</option>
+                <option value="1">REAR U47</option>
+                <option value="2">SIDE U47</option>
+              </select>
+              <label class="cab-thump-inline" title="Low-end cabinet impedance resonance thump tuned to this cabinet's resonant peak">
+                <span class="cab-thump-lbl">THUMP</span>
+                <input id="rng-cabResonanceDb" type="range" min="0" max="6" step="0.1" value="0" />
+                <span id="val-cabResonanceDb" class="cab-thump-val">0.0 dB</span>
+              </label>
+              <button id="btn-cab-load-wav" class="cab-micro-btn" type="button" title="Load Custom .WAV IR">LOAD .WAV</button>
+            </div>
           </div>
         </div>
 
@@ -170,21 +189,21 @@ export function buildCabsView(root, ctx) {
           <div class="cab-stack-assembly" id="cab-stack-assembly">
             <!-- Active Amp Head perched physically on top of the active Cabinet -->
             <div class="cab-head-mount" id="cab-head-mount">
-              <img id="cab-stage-amp-head" src="assets/amp_heads/morgan_ac20_head.webp?v=03e177f0c6" alt="Active Amp Head" draggable="false" />
+              <img id="cab-stage-amp-head" src="assets/amp_heads/morgan_ac20_head.webp?v=51257a9196" alt="Active Amp Head" draggable="false" />
               <div class="cab-head-contact-shadow" aria-hidden="true"></div>
             </div>
 
             <!-- Swappable Speaker Cabinet + Draggable 3D Microphones -->
             <div class="cab-speaker-mount" id="cab-speaker-mount">
-              <img id="cab-stage-cab-img" src="assets/cabs/ya_vx15_112.webp?v=03e177f0c6" alt="Speaker Cabinet" draggable="false" />
+              <img id="cab-stage-cab-img" src="assets/cabs/ya_vx15_112.webp?v=51257a9196" alt="Speaker Cabinet" draggable="false" />
               <div class="cab-cone-guide" id="cab-cone-guide-0" aria-hidden="true"></div>
               <div class="cab-cone-guide" id="cab-cone-guide-1" aria-hidden="true"></div>
 
               <div class="cab-3d-mic" id="cab-mic-sprite-0" data-mic="0" title="Drag Mic 1: X = Cone Position (CNT to CNE), Y = Distance / Off-Axis">
-                <img id="cab-mic-img-0" src="assets/hw/mics/mic_dyn_57.webp?v=03e177f0c6" alt="Mic 1" draggable="false" />
+                <img id="cab-mic-img-0" src="assets/hw/mics/mic_dyn_57.webp?v=51257a9196" alt="Mic 1" draggable="false" />
               </div>
               <div class="cab-3d-mic" id="cab-mic-sprite-1" data-mic="1" title="Drag Mic 2: X = Cone Position (CNT to CNE), Y = Distance / Off-Axis">
-                <img id="cab-mic-img-1" src="assets/hw/mics/mic_rib_160.webp?v=03e177f0c6" alt="Mic 2" draggable="false" />
+                <img id="cab-mic-img-1" src="assets/hw/mics/mic_rib_160.webp?v=51257a9196" alt="Mic 2" draggable="false" />
               </div>
 
               <div id="cab-drag-readout" class="cab-drag-pill hidden">POS 0.340 · CAP EDGE</div>
@@ -315,9 +334,104 @@ export function buildCabsView(root, ctx) {
   const roomTypeSelect = root.querySelector('#sel-cab-roomtype');
   const micSelects = [root.querySelector('#sel-mic1-model'), root.querySelector('#sel-mic2-model')];
   const loadWavBtn = root.querySelector('#btn-cab-load-wav');
+  const btnSaveCabDefault = root.querySelector('#btn-save-cab-default');
+  const lblSaveCabDefault = root.querySelector('#lbl-save-cab-default');
+  const btnResetCabDefault = root.querySelector('#btn-reset-cab-default');
+  const btnPairCabAmp = root.querySelector('#btn-pair-cab-amp');
+  const lblPairCabAmp = root.querySelector('#lbl-pair-cab-amp');
+  const btnResetCabPair = root.querySelector('#btn-reset-cab-pair');
+
+  let cabDefaultFlashTimer = 0;
+  let cabPairFlashTimer = 0;
 
   let activeHeadSkin = 'morgan_ac20';
   let currentPxPerIn = 10.0;
+
+  function normalizeCabKeyLocal(pathOrFile) {
+    if (!pathOrFile) return '';
+    let base = String(pathOrFile);
+    const slash = Math.max(base.lastIndexOf('/'), base.lastIndexOf('\\'));
+    if (slash >= 0) base = base.slice(slash + 1);
+    base = base.toLowerCase();
+    if (base.startsWith('ya-') && !base.endsWith('.vfcab')) base += '.vfcab';
+    return base;
+  }
+
+  function syncDefaultsUi() {
+    const cabKey = normalizeCabKeyLocal(userWavActive ? (ctx.state.telemetry?.cabA?.path || '') : (activeCab?.file || ''));
+    const savedCabs = Array.isArray(ctx.state.userDefaults?.cabDefaults)
+      ? ctx.state.userDefaults.cabDefaults
+      : [];
+    const hasCabDef = Boolean(cabKey && savedCabs.includes(cabKey));
+    btnSaveCabDefault?.classList.toggle('has-default', hasCabDef);
+    btnResetCabDefault?.classList.toggle('hidden', !hasCabDef);
+    if (lblSaveCabDefault && !cabDefaultFlashTimer) {
+      lblSaveCabDefault.textContent = 'SET CAB DEFAULT';
+    }
+
+    const customPairedFile = ctx.state.userDefaults?.matchedCabs?.[activeHeadSkin] || '';
+    const factoryPairedFile = AMP_TO_DEFAULT_YORK_CAB[activeHeadSkin] || '';
+    const effectivePairedKey = normalizeCabKeyLocal(customPairedFile || factoryPairedFile);
+    const isCurrentPaired = Boolean(cabKey && effectivePairedKey && cabKey === effectivePairedKey);
+    const hasCustomPair = Boolean(customPairedFile);
+
+    btnPairCabAmp?.classList.toggle('is-paired', isCurrentPaired);
+    btnPairCabAmp?.classList.toggle('is-custom-pair', isCurrentPaired && hasCustomPair);
+    btnResetCabPair?.classList.toggle('hidden', !hasCustomPair);
+    if (lblPairCabAmp && !cabPairFlashTimer) {
+      lblPairCabAmp.textContent = (isCurrentPaired && hasCustomPair)
+        ? 'PAIRED ✓'
+        : (isCurrentPaired ? 'MATCHED' : 'PAIR WITH AMP');
+    }
+
+    root.querySelectorAll('.cab-dock-item').forEach((btn) => {
+      const dockCab = findYorkCab(btn.dataset.cabId);
+      const dockKey = dockCab ? normalizeCabKeyLocal(dockCab.file) : '';
+      btn.classList.toggle('is-amp-matched', Boolean(effectivePairedKey && dockKey === effectivePairedKey));
+    });
+  }
+
+  btnSaveCabDefault?.addEventListener('click', async () => {
+    const res = await ctx.saveCabDefault?.();
+    if (res && res.ok) {
+      if (cabDefaultFlashTimer) clearTimeout(cabDefaultFlashTimer);
+      btnSaveCabDefault.classList.add('is-flashing');
+      if (lblSaveCabDefault) lblSaveCabDefault.textContent = 'SAVED ✓';
+      cabDefaultFlashTimer = setTimeout(() => {
+        cabDefaultFlashTimer = 0;
+        btnSaveCabDefault.classList.remove('is-flashing');
+        syncDefaultsUi();
+      }, 1200);
+    }
+  });
+
+  btnResetCabDefault?.addEventListener('click', async () => {
+    const res = await ctx.resetCabDefault?.();
+    if (res && res.ok) {
+      syncFromParams();
+    }
+  });
+
+  btnPairCabAmp?.addEventListener('click', async () => {
+    const res = await ctx.setMatchedCabPair?.();
+    if (res && res.ok) {
+      if (cabPairFlashTimer) clearTimeout(cabPairFlashTimer);
+      btnPairCabAmp.classList.add('is-flashing');
+      if (lblPairCabAmp) lblPairCabAmp.textContent = 'PAIRED ✓';
+      cabPairFlashTimer = setTimeout(() => {
+        cabPairFlashTimer = 0;
+        btnPairCabAmp.classList.remove('is-flashing');
+        syncDefaultsUi();
+      }, 1200);
+    }
+  });
+
+  btnResetCabPair?.addEventListener('click', async () => {
+    const res = await ctx.resetMatchedCabPair?.();
+    if (res && res.ok) {
+      syncFromParams();
+    }
+  });
 
   function updatePhysicalStackScale() {
     if (!stackViewport || !stackAssembly) return;
@@ -380,11 +494,7 @@ export function buildCabsView(root, ctx) {
     if (!cab) return;
     userWavActive = false;
     pendingCabFile = cab.file;
-    ctx.setParam('cabABypass', 0);
-    ctx.setParam('cabAEnabled', 1);
-    ctx.setParam('cabMixMode', 0);
     applyCabVisuals(cab);
-    syncWingStates();
     await ctx.loadIr('cabA', cab.file);
   }
 
@@ -519,7 +629,7 @@ export function buildCabsView(root, ctx) {
   function applyCabVisuals(cab) {
     if (!cab) return;
     activeCab = cab;
-    const expectedSrc = `assets/cabs/${cab.visual}.webp?v=03e177f0c6`;
+    const expectedSrc = `assets/cabs/${cab.visual}.webp?v=51257a9196`;
     if (!cabImg.getAttribute('src')?.endsWith(expectedSrc)) cabImg.src = expectedSrc;
 
     titleEl.textContent = userWavActive
@@ -544,6 +654,7 @@ export function buildCabsView(root, ctx) {
     populateMicDropdowns(cab);
     populateMixDropdown(cab);
     updatePhysicalStackScale();
+    syncDefaultsUi();
   }
 
   function syncWingStates() {
@@ -708,9 +819,12 @@ export function buildCabsView(root, ctx) {
     if (targetSkin === 'marshall_jmp') targetSkin = 'marshall_plexi_purple';
     const skinChanged = targetSkin !== activeHeadSkin;
     activeHeadSkin = targetSkin;
-    const expectedHead = `assets/amp_heads/${targetSkin}_head.webp?v=03e177f0c6`;
+    const expectedHead = `assets/amp_heads/${targetSkin}_head.webp?v=51257a9196`;
     if (!headImg.getAttribute('src')?.endsWith(expectedHead)) headImg.src = expectedHead;
-    if (skinChanged) updatePhysicalStackScale();
+    if (skinChanged) {
+      updatePhysicalStackScale();
+      syncDefaultsUi();
+    }
   }
 
   function refreshIrLists() {
@@ -719,9 +833,9 @@ export function buildCabsView(root, ctx) {
 
   function syncFromParams() {
     pendingCabFile = null;
+    if (activeCab) applyCabVisuals(activeCab);
     syncWingStates();
-    if (activeCab) populateMixDropdown(activeCab);
-    updatePhysicalStackScale();
+    syncDefaultsUi();
   }
 
   function refreshLayout() {
@@ -738,6 +852,7 @@ export function buildCabsView(root, ctx) {
         pendingCabFile = null;
       } else if (!cabPath.startsWith('/uploads/')) {
         syncWingStates();
+        syncDefaultsUi();
         return;
       } else {
         pendingCabFile = null;
@@ -756,10 +871,12 @@ export function buildCabsView(root, ctx) {
       root.querySelectorAll('.cab-dock-item').forEach((b) => b.classList.remove('active'));
     }
     syncWingStates();
+    syncDefaultsUi();
   }
 
   applyCabVisuals(activeCab);
   syncWingStates();
+  syncDefaultsUi();
 
-  return { refreshIrLists, refreshLayout, syncFromParams, updateTelemetry };
+  return { refreshIrLists, refreshLayout, syncFromParams, syncDefaultsUi, updateTelemetry };
 }

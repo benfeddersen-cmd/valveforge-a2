@@ -9,14 +9,15 @@ import {
   rpc,
   setLatestTelemetry,
   subscribeTelemetry,
-} from './bridge.js?v=03e177f0c6';
-import { KnobRegistry, VerticalLedMeter } from './controls.js?v=03e177f0c6';
-import { buildAmpView } from './views/ampView.js?v=03e177f0c6';
-import { buildPedalsView } from './views/pedalsView.js?v=03e177f0c6';
-import { buildCabsView } from './views/cabsView.js?v=03e177f0c6';
-import { buildEqView } from './views/eqView.js?v=03e177f0c6';
-import { buildFxView } from './views/fxView.js?v=03e177f0c6';
-import { setupVaultModal } from './views/vaultModal.js?v=03e177f0c6';
+} from './bridge.js?v=51257a9196';
+import { KnobRegistry, VerticalLedMeter } from './controls.js?v=51257a9196';
+import { buildAmpView } from './views/ampView.js?v=51257a9196';
+import { buildPedalsView } from './views/pedalsView.js?v=51257a9196';
+import { buildCabsView } from './views/cabsView.js?v=51257a9196';
+import { buildEqView } from './views/eqView.js?v=51257a9196';
+import { buildFxView } from './views/fxView.js?v=51257a9196';
+import { setupVaultModal } from './views/vaultModal.js?v=51257a9196';
+import { AMP_TO_DEFAULT_YORK_CAB, findYorkCab } from './cabCatalog.js?v=51257a9196';
 
 const RES_PRESETS = {
   auto: null,
@@ -34,6 +35,7 @@ const state = {
   models: [],
   irs: [],
   t3kStatus: {},
+  userDefaults: { ampDefaults: [], cabDefaults: [], matchedCabs: {} },
   telemetry: null,
   isPreviewServer: !hasRealtimeAudioEngine(),
   uiResolutionKey: 'auto',
@@ -266,10 +268,10 @@ const ctx = {
     try {
       const res = await rpc('selectArchetype', { modelId, slot, matchCab });
       if (res && res.ok) {
-        if (res.params) Object.assign(state.params, res.params);
-        if (res.telemetry) onTelemetry(res.telemetry);
-        cabsViewApi?.syncFromParams?.();
-        ctx.onRigAssetChanged();
+        if (!res.stale) {
+          applyBackendStatePatch(res);
+          ctx.onRigAssetChanged();
+        }
         return;
       }
     } catch {}
@@ -289,13 +291,63 @@ const ctx = {
   async loadIr(slot, path) {
     try {
       const res = await rpc('loadIr', { slot, path });
-      if (res && res.ok && res.telemetry) {
-        onTelemetry(res.telemetry);
+      if (res && res.ok) {
+        applyBackendStatePatch(res);
         previewPlayer.scheduleRefreshIfPlaying();
         return;
       }
     } catch {}
     applyLocalIrSelection(slot, path);
+  },
+  async saveAmpDefault() {
+    const res = await rpc('saveAmpDefault', {});
+    if (res && res.ok) {
+      if (res.userDefaults) state.userDefaults = res.userDefaults;
+      ampViewApi?.syncDefaultsUi?.();
+      updateMatchCabTooltip();
+    }
+    return res;
+  },
+  async resetAmpDefault() {
+    const res = await rpc('resetAmpDefault', {});
+    if (res && res.ok) {
+      applyBackendStatePatch(res);
+      previewPlayer.scheduleRefreshIfPlaying();
+    }
+    return res;
+  },
+  async saveCabDefault() {
+    const res = await rpc('saveCabDefault', {});
+    if (res && res.ok) {
+      if (res.userDefaults) state.userDefaults = res.userDefaults;
+      cabsViewApi?.syncDefaultsUi?.();
+    }
+    return res;
+  },
+  async resetCabDefault() {
+    const res = await rpc('resetCabDefault', {});
+    if (res && res.ok) {
+      applyBackendStatePatch(res);
+      previewPlayer.scheduleRefreshIfPlaying();
+    }
+    return res;
+  },
+  async setMatchedCabPair() {
+    const res = await rpc('setMatchedCabPair', {});
+    if (res && res.ok) {
+      if (res.userDefaults) state.userDefaults = res.userDefaults;
+      cabsViewApi?.syncDefaultsUi?.();
+      updateMatchCabTooltip();
+    }
+    return res;
+  },
+  async resetMatchedCabPair() {
+    const res = await rpc('resetMatchedCabPair', { reloadCab: true });
+    if (res && res.ok) {
+      applyBackendStatePatch(res);
+      previewPlayer.scheduleRefreshIfPlaying();
+    }
+    return res;
   },
   onTelemetry(tel) {
     onTelemetry(tel);
@@ -305,6 +357,45 @@ const ctx = {
     previewPlayer.scheduleRefreshIfPlaying();
   },
 };
+
+function applyBackendStatePatch(res) {
+  if (!res || typeof res !== 'object') return;
+  if (res.userDefaults) state.userDefaults = res.userDefaults;
+  if (res.params && typeof res.params === 'object') {
+    for (const id of Object.keys(res.params)) {
+      if (pendingParamTimers.has(id)) {
+        clearTimeout(pendingParamTimers.get(id));
+        pendingParamTimers.delete(id);
+      }
+      pendingParamValues.delete(id);
+    }
+    Object.assign(state.params, res.params);
+    knobs.applyAll(state.params);
+  }
+  if (res.telemetry) onTelemetry(res.telemetry);
+  ampViewApi?.syncSelectsFromState?.();
+  ampViewApi?.syncFromParams?.();
+  ampViewApi?.syncDefaultsUi?.();
+  cabsViewApi?.syncFromParams?.();
+  eqViewApi?.drawEqCurve?.();
+  updateMatchCabTooltip();
+}
+
+function updateMatchCabTooltip() {
+  const btn = document.getElementById('btn-match-cab');
+  if (!btn) return;
+  const rawSkin = state.telemetry?.effectiveSkin || 'morgan_ac20';
+  const skin = (rawSkin === 'orange_rockerverb' || rawSkin === 'orange_or30')
+    ? 'orange_or100'
+    : (rawSkin === 'marshall_jmp' ? 'marshall_plexi_purple' : rawSkin);
+  const customFile = state.userDefaults?.matchedCabs?.[skin] || '';
+  const factoryFile = AMP_TO_DEFAULT_YORK_CAB[skin] || '';
+  const targetFile = customFile || factoryFile;
+  const cabMeta = targetFile ? findYorkCab(targetFile) : null;
+  const cabLabel = cabMeta ? cabMeta.name : (targetFile || 'default cabinet');
+  const tag = customFile ? 'Custom Pair' : 'Factory Pair';
+  btn.title = `Auto-pair matched cab on amp switch · Paired: ${cabLabel} (${tag})`;
+}
 
 const meterIn = new VerticalLedMeter(document.getElementById('meter-in-canvas'));
 const meterOut = new VerticalLedMeter(document.getElementById('meter-out-canvas'));
@@ -390,6 +481,7 @@ function onTelemetry(tel) {
   ampViewApi?.updateTelemetry(tel);
   pedalsViewApi?.updateTelemetry(tel);
   cabsViewApi?.updateTelemetry(tel);
+  updateMatchCabTooltip();
 }
 
 function populatePresetsSelect() {
@@ -749,6 +841,7 @@ async function init() {
   state.models = initial.models || [];
   state.irs = initial.irs || [];
   state.t3kStatus = initial.t3kStatus || {};
+  state.userDefaults = initial.userDefaults || { ampDefaults: [], cabDefaults: [], matchedCabs: {} };
   state.isPreviewServer = hasRealtimeAudioEngine() ? false : Boolean(initial.isPreviewServer);
 
   populatePresetsSelect();
@@ -756,6 +849,9 @@ async function init() {
   if (initial.telemetry) onTelemetry(initial.telemetry);
   knobs.applyAll(state.params);
   ampViewApi.syncSelectsFromState();
+  ampViewApi.syncDefaultsUi?.();
+  cabsViewApi.syncFromParams?.();
+  updateMatchCabTooltip();
   knobs.controls.get('cabAMicSync')?.setValue(1);
   knobs.controls.get('cabBMicSync')?.setValue(1);
   eqViewApi.drawEqCurve();
